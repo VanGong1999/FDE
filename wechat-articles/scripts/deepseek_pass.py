@@ -15,6 +15,28 @@ import urllib.request
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 API = "https://api.deepseek.com/chat/completions"
+
+
+def load_env():
+    """Read a local .env (git-ignored) so the key needn't be exported by hand.
+
+    Search order: wechat-articles/.env, then the repo root .env. Real
+    environment variables always win — .env only fills in what is missing.
+    """
+    for d in (os.path.dirname(BASE), os.path.dirname(os.path.dirname(BASE))):
+        path = os.path.join(d, ".env")
+        if not os.path.exists(path):
+            continue
+        for line in open(path, encoding="utf-8"):
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip("'\""))
+    return os.environ
+
+
+load_env()
 KEY = os.environ["DEEPSEEK_API_KEY"]
 MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-v4-pro")
 EFFORT = os.environ.get("DEEPSEEK_EFFORT", "low")

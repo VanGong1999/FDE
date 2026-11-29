@@ -31,9 +31,12 @@ plan.md ──fetch.py──▶ html/*.html.gz ──extract.py──▶ article
 cd wechat-articles
 python3 -m venv .venv && .venv/bin/pip install markdownify beautifulsoup4
 
-export DEEPSEEK_API_KEY=sk-...          # 仅从环境变量读，不写进仓库
-export DEEPSEEK_MODEL=deepseek-v4-pro   # 或 deepseek-flash
-export DEEPSEEK_EFFORT=low              # low | high | max
+# 密钥放本地 .env（已被 .gitignore 忽略，不会提交）
+cp .env.example .env && $EDITOR .env
+# 也可以直接用环境变量，二者等价，环境变量优先：
+#   export DEEPSEEK_API_KEY=sk-...
+#   export DEEPSEEK_MODEL=deepseek-v4-pro   # 或 deepseek-flash
+#   export DEEPSEEK_EFFORT=low              # low | high | max
 
 WORK=/tmp/fde                           # 抓取工作区，勿直接写进 docs/
 
