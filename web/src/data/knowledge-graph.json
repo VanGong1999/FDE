@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T12:11:49.107Z",
+  "generatedAt": "2026-11-29T01:26:10.931Z",
   "nodes": [
     {
       "id": "hub:fde",
@@ -839,6 +839,146 @@
       "color": "#2dd4bf",
       "path": "docs/11-从AIFDE到AgenticAI架构师/05-Day1-FDE所需技能工具与经验.md",
       "trackId": "track:11-课程录音整理"
+    },
+    {
+      "id": "track:12-读懂-fde-系列",
+      "name": "12 读懂 FDE 系列",
+      "type": "track",
+      "group": 13,
+      "val": 28,
+      "color": "#4ee2c5",
+      "path": "docs/12-读懂FDE系列/README.md",
+      "docCount": 16
+    },
+    {
+      "id": "doc:docs/12-读懂FDE系列/README.md",
+      "name": "总索引",
+      "type": "doc",
+      "group": 13,
+      "val": 8,
+      "color": "#4ee2c5",
+      "path": "docs/12-读懂FDE系列/README.md",
+      "trackId": "track:12-读懂-fde-系列"
+    },
+    {
+      "id": "doc:docs/12-读懂FDE系列/01-67的工作被AI接管FDE最后的价值不能是替客户一直干活.md",
+      "name": "01 开篇：67% 的工作被 AI 接管",
+      "type": "doc",
+      "group": 13,
+      "val": 7,
+      "color": "#4ee2c5",
+      "path": "docs/12-读懂FDE系列/01-67的工作被AI接管FDE最后的价值不能是替客户一直干活.md",
+      "trackId": "track:12-读懂-fde-系列"
+    },
+    {
+      "id": "doc:docs/12-读懂FDE系列/02-模型越强为什么企业越需要FDE下场.md",
+      "name": "02 模型越强，为什么企业越需要 FDE 下场",
+      "type": "doc",
+      "group": 13,
+      "val": 6,
+      "color": "#4ee2c5",
+      "path": "docs/12-读懂FDE系列/02-模型越强为什么企业越需要FDE下场.md",
+      "trackId": "track:12-读懂-fde-系列"
+    },
+    {
+      "id": "doc:docs/12-读懂FDE系列/03-不是售前不是实施也不只是会写代码的顾问.md",
+      "name": "03 不是售前，不是实施，也不只是会写代码的顾问",
+      "type": "doc",
+      "group": 13,
+      "val": 5,
+      "color": "#4ee2c5",
+      "path": "docs/12-读懂FDE系列/03-不是售前不是实施也不只是会写代码的顾问.md",
+      "trackId": "track:12-读懂-fde-系列"
+    },
+    {
+      "id": "doc:docs/12-读懂FDE系列/04-Palantir的FDE为什么不是高级外包.md",
+      "name": "04 Palantir 的 FDE 为什么不是高级外包",
+      "type": "doc",
+      "group": 13,
+      "val": 4,
+      "color": "#4ee2c5",
+      "path": "docs/12-读懂FDE系列/04-Palantir的FDE为什么不是高级外包.md",
+      "trackId": "track:12-读懂-fde-系列"
+    },
+    {
+      "id": "doc:docs/12-读懂FDE系列/05-别再做漂亮的PoC先让AI改变一次真实工作.md",
+      "name": "05 别再做漂亮的 PoC，先让 AI 改变一次真实工作",
+      "type": "doc",
+      "group": 13,
+      "val": 4,
+      "color": "#4ee2c5",
+      "path": "docs/12-读懂FDE系列/05-别再做漂亮的PoC先让AI改变一次真实工作.md",
+      "trackId": "track:12-读懂-fde-系列"
+    },
+    {
+      "id": "track:13-读懂-ontology-系列",
+      "name": "13 读懂 Ontology 系列",
+      "type": "track",
+      "group": 14,
+      "val": 28,
+      "color": "#7dd3fc",
+      "path": "docs/13-读懂Ontology系列/README.md",
+      "docCount": 19
+    },
+    {
+      "id": "doc:docs/13-读懂Ontology系列/README.md",
+      "name": "总索引",
+      "type": "doc",
+      "group": 14,
+      "val": 8,
+      "color": "#7dd3fc",
+      "path": "docs/13-读懂Ontology系列/README.md",
+      "trackId": "track:13-读懂-ontology-系列"
+    },
+    {
+      "id": "doc:docs/13-读懂Ontology系列/01-从数据中心走向决策中心.md",
+      "name": "01 从数据中心走向决策中心",
+      "type": "doc",
+      "group": 14,
+      "val": 7,
+      "color": "#7dd3fc",
+      "path": "docs/13-读懂Ontology系列/01-从数据中心走向决策中心.md",
+      "trackId": "track:13-读懂-ontology-系列"
+    },
+    {
+      "id": "doc:docs/13-读懂Ontology系列/02-本体究竟是什么.md",
+      "name": "02 本体究竟是什么",
+      "type": "doc",
+      "group": 14,
+      "val": 6,
+      "color": "#7dd3fc",
+      "path": "docs/13-读懂Ontology系列/02-本体究竟是什么.md",
+      "trackId": "track:13-读懂-ontology-系列"
+    },
+    {
+      "id": "doc:docs/13-读懂Ontology系列/03-订单客户和商品应该怎样拆.md",
+      "name": "03 订单、客户和商品应该怎样拆",
+      "type": "doc",
+      "group": 14,
+      "val": 5,
+      "color": "#7dd3fc",
+      "path": "docs/13-读懂Ontology系列/03-订单客户和商品应该怎样拆.md",
+      "trackId": "track:13-读懂-ontology-系列"
+    },
+    {
+      "id": "doc:docs/13-读懂Ontology系列/04-建模的四条底层原则.md",
+      "name": "04 建模的四条底层原则",
+      "type": "doc",
+      "group": 14,
+      "val": 4,
+      "color": "#7dd3fc",
+      "path": "docs/13-读懂Ontology系列/04-建模的四条底层原则.md",
+      "trackId": "track:13-读懂-ontology-系列"
+    },
+    {
+      "id": "doc:docs/13-读懂Ontology系列/05-三种复用的设计模式.md",
+      "name": "05 三种复用的设计模式",
+      "type": "doc",
+      "group": 14,
+      "val": 4,
+      "color": "#7dd3fc",
+      "path": "docs/13-读懂Ontology系列/05-三种复用的设计模式.md",
+      "trackId": "track:13-读懂-ontology-系列"
     }
   ],
   "links": [
@@ -1409,6 +1549,102 @@
     {
       "source": "doc:docs/11-从AIFDE到AgenticAI架构师/04-Day1-什么是FDE.md",
       "target": "doc:docs/11-从AIFDE到AgenticAI架构师/05-Day1-FDE所需技能工具与经验.md"
+    },
+    {
+      "source": "hub:fde",
+      "target": "track:12-读懂-fde-系列"
+    },
+    {
+      "source": "track:12-读懂-fde-系列",
+      "target": "doc:docs/12-读懂FDE系列/README.md"
+    },
+    {
+      "source": "track:12-读懂-fde-系列",
+      "target": "doc:docs/12-读懂FDE系列/01-67的工作被AI接管FDE最后的价值不能是替客户一直干活.md"
+    },
+    {
+      "source": "doc:docs/12-读懂FDE系列/README.md",
+      "target": "doc:docs/12-读懂FDE系列/01-67的工作被AI接管FDE最后的价值不能是替客户一直干活.md"
+    },
+    {
+      "source": "track:12-读懂-fde-系列",
+      "target": "doc:docs/12-读懂FDE系列/02-模型越强为什么企业越需要FDE下场.md"
+    },
+    {
+      "source": "doc:docs/12-读懂FDE系列/01-67的工作被AI接管FDE最后的价值不能是替客户一直干活.md",
+      "target": "doc:docs/12-读懂FDE系列/02-模型越强为什么企业越需要FDE下场.md"
+    },
+    {
+      "source": "track:12-读懂-fde-系列",
+      "target": "doc:docs/12-读懂FDE系列/03-不是售前不是实施也不只是会写代码的顾问.md"
+    },
+    {
+      "source": "doc:docs/12-读懂FDE系列/02-模型越强为什么企业越需要FDE下场.md",
+      "target": "doc:docs/12-读懂FDE系列/03-不是售前不是实施也不只是会写代码的顾问.md"
+    },
+    {
+      "source": "track:12-读懂-fde-系列",
+      "target": "doc:docs/12-读懂FDE系列/04-Palantir的FDE为什么不是高级外包.md"
+    },
+    {
+      "source": "doc:docs/12-读懂FDE系列/03-不是售前不是实施也不只是会写代码的顾问.md",
+      "target": "doc:docs/12-读懂FDE系列/04-Palantir的FDE为什么不是高级外包.md"
+    },
+    {
+      "source": "track:12-读懂-fde-系列",
+      "target": "doc:docs/12-读懂FDE系列/05-别再做漂亮的PoC先让AI改变一次真实工作.md"
+    },
+    {
+      "source": "doc:docs/12-读懂FDE系列/04-Palantir的FDE为什么不是高级外包.md",
+      "target": "doc:docs/12-读懂FDE系列/05-别再做漂亮的PoC先让AI改变一次真实工作.md"
+    },
+    {
+      "source": "hub:fde",
+      "target": "track:13-读懂-ontology-系列"
+    },
+    {
+      "source": "track:13-读懂-ontology-系列",
+      "target": "doc:docs/13-读懂Ontology系列/README.md"
+    },
+    {
+      "source": "track:13-读懂-ontology-系列",
+      "target": "doc:docs/13-读懂Ontology系列/01-从数据中心走向决策中心.md"
+    },
+    {
+      "source": "doc:docs/13-读懂Ontology系列/README.md",
+      "target": "doc:docs/13-读懂Ontology系列/01-从数据中心走向决策中心.md"
+    },
+    {
+      "source": "track:13-读懂-ontology-系列",
+      "target": "doc:docs/13-读懂Ontology系列/02-本体究竟是什么.md"
+    },
+    {
+      "source": "doc:docs/13-读懂Ontology系列/01-从数据中心走向决策中心.md",
+      "target": "doc:docs/13-读懂Ontology系列/02-本体究竟是什么.md"
+    },
+    {
+      "source": "track:13-读懂-ontology-系列",
+      "target": "doc:docs/13-读懂Ontology系列/03-订单客户和商品应该怎样拆.md"
+    },
+    {
+      "source": "doc:docs/13-读懂Ontology系列/02-本体究竟是什么.md",
+      "target": "doc:docs/13-读懂Ontology系列/03-订单客户和商品应该怎样拆.md"
+    },
+    {
+      "source": "track:13-读懂-ontology-系列",
+      "target": "doc:docs/13-读懂Ontology系列/04-建模的四条底层原则.md"
+    },
+    {
+      "source": "doc:docs/13-读懂Ontology系列/03-订单客户和商品应该怎样拆.md",
+      "target": "doc:docs/13-读懂Ontology系列/04-建模的四条底层原则.md"
+    },
+    {
+      "source": "track:13-读懂-ontology-系列",
+      "target": "doc:docs/13-读懂Ontology系列/05-三种复用的设计模式.md"
+    },
+    {
+      "source": "doc:docs/13-读懂Ontology系列/04-建模的四条底层原则.md",
+      "target": "doc:docs/13-读懂Ontology系列/05-三种复用的设计模式.md"
     }
   ]
 }

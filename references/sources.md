@@ -64,6 +64,17 @@
 | S41 | Agent Payments Protocol (AP2) | https://ap2-protocol.org/ap2/specification/ | [AP2](../docs/10-概念课程/02-检索与Agent/29-AP2智能体支付协议.md) |
 | S42 | TypeSafe Jev / System One | https://www.jevtypesafeai.com/decision-model | [System One / Jev](../docs/10-概念课程/01-LLM与GenAI基础/31-System-One决策模型Jev.md) |
 
+## 公众号系列（原文离线存档）
+
+微信公众号「AI打工人小伊」的两个系列，共 33 篇，**原文全文存档**（正文经逐字字符级校验，配图本地化）。版权归原作者，本库仅作离线存档与检索，引用请注明出处并链接原文。
+
+| 系列 | 篇数 | 入口 | 发布时间 | 作者 |
+|------|------|------|----------|------|
+| 读懂 FDE 系列 | 15 | [12-读懂FDE系列](../docs/12-读懂FDE系列/README.md) | 2026-08-19 → 2026-09-10 | AI打工人小伊 |
+| 读懂 Palantir Ontology 系列 | 18 | [13-读懂Ontology系列](../docs/13-读懂Ontology系列/README.md) | 2026-07-23 → 2026-08-16 | AI打工人小伊 |
+
+每篇文首标注作者、发布日期与[微信公众号原文链接](https://mp.weixin.qq.com)，文末附「摘要 / 要点」。
+
 ## 本库原创
 
 未列入上表、且文末标注「本文为原创综述/合成案例」的章节，为仓库维护者原创整理，采用 MIT License（见根目录 LICENSE）。第三方引用内容版权仍归原作者。
@@ -76,4 +87,4 @@ Awesome FDE 相关中文篇为**翻译整理**，版权与署名归原策展人�
 
 ---
 
-最后更新：2026-10-07（追加 10 概念课程与 S40–S42）
+最后更新：2026-11-29（追加 12/13 公众号系列原文存档）
