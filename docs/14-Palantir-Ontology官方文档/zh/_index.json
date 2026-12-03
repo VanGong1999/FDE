@@ -1,0 +1,3466 @@
+[
+ {
+  "file": "action-types/action-types.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/",
+  "title": "Documentation | Action types > Overview",
+  "context": "action-types",
+  "en_bytes": 2452,
+  "zh_bytes": 2447
+ },
+ {
+  "file": "action-types/action-log.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/action-log/",
+  "title": "Documentation | Action types > Action log",
+  "context": "action-types",
+  "en_bytes": 13473,
+  "zh_bytes": 12724
+ },
+ {
+  "file": "action-types/action-metrics.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/action-metrics/",
+  "title": "Documentation | Action types > Action metrics",
+  "context": "action-types",
+  "en_bytes": 3185,
+  "zh_bytes": 3008
+ },
+ {
+  "file": "action-types/action-reverts.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/action-reverts/",
+  "title": "Documentation | Action types > Undo or revert Actions",
+  "context": "action-types",
+  "en_bytes": 3287,
+  "zh_bytes": 3145
+ },
+ {
+  "file": "action-types/actions-on-interfaces.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/actions-on-interfaces/",
+  "title": "Documentation | Action types > Actions on interfaces",
+  "context": "action-types",
+  "en_bytes": 9574,
+  "zh_bytes": 8425
+ },
+ {
+  "file": "action-types/actions-on-structs.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/actions-on-structs/",
+  "title": "Documentation | Action types > Actions on structs",
+  "context": "action-types",
+  "en_bytes": 5274,
+  "zh_bytes": 4938
+ },
+ {
+  "file": "action-types/branching-action-types.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/branching-action-types/",
+  "title": "Documentation | Action types > Branching action types",
+  "context": "action-types",
+  "en_bytes": 7256,
+  "zh_bytes": 6987
+ },
+ {
+  "file": "action-types/configure-sections.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/configure-sections/",
+  "title": "Documentation | Action types > Configure sections",
+  "context": "action-types",
+  "en_bytes": 2156,
+  "zh_bytes": 2159
+ },
+ {
+  "file": "action-types/consistency-guarantees.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/consistency-guarantees/",
+  "title": "Documentation | Action types > Consistency and isolation",
+  "context": "action-types",
+  "en_bytes": 21970,
+  "zh_bytes": 20971
+ },
+ {
+  "file": "action-types/debug-conflict-errors.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/debug-conflict-errors/",
+  "title": "Documentation | Action types > Debug conflict errors",
+  "context": "action-types",
+  "en_bytes": 10507,
+  "zh_bytes": 10524
+ },
+ {
+  "file": "action-types/dropdown-security.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/dropdown-security/",
+  "title": "Documentation | Parameters > Object dropdown security considerations",
+  "context": "action-types",
+  "en_bytes": 2630,
+  "zh_bytes": 2631
+ },
+ {
+  "file": "action-types/explore-action-types.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/explore-action-types/",
+  "title": "Documentation | Action types > Explore other action types",
+  "context": "action-types",
+  "en_bytes": 13408,
+  "zh_bytes": 12808
+ },
+ {
+  "file": "action-types/function-actions-batched-execution.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/function-actions-batched-execution/",
+  "title": "Documentation | Function-backed actions > Batched execution",
+  "context": "action-types",
+  "en_bytes": 1882,
+  "zh_bytes": 2039
+ },
+ {
+  "file": "action-types/function-actions-getting-started.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/function-actions-getting-started/",
+  "title": "Documentation | Function-backed actions > Getting started",
+  "context": "action-types",
+  "en_bytes": 6124,
+  "zh_bytes": 5756
+ },
+ {
+  "file": "action-types/function-actions-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/function-actions-overview/",
+  "title": "Documentation | Function-backed actions > Overview",
+  "context": "action-types",
+  "en_bytes": 1740,
+  "zh_bytes": 1839
+ },
+ {
+  "file": "action-types/getting-started.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/getting-started/",
+  "title": "Documentation | Action types > Getting started",
+  "context": "action-types",
+  "en_bytes": 7614,
+  "zh_bytes": 7408
+ },
+ {
+  "file": "action-types/inline-edits.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/inline-edits/",
+  "title": "Documentation | Action types > Inline edits",
+  "context": "action-types",
+  "en_bytes": 7177,
+  "zh_bytes": 6674
+ },
+ {
+  "file": "action-types/marketplace-action-types.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/marketplace-action-types/",
+  "title": "Documentation | Action types > Add action types to a Marketplace product",
+  "context": "action-types",
+  "en_bytes": 1594,
+  "zh_bytes": 1865
+ },
+ {
+  "file": "action-types/monitoring.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/monitoring/",
+  "title": "Documentation | Action types > Monitoring",
+  "context": "action-types",
+  "en_bytes": 2245,
+  "zh_bytes": 2318
+ },
+ {
+  "file": "action-types/notifications.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/notifications/",
+  "title": "Documentation | Side effects > Notifications",
+  "context": "action-types",
+  "en_bytes": 12766,
+  "zh_bytes": 11255
+ },
+ {
+  "file": "action-types/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/overview/",
+  "title": "Documentation | Action types > Overview",
+  "context": "action-types",
+  "en_bytes": 2452,
+  "zh_bytes": 2456
+ },
+ {
+  "file": "action-types/parameter-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/parameter-overview/",
+  "title": "Documentation | Parameters > Overview",
+  "context": "action-types",
+  "en_bytes": 2233,
+  "zh_bytes": 2144
+ },
+ {
+  "file": "action-types/parameter-performance-considerations.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/parameter-performance-considerations/",
+  "title": "Documentation | Parameters > Performance considerations",
+  "context": "action-types",
+  "en_bytes": 1680,
+  "zh_bytes": 1632
+ },
+ {
+  "file": "action-types/parameters-default-value.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/parameters-default-value/",
+  "title": "Documentation | Parameters > Set parameter default value",
+  "context": "action-types",
+  "en_bytes": 3790,
+  "zh_bytes": 3637
+ },
+ {
+  "file": "action-types/parameters-filter.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/parameters-filter/",
+  "title": "Documentation | Parameters > Filter results of a parameter dropdown",
+  "context": "action-types",
+  "en_bytes": 4565,
+  "zh_bytes": 4078
+ },
+ {
+  "file": "action-types/parameters-override.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/parameters-override/",
+  "title": "Documentation | Parameters > Override parameter configurations",
+  "context": "action-types",
+  "en_bytes": 3282,
+  "zh_bytes": 3169
+ },
+ {
+  "file": "action-types/permissions.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/permissions/",
+  "title": "Documentation | Action types > Permissions",
+  "context": "action-types",
+  "en_bytes": 6189,
+  "zh_bytes": 6144
+ },
+ {
+  "file": "action-types/read-write-authorizations.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/read-write-authorizations/",
+  "title": "Documentation | Action types > Read and write authorizations",
+  "context": "action-types",
+  "en_bytes": 7422,
+  "zh_bytes": 7071
+ },
+ {
+  "file": "action-types/rules.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/rules/",
+  "title": "Documentation | Action types > Rules",
+  "context": "action-types",
+  "en_bytes": 7773,
+  "zh_bytes": 6825
+ },
+ {
+  "file": "action-types/scale-property-limits.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/scale-property-limits/",
+  "title": "Documentation | Action types > Scale and property limits",
+  "context": "action-types",
+  "en_bytes": 4681,
+  "zh_bytes": 4353
+ },
+ {
+  "file": "action-types/set-up-notification.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/set-up-notification/",
+  "title": "Documentation | Side effects > Set up a notification",
+  "context": "action-types",
+  "en_bytes": 5907,
+  "zh_bytes": 5476
+ },
+ {
+  "file": "action-types/set-up-webhook.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/set-up-webhook/",
+  "title": "Documentation | Side effects > Set up a webhook",
+  "context": "action-types",
+  "en_bytes": 3149,
+  "zh_bytes": 3391
+ },
+ {
+  "file": "action-types/side-effects-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/side-effects-overview/",
+  "title": "Documentation | Side effects > Overview",
+  "context": "action-types",
+  "en_bytes": 1830,
+  "zh_bytes": 1762
+ },
+ {
+  "file": "action-types/submission-criteria.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/submission-criteria/",
+  "title": "Documentation | Action types > Submission criteria",
+  "context": "action-types",
+  "en_bytes": 11286,
+  "zh_bytes": 10132
+ },
+ {
+  "file": "action-types/test-run.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/test-run/",
+  "title": "Documentation | Action types > Test run",
+  "context": "action-types",
+  "en_bytes": 5750,
+  "zh_bytes": 5672
+ },
+ {
+  "file": "action-types/trigger-schedule-build.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/trigger-schedule-build/",
+  "title": "Documentation | Action types > Trigger schedule build",
+  "context": "action-types",
+  "en_bytes": 3852,
+  "zh_bytes": 3823
+ },
+ {
+  "file": "action-types/upload-attachments.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/upload-attachments/",
+  "title": "Documentation | Action types > Upload attachments",
+  "context": "action-types",
+  "en_bytes": 2659,
+  "zh_bytes": 2574
+ },
+ {
+  "file": "action-types/upload-media.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/upload-media/",
+  "title": "Documentation | Action types > Upload media",
+  "context": "action-types",
+  "en_bytes": 2145,
+  "zh_bytes": 2129
+ },
+ {
+  "file": "action-types/use-actions.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/use-actions/",
+  "title": "Documentation | Action types > Use actions in the platform",
+  "context": "action-types",
+  "en_bytes": 4193,
+  "zh_bytes": 4142
+ },
+ {
+  "file": "action-types/webhooks.md",
+  "url": "https://www.palantir.com/docs/foundry/action-types/webhooks/",
+  "title": "Documentation | Side effects > Webhooks",
+  "context": "action-types",
+  "en_bytes": 8850,
+  "zh_bytes": 8445
+ },
+ {
+  "file": "dynamic-scheduling/dynamic-scheduling.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/",
+  "title": "Documentation | Dynamic Scheduling > Overview",
+  "context": "dynamic-scheduling",
+  "en_bytes": 1992,
+  "zh_bytes": 1795
+ },
+ {
+  "file": "dynamic-scheduling/program-scheduling-configuration.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/program-scheduling-configuration/",
+  "title": "Documentation | Program Scheduling widget > Widget configuration",
+  "context": "dynamic-scheduling",
+  "en_bytes": 3563,
+  "zh_bytes": 3629
+ },
+ {
+  "file": "dynamic-scheduling/program-scheduling-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/program-scheduling-overview/",
+  "title": "Documentation | Program Scheduling widget > Overview",
+  "context": "dynamic-scheduling",
+  "en_bytes": 3645,
+  "zh_bytes": 3753
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-calendar-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-calendar-overview/",
+  "title": "Documentation | Scheduling Calendar widget > Overview",
+  "context": "dynamic-scheduling",
+  "en_bytes": 651,
+  "zh_bytes": 888
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-calendar-widget.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-calendar-widget/",
+  "title": "Documentation | Scheduling Calendar widget > Widget configuration",
+  "context": "dynamic-scheduling",
+  "en_bytes": 6263,
+  "zh_bytes": 6031
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-concepts.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-concepts/",
+  "title": "Documentation | Dynamic Scheduling > Core concepts",
+  "context": "dynamic-scheduling",
+  "en_bytes": 4342,
+  "zh_bytes": 3984
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-drag-and-drop.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-drag-and-drop/",
+  "title": "Documentation | Schedule layer-level interactions > Drag and drop",
+  "context": "dynamic-scheduling",
+  "en_bytes": 6041,
+  "zh_bytes": 5692
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-drag-to-create.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-drag-to-create/",
+  "title": "Documentation | Schedule layer-level interactions > Drag to create",
+  "context": "dynamic-scheduling",
+  "en_bytes": 2982,
+  "zh_bytes": 3120
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-gantt-chart-widget.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-gantt-chart-widget/",
+  "title": "Documentation | Dynamic Scheduling > Scheduling Gantt Chart widget",
+  "context": "dynamic-scheduling",
+  "en_bytes": 21672,
+  "zh_bytes": 20488
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-getting-started.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-getting-started/",
+  "title": "Documentation | Dynamic Scheduling > Getting started",
+  "context": "dynamic-scheduling",
+  "en_bytes": 3096,
+  "zh_bytes": 3129
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-inline-metrics.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-inline-metrics/",
+  "title": "Documentation | Dynamic Scheduling > Inline metrics",
+  "context": "dynamic-scheduling",
+  "en_bytes": 9591,
+  "zh_bytes": 9668
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-ontology-primitives.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-ontology-primitives/",
+  "title": "Documentation | Dynamic Scheduling > Ontology primitives",
+  "context": "dynamic-scheduling",
+  "en_bytes": 2930,
+  "zh_bytes": 2874
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-overview/",
+  "title": "Documentation | Dynamic Scheduling > Overview",
+  "context": "dynamic-scheduling",
+  "en_bytes": 1992,
+  "zh_bytes": 2027
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-row-level-interactions-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-row-level-interactions-overview/",
+  "title": "Documentation | Row-level interactions > Overview",
+  "context": "dynamic-scheduling",
+  "en_bytes": 519,
+  "zh_bytes": 767
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-row-level-triggering-actions-and-events.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-row-level-triggering-actions-and-events/",
+  "title": "Documentation | Row-level interactions > Triggering actions and events",
+  "context": "dynamic-scheduling",
+  "en_bytes": 2296,
+  "zh_bytes": 2573
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-schedule-layer-level-interactions.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-schedule-layer-level-interactions/",
+  "title": "Documentation | Schedule layer-level interactions > Overview",
+  "context": "dynamic-scheduling",
+  "en_bytes": 798,
+  "zh_bytes": 1009
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-schedule-layer-style.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-schedule-layer-style/",
+  "title": "Documentation | Dynamic Scheduling > Schedule layer (puck) styling",
+  "context": "dynamic-scheduling",
+  "en_bytes": 3550,
+  "zh_bytes": 3431
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-search-functions.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-search-functions/",
+  "title": "Documentation | Dynamic Scheduling > Search Functions",
+  "context": "dynamic-scheduling",
+  "en_bytes": 2968,
+  "zh_bytes": 3113
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-suggestion-functions.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-suggestion-functions/",
+  "title": "Documentation | Dynamic Scheduling > Suggestion Functions",
+  "context": "dynamic-scheduling",
+  "en_bytes": 3497,
+  "zh_bytes": 3551
+ },
+ {
+  "file": "dynamic-scheduling/scheduling-validation-rules.md",
+  "url": "https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-validation-rules/",
+  "title": "Documentation | Dynamic Scheduling > Validation rules",
+  "context": "dynamic-scheduling",
+  "en_bytes": 6682,
+  "zh_bytes": 6644
+ },
+ {
+  "file": "foundry-rules/foundry-rules.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/",
+  "title": "Documentation | Foundry Rules > Overview",
+  "context": "foundry-rules",
+  "en_bytes": 1680,
+  "zh_bytes": 1781
+ },
+ {
+  "file": "foundry-rules/add-a-custom-property.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/add-a-custom-property/",
+  "title": "Documentation | Settings & customization > Add a custom property",
+  "context": "foundry-rules",
+  "en_bytes": 2821,
+  "zh_bytes": 3051
+ },
+ {
+  "file": "foundry-rules/author-and-run-a-rule.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/author-and-run-a-rule/",
+  "title": "Documentation | Deploy > Author and run a rule",
+  "context": "foundry-rules",
+  "en_bytes": 2683,
+  "zh_bytes": 2740
+ },
+ {
+  "file": "foundry-rules/common-issues.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/common-issues/",
+  "title": "Documentation | Foundry Rules > Troubleshooting reference",
+  "context": "foundry-rules",
+  "en_bytes": 6415,
+  "zh_bytes": 6150
+ },
+ {
+  "file": "foundry-rules/configure-rule-actions.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/configure-rule-actions/",
+  "title": "Documentation | Legacy Foundry Rules setup (Taurus) > Configure rule Actions",
+  "context": "foundry-rules",
+  "en_bytes": 2569,
+  "zh_bytes": 2557
+ },
+ {
+  "file": "foundry-rules/configure-timeseries-foundry-rules.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/configure-timeseries-foundry-rules/",
+  "title": "Documentation | Legacy Foundry Rules setup (Taurus) > Configure time series for Foundry Rules",
+  "context": "foundry-rules",
+  "en_bytes": 4193,
+  "zh_bytes": 4500
+ },
+ {
+  "file": "foundry-rules/configure-transforms-pipeline.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/configure-transforms-pipeline/",
+  "title": "Documentation | Legacy Foundry Rules setup (Taurus) > Configure transforms pipeline",
+  "context": "foundry-rules",
+  "en_bytes": 10447,
+  "zh_bytes": 10464
+ },
+ {
+  "file": "foundry-rules/configure-workflow.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/configure-workflow/",
+  "title": "Documentation | Deploy > Configure workflow",
+  "context": "foundry-rules",
+  "en_bytes": 4092,
+  "zh_bytes": 3951
+ },
+ {
+  "file": "foundry-rules/configure-workshop-app.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/configure-workshop-app/",
+  "title": "Documentation | Legacy Foundry Rules setup (Taurus) > Configure Workshop application",
+  "context": "foundry-rules",
+  "en_bytes": 3486,
+  "zh_bytes": 3523
+ },
+ {
+  "file": "foundry-rules/core-concepts.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/core-concepts/",
+  "title": "Documentation | Core concepts > Overview",
+  "context": "foundry-rules",
+  "en_bytes": 1454,
+  "zh_bytes": 1655
+ },
+ {
+  "file": "foundry-rules/customization.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/customization/",
+  "title": "Documentation | Settings & customization > Overview",
+  "context": "foundry-rules",
+  "en_bytes": 841,
+  "zh_bytes": 1044
+ },
+ {
+  "file": "foundry-rules/customize-foundry-rules-pipeline.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/customize-foundry-rules-pipeline/",
+  "title": "Documentation | Settings & customization > Customize Foundry Rules pipeline",
+  "context": "foundry-rules",
+  "en_bytes": 2964,
+  "zh_bytes": 3131
+ },
+ {
+  "file": "foundry-rules/deploy-foundry-rules.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/deploy-foundry-rules/",
+  "title": "Documentation | Deploy > Overview",
+  "context": "foundry-rules",
+  "en_bytes": 1571,
+  "zh_bytes": 1657
+ },
+ {
+  "file": "foundry-rules/deploy-timeseries-foundry-rules.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/deploy-timeseries-foundry-rules/",
+  "title": "Documentation | Time series > Deploy time series Foundry Rules",
+  "context": "foundry-rules",
+  "en_bytes": 1644,
+  "zh_bytes": 1844
+ },
+ {
+  "file": "foundry-rules/deploy-workflow.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/deploy-workflow/",
+  "title": "Documentation | Deploy > Deploy workflow",
+  "context": "foundry-rules",
+  "en_bytes": 3121,
+  "zh_bytes": 3110
+ },
+ {
+  "file": "foundry-rules/enable-optional-features.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/enable-optional-features/",
+  "title": "Documentation | Settings & customization > Enable optional features",
+  "context": "foundry-rules",
+  "en_bytes": 1425,
+  "zh_bytes": 1631
+ },
+ {
+  "file": "foundry-rules/foundry-rules-workflow-configuration.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/foundry-rules-workflow-configuration/",
+  "title": "Documentation | Core concepts > Foundry Rules workflow configuration",
+  "context": "foundry-rules",
+  "en_bytes": 3265,
+  "zh_bytes": 3151
+ },
+ {
+  "file": "foundry-rules/legacy-foundry-rules-setup-taurus.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/legacy-foundry-rules-setup-taurus/",
+  "title": "Documentation | Legacy Foundry Rules setup (Taurus) > Overview",
+  "context": "foundry-rules",
+  "en_bytes": 2947,
+  "zh_bytes": 2910
+ },
+ {
+  "file": "foundry-rules/marketplace.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/marketplace/",
+  "title": "Documentation | Foundry Rules > Add Foundry Rules to a Marketplace product",
+  "context": "foundry-rules",
+  "en_bytes": 2344,
+  "zh_bytes": 2469
+ },
+ {
+  "file": "foundry-rules/migrate-to-foundry-rules.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/migrate-to-foundry-rules/",
+  "title": "Documentation | Legacy Foundry Rules setup (Taurus) > Migrate to Foundry Rules",
+  "context": "foundry-rules",
+  "en_bytes": 10822,
+  "zh_bytes": 10499
+ },
+ {
+  "file": "foundry-rules/object-model.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/object-model/",
+  "title": "Documentation | Core concepts > Object model",
+  "context": "foundry-rules",
+  "en_bytes": 2484,
+  "zh_bytes": 2572
+ },
+ {
+  "file": "foundry-rules/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/overview/",
+  "title": "Documentation | Foundry Rules > Overview",
+  "context": "foundry-rules",
+  "en_bytes": 1680,
+  "zh_bytes": 1787
+ },
+ {
+  "file": "foundry-rules/permitted-and-default-output-values.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/permitted-and-default-output-values/",
+  "title": "Documentation | Settings & customization > Permitted and default output values",
+  "context": "foundry-rules",
+  "en_bytes": 5492,
+  "zh_bytes": 5119
+ },
+ {
+  "file": "foundry-rules/rule-logic.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/rule-logic/",
+  "title": "Documentation | Core concepts > Rule logic",
+  "context": "foundry-rules",
+  "en_bytes": 3578,
+  "zh_bytes": 3384
+ },
+ {
+  "file": "foundry-rules/rule-permissions.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/rule-permissions/",
+  "title": "Documentation | Settings & customization > Permissions for editing rules",
+  "context": "foundry-rules",
+  "en_bytes": 2049,
+  "zh_bytes": 2097
+ },
+ {
+  "file": "foundry-rules/timeseries-concepts.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/timeseries-concepts/",
+  "title": "Documentation | Time series > Time series rules [Sunset]",
+  "context": "foundry-rules",
+  "en_bytes": 2933,
+  "zh_bytes": 3211
+ },
+ {
+  "file": "foundry-rules/upgrade-to-use-rule-actions.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/upgrade-to-use-rule-actions/",
+  "title": "Documentation | Legacy Foundry Rules setup (Taurus) > Upgrade to use rule Actions",
+  "context": "foundry-rules",
+  "en_bytes": 4206,
+  "zh_bytes": 4232
+ },
+ {
+  "file": "foundry-rules/workshop-application.md",
+  "url": "https://www.palantir.com/docs/foundry/foundry-rules/workshop-application/",
+  "title": "Documentation | Core concepts > Workshop application",
+  "context": "foundry-rules",
+  "en_bytes": 2515,
+  "zh_bytes": 2627
+ },
+ {
+  "file": "functions/functions.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/",
+  "title": "Documentation | Functions > Overview",
+  "context": "functions",
+  "en_bytes": 2657,
+  "zh_bytes": 2672
+ },
+ {
+  "file": "functions/add-dependencies.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/add-dependencies/",
+  "title": "Documentation | TypeScript v1 > Add NPM dependencies",
+  "context": "functions",
+  "en_bytes": 3666,
+  "zh_bytes": 3632
+ },
+ {
+  "file": "functions/api-calls.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/api-calls/",
+  "title": "Documentation | Language-agnostic features > Make API calls from functions",
+  "context": "functions",
+  "en_bytes": 16391,
+  "zh_bytes": 15772
+ },
+ {
+  "file": "functions/api-object-sets.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/api-object-sets/",
+  "title": "Documentation | Functions on objects > Object sets (TSv1)",
+  "context": "functions",
+  "en_bytes": 31657,
+  "zh_bytes": 29595
+ },
+ {
+  "file": "functions/api-objects-links.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/api-objects-links/",
+  "title": "Documentation | Functions on objects > Objects and links (TSv1)",
+  "context": "functions",
+  "en_bytes": 7425,
+  "zh_bytes": 7400
+ },
+ {
+  "file": "functions/api-ontology-edits.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/api-ontology-edits/",
+  "title": "Documentation | TypeScript v1 > Ontology edits",
+  "context": "functions",
+  "en_bytes": 10273,
+  "zh_bytes": 9574
+ },
+ {
+  "file": "functions/attachments.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/attachments/",
+  "title": "Documentation | Functions on objects > Attachments",
+  "context": "functions",
+  "en_bytes": 8687,
+  "zh_bytes": 8486
+ },
+ {
+  "file": "functions/branching-functions.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/branching-functions/",
+  "title": "Documentation | Functions > Branching functions",
+  "context": "functions",
+  "en_bytes": 5466,
+  "zh_bytes": 5057
+ },
+ {
+  "file": "functions/configure-notifications.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/configure-notifications/",
+  "title": "Documentation | Language-agnostic features > Configure notifications",
+  "context": "functions",
+  "en_bytes": 12348,
+  "zh_bytes": 12415
+ },
+ {
+  "file": "functions/create-custom-aggregation.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/create-custom-aggregation/",
+  "title": "Documentation | Functions on objects > Create a custom aggregation (TSv1)",
+  "context": "functions",
+  "en_bytes": 7235,
+  "zh_bytes": 7257
+ },
+ {
+  "file": "functions/custom-aliases.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/custom-aliases/",
+  "title": "Documentation | Aliases > Custom aliases",
+  "context": "functions",
+  "en_bytes": 3994,
+  "zh_bytes": 3992
+ },
+ {
+  "file": "functions/debug.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/debug/",
+  "title": "Documentation | TypeScript v1 > Debug functions",
+  "context": "functions",
+  "en_bytes": 5396,
+  "zh_bytes": 4974
+ },
+ {
+  "file": "functions/decorators.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/decorators/",
+  "title": "Documentation | TypeScript v1 > Decorators",
+  "context": "functions",
+  "en_bytes": 3004,
+  "zh_bytes": 2985
+ },
+ {
+  "file": "functions/edits-generate-id.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/edits-generate-id/",
+  "title": "Documentation | TypeScript v1 > Generate unique IDs for new objects",
+  "context": "functions",
+  "en_bytes": 2471,
+  "zh_bytes": 2566
+ },
+ {
+  "file": "functions/edits-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/edits-overview/",
+  "title": "Documentation | Language-agnostic features > Ontology edits",
+  "context": "functions",
+  "en_bytes": 8634,
+  "zh_bytes": 8344
+ },
+ {
+  "file": "functions/foo-getting-started.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/foo-getting-started/",
+  "title": "Documentation | Functions on objects > Getting started",
+  "context": "functions",
+  "en_bytes": 7899,
+  "zh_bytes": 7525
+ },
+ {
+  "file": "functions/function-interfaces.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/function-interfaces/",
+  "title": "Documentation | Models > Function interfaces",
+  "context": "functions",
+  "en_bytes": 5694,
+  "zh_bytes": 5234
+ },
+ {
+  "file": "functions/function-metrics.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/function-metrics/",
+  "title": "Documentation | Function consumption > Function metrics",
+  "context": "functions",
+  "en_bytes": 3789,
+  "zh_bytes": 3496
+ },
+ {
+  "file": "functions/functions-deployed.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/functions-deployed/",
+  "title": "Documentation | Language-agnostic features > Deploy functions",
+  "context": "functions",
+  "en_bytes": 6749,
+  "zh_bytes": 6214
+ },
+ {
+  "file": "functions/functions-on-models.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/functions-on-models/",
+  "title": "Documentation | Models > Functions on models",
+  "context": "functions",
+  "en_bytes": 12369,
+  "zh_bytes": 11615
+ },
+ {
+  "file": "functions/functions-on-objects.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/functions-on-objects/",
+  "title": "Documentation | Functions on objects > Overview",
+  "context": "functions",
+  "en_bytes": 2532,
+  "zh_bytes": 2574
+ },
+ {
+  "file": "functions/functions-settings.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/functions-settings/",
+  "title": "Documentation | Language-agnostic features > Functions settings",
+  "context": "functions",
+  "en_bytes": 3145,
+  "zh_bytes": 3027
+ },
+ {
+  "file": "functions/functions-versioning.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/functions-versioning/",
+  "title": "Documentation | Function management > Function versioning",
+  "context": "functions",
+  "en_bytes": 7491,
+  "zh_bytes": 6690
+ },
+ {
+  "file": "functions/getting-started.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/getting-started/",
+  "title": "Documentation | Functions > Getting started",
+  "context": "functions",
+  "en_bytes": 5807,
+  "zh_bytes": 5401
+ },
+ {
+  "file": "functions/instrumentation-telemetry.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/instrumentation-telemetry/",
+  "title": "Documentation | Function management > Instrumentation and telemetry",
+  "context": "functions",
+  "en_bytes": 4708,
+  "zh_bytes": 7536
+ },
+ {
+  "file": "functions/language-feature-support.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/language-feature-support/",
+  "title": "Documentation | Functions > Feature support by language",
+  "context": "functions",
+  "en_bytes": 8444,
+  "zh_bytes": 6790
+ },
+ {
+  "file": "functions/language-models-legacy.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/language-models-legacy/",
+  "title": "Documentation | Models > Legacy language models in functions",
+  "context": "functions",
+  "en_bytes": 5269,
+  "zh_bytes": 5139
+ },
+ {
+  "file": "functions/language-models-python-tsv2.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/language-models-python-tsv2/",
+  "title": "Documentation | Models > Language models in TypeScript v2 and Python functions",
+  "context": "functions",
+  "en_bytes": 4680,
+  "zh_bytes": 4800
+ },
+ {
+  "file": "functions/language-models.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/language-models/",
+  "title": "Documentation | Models > Language models in TypeScript v1 functions",
+  "context": "functions",
+  "en_bytes": 9019,
+  "zh_bytes": 8937
+ },
+ {
+  "file": "functions/local-sdks.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/local-sdks/",
+  "title": "Documentation | TypeScript v2 > Local Ontology SDKs",
+  "context": "functions",
+  "en_bytes": 2844,
+  "zh_bytes": 2807
+ },
+ {
+  "file": "functions/manage-functions.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/manage-functions/",
+  "title": "Documentation | Function management > Manage published functions",
+  "context": "functions",
+  "en_bytes": 7431,
+  "zh_bytes": 6898
+ },
+ {
+  "file": "functions/marketplace-functions.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/marketplace-functions/",
+  "title": "Documentation | Function management > Functions in Marketplace",
+  "context": "functions",
+  "en_bytes": 15310,
+  "zh_bytes": 13637
+ },
+ {
+  "file": "functions/media.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/media/",
+  "title": "Documentation | Functions on objects > Media",
+  "context": "functions",
+  "en_bytes": 43209,
+  "zh_bytes": 42847
+ },
+ {
+  "file": "functions/model-aliases.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/model-aliases/",
+  "title": "Documentation | Aliases > Model aliases",
+  "context": "functions",
+  "en_bytes": 2967,
+  "zh_bytes": 3080
+ },
+ {
+  "file": "functions/monitoring.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/monitoring/",
+  "title": "Documentation | Function management > Function monitoring",
+  "context": "functions",
+  "en_bytes": 2895,
+  "zh_bytes": 2874
+ },
+ {
+  "file": "functions/navigating-vscode.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/navigating-vscode/",
+  "title": "Documentation | Functions > Navigating VS Code",
+  "context": "functions",
+  "en_bytes": 8742,
+  "zh_bytes": 8434
+ },
+ {
+  "file": "functions/object-identifiers.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/object-identifiers/",
+  "title": "Documentation | Functions on objects > Object identifiers",
+  "context": "functions",
+  "en_bytes": 4127,
+  "zh_bytes": 4027
+ },
+ {
+  "file": "functions/ontology-imports.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/ontology-imports/",
+  "title": "Documentation | Functions on objects > Import object, interface, and link types",
+  "context": "functions",
+  "en_bytes": 3344,
+  "zh_bytes": 3325
+ },
+ {
+  "file": "functions/optimize-performance.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/optimize-performance/",
+  "title": "Documentation | Function consumption > Optimize performance",
+  "context": "functions",
+  "en_bytes": 45483,
+  "zh_bytes": 44831
+ },
+ {
+  "file": "functions/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/overview/",
+  "title": "Documentation | Functions > Overview",
+  "context": "functions",
+  "en_bytes": 2657,
+  "zh_bytes": 2667
+ },
+ {
+  "file": "functions/permissions.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/permissions/",
+  "title": "Documentation | Function management > Permissions",
+  "context": "functions",
+  "en_bytes": 9073,
+  "zh_bytes": 8283
+ },
+ {
+  "file": "functions/platform-sdk.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/platform-sdk/",
+  "title": "Documentation | Language-agnostic features > Use platform APIs with the Foundry platform SDK",
+  "context": "functions",
+  "en_bytes": 4899,
+  "zh_bytes": 5074
+ },
+ {
+  "file": "functions/python-functions-builder.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/python-functions-builder/",
+  "title": "Documentation | Python > Use Python functions in Pipeline Builder",
+  "context": "functions",
+  "en_bytes": 8052,
+  "zh_bytes": 7932
+ },
+ {
+  "file": "functions/python-functions-create-custom-aggregation.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/python-functions-create-custom-aggregation/",
+  "title": "Documentation | Python > Create a custom aggregation",
+  "context": "functions",
+  "en_bytes": 5285,
+  "zh_bytes": 5379
+ },
+ {
+  "file": "functions/python-functions-local-development.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/python-functions-local-development/",
+  "title": "Documentation | Python > Local development",
+  "context": "functions",
+  "en_bytes": 4901,
+  "zh_bytes": 4831
+ },
+ {
+  "file": "functions/python-functions-on-objects.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/python-functions-on-objects/",
+  "title": "Documentation | Python > Functions on objects",
+  "context": "functions",
+  "en_bytes": 4564,
+  "zh_bytes": 4427
+ },
+ {
+  "file": "functions/python-functions-workshop.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/python-functions-workshop/",
+  "title": "Documentation | Python > Use Python functions in Workshop",
+  "context": "functions",
+  "en_bytes": 6390,
+  "zh_bytes": 6226
+ },
+ {
+  "file": "functions/python-getting-started.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/python-getting-started/",
+  "title": "Documentation | Python > Getting started",
+  "context": "functions",
+  "en_bytes": 4728,
+  "zh_bytes": 4627
+ },
+ {
+  "file": "functions/python-ontology-edits.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/python-ontology-edits/",
+  "title": "Documentation | Python > Ontology edits",
+  "context": "functions",
+  "en_bytes": 9304,
+  "zh_bytes": 8913
+ },
+ {
+  "file": "functions/python-staged-writes.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/python-staged-writes/",
+  "title": "Documentation | Python > Staged writes",
+  "context": "functions",
+  "en_bytes": 10545,
+  "zh_bytes": 10254
+ },
+ {
+  "file": "functions/query-functions.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/query-functions/",
+  "title": "Documentation | Language-agnostic features > Publish and call query functions through API gateway",
+  "context": "functions",
+  "en_bytes": 7482,
+  "zh_bytes": 7390
+ },
+ {
+  "file": "functions/resource-imports-sidebar.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/resource-imports-sidebar/",
+  "title": "Documentation | TypeScript v1 > Import resources into Code Repositories",
+  "context": "functions",
+  "en_bytes": 8954,
+  "zh_bytes": 8678
+ },
+ {
+  "file": "functions/scoped-mode.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/scoped-mode/",
+  "title": "Documentation | Language-agnostic features > Use scoped mode",
+  "context": "functions",
+  "en_bytes": 19959,
+  "zh_bytes": 18875
+ },
+ {
+  "file": "functions/source-aliases.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/source-aliases/",
+  "title": "Documentation | Aliases > Source aliases",
+  "context": "functions",
+  "en_bytes": 4856,
+  "zh_bytes": 4813
+ },
+ {
+  "file": "functions/streaming-functions.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/streaming-functions/",
+  "title": "Documentation | Language-agnostic features > Streaming functions",
+  "context": "functions",
+  "en_bytes": 4966,
+  "zh_bytes": 5013
+ },
+ {
+  "file": "functions/types-reference.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/types-reference/",
+  "title": "Documentation | Functions > Types reference",
+  "context": "functions",
+  "en_bytes": 61064,
+  "zh_bytes": 55369
+ },
+ {
+  "file": "functions/typescript-error-types.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/typescript-error-types/",
+  "title": "Documentation | TypeScript v1 > Error types",
+  "context": "functions",
+  "en_bytes": 5608,
+  "zh_bytes": 5594
+ },
+ {
+  "file": "functions/typescript-v1-getting-started.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/typescript-v1-getting-started/",
+  "title": "Documentation | TypeScript v1 > Getting started",
+  "context": "functions",
+  "en_bytes": 4087,
+  "zh_bytes": 4071
+ },
+ {
+  "file": "functions/typescript-v2-getting-started.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/typescript-v2-getting-started/",
+  "title": "Documentation | TypeScript v2 > Getting started",
+  "context": "functions",
+  "en_bytes": 5137,
+  "zh_bytes": 5039
+ },
+ {
+  "file": "functions/typescript-v2-migration.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/typescript-v2-migration/",
+  "title": "Documentation | TypeScript v2 > Migrate from TypeScript v1 to TypeScript v2",
+  "context": "functions",
+  "en_bytes": 32151,
+  "zh_bytes": 31591
+ },
+ {
+  "file": "functions/typescript-v2-ontology-edits.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/typescript-v2-ontology-edits/",
+  "title": "Documentation | TypeScript v2 > Ontology edits",
+  "context": "functions",
+  "en_bytes": 10775,
+  "zh_bytes": 10343
+ },
+ {
+  "file": "functions/typescript-v2-staged-writes.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/typescript-v2-staged-writes/",
+  "title": "Documentation | TypeScript v2 > Staged writes",
+  "context": "functions",
+  "en_bytes": 12721,
+  "zh_bytes": 13821
+ },
+ {
+  "file": "functions/undefined-values.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/undefined-values/",
+  "title": "Documentation | TypeScript v1 > Handle undefined values",
+  "context": "functions",
+  "en_bytes": 1898,
+  "zh_bytes": 2046
+ },
+ {
+  "file": "functions/unit-test-dates-timestamps.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/unit-test-dates-timestamps/",
+  "title": "Documentation | Unit testing (TSv1) > Mock dates, timestamps, and UUIDs",
+  "context": "functions",
+  "en_bytes": 6435,
+  "zh_bytes": 6642
+ },
+ {
+  "file": "functions/unit-test-debugging.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/unit-test-debugging/",
+  "title": "Documentation | Unit testing (TSv1) > Debug",
+  "context": "functions",
+  "en_bytes": 653,
+  "zh_bytes": 831
+ },
+ {
+  "file": "functions/unit-test-getting-started.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/unit-test-getting-started/",
+  "title": "Documentation | Unit testing (TSv1) > Getting started",
+  "context": "functions",
+  "en_bytes": 1890,
+  "zh_bytes": 2105
+ },
+ {
+  "file": "functions/unit-test-object-searches.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/unit-test-object-searches/",
+  "title": "Documentation | Unit testing (TSv1) > Stub object searches and aggregations",
+  "context": "functions",
+  "en_bytes": 2946,
+  "zh_bytes": 3123
+ },
+ {
+  "file": "functions/unit-test-ontology-edits.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/unit-test-ontology-edits/",
+  "title": "Documentation | Unit testing (TSv1) > Verify Ontology edits",
+  "context": "functions",
+  "en_bytes": 16307,
+  "zh_bytes": 16228
+ },
+ {
+  "file": "functions/unit-test-stub-objects.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/unit-test-stub-objects/",
+  "title": "Documentation | Unit testing (TSv1) > Create stub objects",
+  "context": "functions",
+  "en_bytes": 857,
+  "zh_bytes": 1095
+ },
+ {
+  "file": "functions/unit-test-users-groups.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/unit-test-users-groups/",
+  "title": "Documentation | Unit testing (TSv1) > Mock users and groups",
+  "context": "functions",
+  "en_bytes": 2478,
+  "zh_bytes": 2734
+ },
+ {
+  "file": "functions/use-functions.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/use-functions/",
+  "title": "Documentation | Function consumption > Use functions in the platform",
+  "context": "functions",
+  "en_bytes": 7832,
+  "zh_bytes": 7465
+ },
+ {
+  "file": "functions/user-facing-error.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/user-facing-error/",
+  "title": "Documentation | Language-agnostic features > User-facing errors",
+  "context": "functions",
+  "en_bytes": 2443,
+  "zh_bytes": 2724
+ },
+ {
+  "file": "functions/version-range-dependencies-for-functions.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/version-range-dependencies-for-functions/",
+  "title": "Documentation | Function consumption > Version range dependencies",
+  "context": "functions",
+  "en_bytes": 4429,
+  "zh_bytes": 4300
+ },
+ {
+  "file": "functions/webhooks.md",
+  "url": "https://www.palantir.com/docs/foundry/functions/webhooks/",
+  "title": "Documentation | TypeScript v1 > Use webhooks",
+  "context": "functions",
+  "en_bytes": 18670,
+  "zh_bytes": 17508
+ },
+ {
+  "file": "interfaces/interfaces.md",
+  "url": "https://www.palantir.com/docs/foundry/interfaces/",
+  "title": "Documentation | Interfaces > Overview",
+  "context": "interfaces",
+  "en_bytes": 8049,
+  "zh_bytes": 7556
+ },
+ {
+  "file": "interfaces/create-interface.md",
+  "url": "https://www.palantir.com/docs/foundry/interfaces/create-interface/",
+  "title": "Documentation | Interfaces > Create an interface",
+  "context": "interfaces",
+  "en_bytes": 3899,
+  "zh_bytes": 3917
+ },
+ {
+  "file": "interfaces/edit-interface-definition.md",
+  "url": "https://www.palantir.com/docs/foundry/interfaces/edit-interface-definition/",
+  "title": "Documentation | Interfaces > Edit an interface definition",
+  "context": "interfaces",
+  "en_bytes": 4904,
+  "zh_bytes": 4532
+ },
+ {
+  "file": "interfaces/edit-interface-implementation.md",
+  "url": "https://www.palantir.com/docs/foundry/interfaces/edit-interface-implementation/",
+  "title": "Documentation | Interfaces > Edit an interface implementation",
+  "context": "interfaces",
+  "en_bytes": 918,
+  "zh_bytes": 1144
+ },
+ {
+  "file": "interfaces/extend-interface.md",
+  "url": "https://www.palantir.com/docs/foundry/interfaces/extend-interface/",
+  "title": "Documentation | Interfaces > Extend an interface",
+  "context": "interfaces",
+  "en_bytes": 1791,
+  "zh_bytes": 1875
+ },
+ {
+  "file": "interfaces/implement-interface.md",
+  "url": "https://www.palantir.com/docs/foundry/interfaces/implement-interface/",
+  "title": "Documentation | Interfaces > Implement an interface",
+  "context": "interfaces",
+  "en_bytes": 6262,
+  "zh_bytes": 6052
+ },
+ {
+  "file": "interfaces/interface-action-type-constraints.md",
+  "url": "https://www.palantir.com/docs/foundry/interfaces/interface-action-type-constraints/",
+  "title": "Documentation | Interfaces > Interface action type constraints",
+  "context": "interfaces",
+  "en_bytes": 11020,
+  "zh_bytes": 10099
+ },
+ {
+  "file": "interfaces/interface-link-types-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/interfaces/interface-link-types-overview/",
+  "title": "Documentation | Interfaces > Interface link types",
+  "context": "interfaces",
+  "en_bytes": 3986,
+  "zh_bytes": 3781
+ },
+ {
+  "file": "interfaces/interface-metadata.md",
+  "url": "https://www.palantir.com/docs/foundry/interfaces/interface-metadata/",
+  "title": "Documentation | Interfaces > Metadata reference",
+  "context": "interfaces",
+  "en_bytes": 1965,
+  "zh_bytes": 1967
+ },
+ {
+  "file": "interfaces/interface-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/interfaces/interface-overview/",
+  "title": "Documentation | Interfaces > Overview",
+  "context": "interfaces",
+  "en_bytes": 8049,
+  "zh_bytes": 7653
+ },
+ {
+  "file": "machinery/machinery.md",
+  "url": "https://www.palantir.com/docs/foundry/machinery/",
+  "title": "Documentation | Machinery > Overview",
+  "context": "machinery",
+  "en_bytes": 2067,
+  "zh_bytes": 2053
+ },
+ {
+  "file": "machinery/analyze-and-monitor.md",
+  "url": "https://www.palantir.com/docs/foundry/machinery/analyze-and-monitor/",
+  "title": "Documentation | Machinery > Analyze and monitor a process",
+  "context": "machinery",
+  "en_bytes": 8825,
+  "zh_bytes": 8315
+ },
+ {
+  "file": "machinery/connect-data.md",
+  "url": "https://www.palantir.com/docs/foundry/machinery/connect-data/",
+  "title": "Documentation | Machinery > Connect data to Machinery",
+  "context": "machinery",
+  "en_bytes": 6117,
+  "zh_bytes": 5828
+ },
+ {
+  "file": "machinery/core-concepts.md",
+  "url": "https://www.palantir.com/docs/foundry/machinery/core-concepts/",
+  "title": "Documentation | Machinery > Core concepts",
+  "context": "machinery",
+  "en_bytes": 3380,
+  "zh_bytes": 3341
+ },
+ {
+  "file": "machinery/draw-a-graph.md",
+  "url": "https://www.palantir.com/docs/foundry/machinery/draw-a-graph/",
+  "title": "Documentation | Machinery > Draw a graph",
+  "context": "machinery",
+  "en_bytes": 4594,
+  "zh_bytes": 4320
+ },
+ {
+  "file": "machinery/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/machinery/overview/",
+  "title": "Documentation | Machinery > Overview",
+  "context": "machinery",
+  "en_bytes": 2067,
+  "zh_bytes": 2077
+ },
+ {
+  "file": "machinery/process-mining.md",
+  "url": "https://www.palantir.com/docs/foundry/machinery/process-mining/",
+  "title": "Documentation | Machinery > Process mining",
+  "context": "machinery",
+  "en_bytes": 2617,
+  "zh_bytes": 2490
+ },
+ {
+  "file": "map/map.md",
+  "url": "https://www.palantir.com/docs/foundry/map/",
+  "title": "Documentation | Map > Overview",
+  "context": "map",
+  "en_bytes": 1145,
+  "zh_bytes": 1299
+ },
+ {
+  "file": "map/actions.md",
+  "url": "https://www.palantir.com/docs/foundry/map/actions/",
+  "title": "Documentation | Interact with maps > Actions",
+  "context": "map",
+  "en_bytes": 2008,
+  "zh_bytes": 2011
+ },
+ {
+  "file": "map/add-to-map.md",
+  "url": "https://www.palantir.com/docs/foundry/map/add-to-map/",
+  "title": "Documentation | Interact with maps > Add data to a map",
+  "context": "map",
+  "en_bytes": 4862,
+  "zh_bytes": 4902
+ },
+ {
+  "file": "map/annotations.md",
+  "url": "https://www.palantir.com/docs/foundry/map/annotations/",
+  "title": "Documentation | Interact with maps > Annotations",
+  "context": "map",
+  "en_bytes": 3524,
+  "zh_bytes": 3414
+ },
+ {
+  "file": "map/control-panel.md",
+  "url": "https://www.palantir.com/docs/foundry/map/control-panel/",
+  "title": "Documentation | Configuration > Control Panel",
+  "context": "map",
+  "en_bytes": 3299,
+  "zh_bytes": 3214
+ },
+ {
+  "file": "map/core-concepts.md",
+  "url": "https://www.palantir.com/docs/foundry/map/core-concepts/",
+  "title": "Documentation | Map > Core concepts",
+  "context": "map",
+  "en_bytes": 1960,
+  "zh_bytes": 2057
+ },
+ {
+  "file": "map/create-save-maps.md",
+  "url": "https://www.palantir.com/docs/foundry/map/create-save-maps/",
+  "title": "Documentation | Interact with maps > Create and save maps",
+  "context": "map",
+  "en_bytes": 785,
+  "zh_bytes": 977
+ },
+ {
+  "file": "map/events.md",
+  "url": "https://www.palantir.com/docs/foundry/map/events/",
+  "title": "Documentation | Time > Events",
+  "context": "map",
+  "en_bytes": 7093,
+  "zh_bytes": 7066
+ },
+ {
+  "file": "map/getting-started.md",
+  "url": "https://www.palantir.com/docs/foundry/map/getting-started/",
+  "title": "Documentation | Map > Getting started",
+  "context": "map",
+  "en_bytes": 4881,
+  "zh_bytes": 4878
+ },
+ {
+  "file": "map/histogram.md",
+  "url": "https://www.palantir.com/docs/foundry/map/histogram/",
+  "title": "Documentation | Interact with maps > Histogram and filtering",
+  "context": "map",
+  "en_bytes": 5788,
+  "zh_bytes": 5420
+ },
+ {
+  "file": "map/integrate-actions.md",
+  "url": "https://www.palantir.com/docs/foundry/map/integrate-actions/",
+  "title": "Documentation | Integrate data for the map > Ontology Actions for the map",
+  "context": "map",
+  "en_bytes": 2918,
+  "zh_bytes": 3026
+ },
+ {
+  "file": "map/integrate-functions.md",
+  "url": "https://www.palantir.com/docs/foundry/map/integrate-functions/",
+  "title": "Documentation | Integrate data for the map > Functions for the map",
+  "context": "map",
+  "en_bytes": 3917,
+  "zh_bytes": 4020
+ },
+ {
+  "file": "map/integrate-objects.md",
+  "url": "https://www.palantir.com/docs/foundry/map/integrate-objects/",
+  "title": "Documentation | Integrate data for the map > Ontology objects for the map",
+  "context": "map",
+  "en_bytes": 10028,
+  "zh_bytes": 9641
+ },
+ {
+  "file": "map/integrate-searcharounds.md",
+  "url": "https://www.palantir.com/docs/foundry/map/integrate-searcharounds/",
+  "title": "Documentation | Integrate data for the map > Search Arounds for the map",
+  "context": "map",
+  "en_bytes": 11725,
+  "zh_bytes": 11254
+ },
+ {
+  "file": "map/layer-editor.md",
+  "url": "https://www.palantir.com/docs/foundry/map/layer-editor/",
+  "title": "Documentation | Integrate data for the map > Map Layer Editor",
+  "context": "map",
+  "en_bytes": 4342,
+  "zh_bytes": 4307
+ },
+ {
+  "file": "map/layer-management.md",
+  "url": "https://www.palantir.com/docs/foundry/map/layer-management/",
+  "title": "Documentation | Interact with maps > Layer management",
+  "context": "map",
+  "en_bytes": 1567,
+  "zh_bytes": 1776
+ },
+ {
+  "file": "map/map-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/map/map-overview/",
+  "title": "Documentation | Interact with maps > Map interface overview",
+  "context": "map",
+  "en_bytes": 1504,
+  "zh_bytes": 1627
+ },
+ {
+  "file": "map/marketplace-map-templates.md",
+  "url": "https://www.palantir.com/docs/foundry/map/marketplace-map-templates/",
+  "title": "Documentation | Map > Add Map templates to a Marketplace product",
+  "context": "map",
+  "en_bytes": 880,
+  "zh_bytes": 1152
+ },
+ {
+  "file": "map/navigation.md",
+  "url": "https://www.palantir.com/docs/foundry/map/navigation/",
+  "title": "Documentation | Interact with maps > Navigation",
+  "context": "map",
+  "en_bytes": 2240,
+  "zh_bytes": 2334
+ },
+ {
+  "file": "map/objects-loading-methods.md",
+  "url": "https://www.palantir.com/docs/foundry/map/objects-loading-methods/",
+  "title": "Documentation | Visualize Ontology data > Loading methods",
+  "context": "map",
+  "en_bytes": 3460,
+  "zh_bytes": 3438
+ },
+ {
+  "file": "map/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/map/overview/",
+  "title": "Documentation | Map > Overview",
+  "context": "map",
+  "en_bytes": 1145,
+  "zh_bytes": 1286
+ },
+ {
+  "file": "map/selection.md",
+  "url": "https://www.palantir.com/docs/foundry/map/selection/",
+  "title": "Documentation | Interact with maps > Selection",
+  "context": "map",
+  "en_bytes": 7282,
+  "zh_bytes": 7007
+ },
+ {
+  "file": "map/series-panel.md",
+  "url": "https://www.palantir.com/docs/foundry/map/series-panel/",
+  "title": "Documentation | Time > Series panel [Planned deprecation]",
+  "context": "map",
+  "en_bytes": 2242,
+  "zh_bytes": 2446
+ },
+ {
+  "file": "map/settings.md",
+  "url": "https://www.palantir.com/docs/foundry/map/settings/",
+  "title": "Documentation | Configuration > Settings",
+  "context": "map",
+  "en_bytes": 2673,
+  "zh_bytes": 2631
+ },
+ {
+  "file": "map/shapes.md",
+  "url": "https://www.palantir.com/docs/foundry/map/shapes/",
+  "title": "Documentation | Interact with maps > Shapes",
+  "context": "map",
+  "en_bytes": 2858,
+  "zh_bytes": 2814
+ },
+ {
+  "file": "map/templates.md",
+  "url": "https://www.palantir.com/docs/foundry/map/templates/",
+  "title": "Documentation | Templates and Workshop widget > Map templates",
+  "context": "map",
+  "en_bytes": 3593,
+  "zh_bytes": 3517
+ },
+ {
+  "file": "map/time-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/map/time-overview/",
+  "title": "Documentation | Time > Overview",
+  "context": "map",
+  "en_bytes": 2994,
+  "zh_bytes": 3100
+ },
+ {
+  "file": "map/time-selection.md",
+  "url": "https://www.palantir.com/docs/foundry/map/time-selection/",
+  "title": "Documentation | Time > Time selection",
+  "context": "map",
+  "en_bytes": 1499,
+  "zh_bytes": 1551
+ },
+ {
+  "file": "map/time-series.md",
+  "url": "https://www.palantir.com/docs/foundry/map/time-series/",
+  "title": "Documentation | Time > Time series",
+  "context": "map",
+  "en_bytes": 3725,
+  "zh_bytes": 3964
+ },
+ {
+  "file": "map/timeline.md",
+  "url": "https://www.palantir.com/docs/foundry/map/timeline/",
+  "title": "Documentation | Time > Timeline",
+  "context": "map",
+  "en_bytes": 9996,
+  "zh_bytes": 9849
+ },
+ {
+  "file": "map/visualize-choropleths.md",
+  "url": "https://www.palantir.com/docs/foundry/map/visualize-choropleths/",
+  "title": "Documentation | Visualize Ontology data > Choropleths",
+  "context": "map",
+  "en_bytes": 4844,
+  "zh_bytes": 4668
+ },
+ {
+  "file": "map/visualize-clusters.md",
+  "url": "https://www.palantir.com/docs/foundry/map/visualize-clusters/",
+  "title": "Documentation | Visualize Ontology data > Clusters",
+  "context": "map",
+  "en_bytes": 1625,
+  "zh_bytes": 1684
+ },
+ {
+  "file": "map/visualize-objects.md",
+  "url": "https://www.palantir.com/docs/foundry/map/visualize-objects/",
+  "title": "Documentation | Visualize Ontology data > Overview",
+  "context": "map",
+  "en_bytes": 11861,
+  "zh_bytes": 11072
+ },
+ {
+  "file": "map/visualize-points.md",
+  "url": "https://www.palantir.com/docs/foundry/map/visualize-points/",
+  "title": "Documentation | Visualize Ontology data > Points (icons and circles)",
+  "context": "map",
+  "en_bytes": 3815,
+  "zh_bytes": 3379
+ },
+ {
+  "file": "map/visualize-polygons-lines.md",
+  "url": "https://www.palantir.com/docs/foundry/map/visualize-polygons-lines/",
+  "title": "Documentation | Visualize Ontology data > Lines and polygons",
+  "context": "map",
+  "en_bytes": 2564,
+  "zh_bytes": 2183
+ },
+ {
+  "file": "map/visualize-timeline.md",
+  "url": "https://www.palantir.com/docs/foundry/map/visualize-timeline/",
+  "title": "Documentation | Visualize Ontology data > Timeline events",
+  "context": "map",
+  "en_bytes": 3094,
+  "zh_bytes": 3238
+ },
+ {
+  "file": "map/visualize-tracks.md",
+  "url": "https://www.palantir.com/docs/foundry/map/visualize-tracks/",
+  "title": "Documentation | Visualize Ontology data > Tracks (moving objects)",
+  "context": "map",
+  "en_bytes": 4686,
+  "zh_bytes": 4519
+ },
+ {
+  "file": "map/widget.md",
+  "url": "https://www.palantir.com/docs/foundry/map/widget/",
+  "title": "Documentation | Templates and Workshop widget > Embed a Map template in a Workshop module",
+  "context": "map",
+  "en_bytes": 5284,
+  "zh_bytes": 4988
+ },
+ {
+  "file": "object-backend/object-backend.md",
+  "url": "https://www.palantir.com/docs/foundry/object-backend/",
+  "title": "Documentation | Overview and getting started > Overview",
+  "context": "object-backend",
+  "en_bytes": 9393,
+  "zh_bytes": 8612
+ },
+ {
+  "file": "object-backend/aggregation-considerations.md",
+  "url": "https://www.palantir.com/docs/foundry/object-backend/aggregation-considerations/",
+  "title": "Documentation | Overview and getting started > Aggregation considerations",
+  "context": "object-backend",
+  "en_bytes": 4787,
+  "zh_bytes": 4939
+ },
+ {
+  "file": "object-backend/object-storage-v2-breaking-changes.md",
+  "url": "https://www.palantir.com/docs/foundry/object-backend/object-storage-v2-breaking-changes/",
+  "title": "Documentation | Overview and getting started > Breaking changes between OSv1 and OSv2",
+  "context": "object-backend",
+  "en_bytes": 5741,
+  "zh_bytes": 5466
+ },
+ {
+  "file": "object-backend/osv1-osv2-migration.md",
+  "url": "https://www.palantir.com/docs/foundry/object-backend/osv1-osv2-migration/",
+  "title": "Documentation | Overview and getting started > Migrate from OSv1 to OSv2",
+  "context": "object-backend",
+  "en_bytes": 13553,
+  "zh_bytes": 12587
+ },
+ {
+  "file": "object-backend/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/object-backend/overview/",
+  "title": "Documentation | Overview and getting started > Overview",
+  "context": "object-backend",
+  "en_bytes": 9393,
+  "zh_bytes": 8610
+ },
+ {
+  "file": "object-databases/object-databases.md",
+  "url": "https://www.palantir.com/docs/foundry/object-databases/",
+  "title": "Documentation | Object databases > Object Storage v1 (Phonograph) [Planned deprecation]",
+  "context": "object-databases",
+  "en_bytes": 4169,
+  "zh_bytes": 4211
+ },
+ {
+  "file": "object-databases/object-storage-v1.md",
+  "url": "https://www.palantir.com/docs/foundry/object-databases/object-storage-v1/",
+  "title": "Documentation | Object databases > Object Storage v1 (Phonograph) [Planned deprecation]",
+  "context": "object-databases",
+  "en_bytes": 4169,
+  "zh_bytes": 4238
+ },
+ {
+  "file": "object-edits/object-edits.md",
+  "url": "https://www.palantir.com/docs/foundry/object-edits/",
+  "title": "Documentation | Object edits and materializations > Overview",
+  "context": "object-edits",
+  "en_bytes": 1503,
+  "zh_bytes": 1686
+ },
+ {
+  "file": "object-edits/how-edits-applied.md",
+  "url": "https://www.palantir.com/docs/foundry/object-edits/how-edits-applied/",
+  "title": "Documentation | Object edits and materializations > How user edits are applied",
+  "context": "object-edits",
+  "en_bytes": 20330,
+  "zh_bytes": 18923
+ },
+ {
+  "file": "object-edits/materializations.md",
+  "url": "https://www.palantir.com/docs/foundry/object-edits/materializations/",
+  "title": "Documentation | Object edits and materializations > Materializations",
+  "context": "object-edits",
+  "en_bytes": 16245,
+  "zh_bytes": 14620
+ },
+ {
+  "file": "object-edits/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/object-edits/overview/",
+  "title": "Documentation | Object edits and materializations > Overview",
+  "context": "object-edits",
+  "en_bytes": 1503,
+  "zh_bytes": 1700
+ },
+ {
+  "file": "object-edits/permission-checks.md",
+  "url": "https://www.palantir.com/docs/foundry/object-edits/permission-checks/",
+  "title": "Documentation | Object edits and materializations > Permission checks for Actions",
+  "context": "object-edits",
+  "en_bytes": 3949,
+  "zh_bytes": 3894
+ },
+ {
+  "file": "object-edits/schema-migrations.md",
+  "url": "https://www.palantir.com/docs/foundry/object-edits/schema-migrations/",
+  "title": "Documentation | Object edits and materializations > Manage schema changes",
+  "context": "object-edits",
+  "en_bytes": 9233,
+  "zh_bytes": 8449
+ },
+ {
+  "file": "object-edits/user-edit-history.md",
+  "url": "https://www.palantir.com/docs/foundry/object-edits/user-edit-history/",
+  "title": "Documentation | Object edits and materializations > Enable user edit history",
+  "context": "object-edits",
+  "en_bytes": 3171,
+  "zh_bytes": 3200
+ },
+ {
+  "file": "object-explorer/object-explorer.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/",
+  "title": "Documentation | Object Explorer > Overview",
+  "context": "object-explorer",
+  "en_bytes": 1474,
+  "zh_bytes": 1623
+ },
+ {
+  "file": "object-explorer/analyze-sql.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/analyze-sql/",
+  "title": "Documentation | Search and explore objects > Analyze using SQL",
+  "context": "object-explorer",
+  "en_bytes": 3946,
+  "zh_bytes": 4069
+ },
+ {
+  "file": "object-explorer/apply-actions.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/apply-actions/",
+  "title": "Documentation | Analyze and compare > Apply Actions",
+  "context": "object-explorer",
+  "en_bytes": 1372,
+  "zh_bytes": 1544
+ },
+ {
+  "file": "object-explorer/compare-object-sets.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/compare-object-sets/",
+  "title": "Documentation | Analyze and compare > Compare object sets",
+  "context": "object-explorer",
+  "en_bytes": 3644,
+  "zh_bytes": 3607
+ },
+ {
+  "file": "object-explorer/configure.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/configure/",
+  "title": "Documentation | Object Explorer > Configure Object Explorer",
+  "context": "object-explorer",
+  "en_bytes": 7374,
+  "zh_bytes": 7401
+ },
+ {
+  "file": "object-explorer/explore-charts.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/explore-charts/",
+  "title": "Documentation | Analyze and compare > Explore with charts",
+  "context": "object-explorer",
+  "en_bytes": 11169,
+  "zh_bytes": 11444
+ },
+ {
+  "file": "object-explorer/filter-results.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/filter-results/",
+  "title": "Documentation | Analyze and compare > Filter results",
+  "context": "object-explorer",
+  "en_bytes": 5590,
+  "zh_bytes": 5570
+ },
+ {
+  "file": "object-explorer/generate-urls.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/generate-urls/",
+  "title": "Documentation | Object Explorer > Generate Object Explorer URLs",
+  "context": "object-explorer",
+  "en_bytes": 4443,
+  "zh_bytes": 4573
+ },
+ {
+  "file": "object-explorer/getting-started.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/getting-started/",
+  "title": "Documentation | Object Explorer > Getting started",
+  "context": "object-explorer",
+  "en_bytes": 4514,
+  "zh_bytes": 5105
+ },
+ {
+  "file": "object-explorer/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/overview/",
+  "title": "Documentation | Object Explorer > Overview",
+  "context": "object-explorer",
+  "en_bytes": 1474,
+  "zh_bytes": 1564
+ },
+ {
+  "file": "object-explorer/pivot-linked.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/pivot-linked/",
+  "title": "Documentation | Analyze and compare > Pivot to explore linked objects",
+  "context": "object-explorer",
+  "en_bytes": 1558,
+  "zh_bytes": 1656
+ },
+ {
+  "file": "object-explorer/save-explorations.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/save-explorations/",
+  "title": "Documentation | Analyze and compare > Save explorations",
+  "context": "object-explorer",
+  "en_bytes": 2182,
+  "zh_bytes": 2307
+ },
+ {
+  "file": "object-explorer/save-lists.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/save-lists/",
+  "title": "Documentation | Analyze and compare > Save lists",
+  "context": "object-explorer",
+  "en_bytes": 2192,
+  "zh_bytes": 2366
+ },
+ {
+  "file": "object-explorer/search-objects.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/search-objects/",
+  "title": "Documentation | Search and explore objects > Search for objects",
+  "context": "object-explorer",
+  "en_bytes": 3691,
+  "zh_bytes": 4108
+ },
+ {
+  "file": "object-explorer/search-syntax.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/search-syntax/",
+  "title": "Documentation | Search and explore objects > Search syntax",
+  "context": "object-explorer",
+  "en_bytes": 3972,
+  "zh_bytes": 3803
+ },
+ {
+  "file": "object-explorer/understanding-text-search.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/understanding-text-search/",
+  "title": "Documentation | Search and explore objects > Understanding text search",
+  "context": "object-explorer",
+  "en_bytes": 14420,
+  "zh_bytes": 13992
+ },
+ {
+  "file": "object-explorer/view-results.md",
+  "url": "https://www.palantir.com/docs/foundry/object-explorer/view-results/",
+  "title": "Documentation | Analyze and compare > View results",
+  "context": "object-explorer",
+  "en_bytes": 5425,
+  "zh_bytes": 5323
+ },
+ {
+  "file": "object-indexing/object-indexing.md",
+  "url": "https://www.palantir.com/docs/foundry/object-indexing/",
+  "title": "Documentation | Indexing > Overview",
+  "context": "object-indexing",
+  "en_bytes": 1299,
+  "zh_bytes": 1447
+ },
+ {
+  "file": "object-indexing/data-restrictions.md",
+  "url": "https://www.palantir.com/docs/foundry/object-indexing/data-restrictions/",
+  "title": "Documentation | Indexing > Data restrictions",
+  "context": "object-indexing",
+  "en_bytes": 4662,
+  "zh_bytes": 4407
+ },
+ {
+  "file": "object-indexing/direct-datasources.md",
+  "url": "https://www.palantir.com/docs/foundry/object-indexing/direct-datasources/",
+  "title": "Documentation | Indexing > Direct datasources",
+  "context": "object-indexing",
+  "en_bytes": 7745,
+  "zh_bytes": 7590
+ },
+ {
+  "file": "object-indexing/faq.md",
+  "url": "https://www.palantir.com/docs/foundry/object-indexing/faq/",
+  "title": "Documentation | Indexing > FAQ",
+  "context": "object-indexing",
+  "en_bytes": 11152,
+  "zh_bytes": 10349
+ },
+ {
+  "file": "object-indexing/funnel-batch-pipelines.md",
+  "url": "https://www.palantir.com/docs/foundry/object-indexing/funnel-batch-pipelines/",
+  "title": "Documentation | Indexing > Funnel batch pipelines",
+  "context": "object-indexing",
+  "en_bytes": 13649,
+  "zh_bytes": 12811
+ },
+ {
+  "file": "object-indexing/funnel-streaming-pipelines.md",
+  "url": "https://www.palantir.com/docs/foundry/object-indexing/funnel-streaming-pipelines/",
+  "title": "Documentation | Indexing > Funnel streaming pipelines",
+  "context": "object-indexing",
+  "en_bytes": 7338,
+  "zh_bytes": 6968
+ },
+ {
+  "file": "object-indexing/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/object-indexing/overview/",
+  "title": "Documentation | Indexing > Overview",
+  "context": "object-indexing",
+  "en_bytes": 1299,
+  "zh_bytes": 1444
+ },
+ {
+  "file": "object-link-types/object-link-types.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/",
+  "title": "Documentation | Object and link types > Types reference",
+  "context": "object-link-types",
+  "en_bytes": 4803,
+  "zh_bytes": 4453
+ },
+ {
+  "file": "object-link-types/allow-editing.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/allow-editing/",
+  "title": "Documentation | Object and link types > Allow users to edit objects and links",
+  "context": "object-link-types",
+  "en_bytes": 2946,
+  "zh_bytes": 2900
+ },
+ {
+  "file": "object-link-types/base-types.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/base-types/",
+  "title": "Documentation | Properties > Base types",
+  "context": "object-link-types",
+  "en_bytes": 4651,
+  "zh_bytes": 4583
+ },
+ {
+  "file": "object-link-types/conditional-formatting.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/conditional-formatting/",
+  "title": "Documentation | Properties > Add conditional formatting",
+  "context": "object-link-types",
+  "en_bytes": 6190,
+  "zh_bytes": 6380
+ },
+ {
+  "file": "object-link-types/create-link-type.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/create-link-type/",
+  "title": "Documentation | Link types > Create a link type",
+  "context": "object-link-types",
+  "en_bytes": 14121,
+  "zh_bytes": 13232
+ },
+ {
+  "file": "object-link-types/create-object-type.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/create-object-type/",
+  "title": "Documentation | Object types > Create an object type",
+  "context": "object-link-types",
+  "en_bytes": 23484,
+  "zh_bytes": 21870
+ },
+ {
+  "file": "object-link-types/create-ontology-objects-from-gaia.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/create-ontology-objects-from-gaia/",
+  "title": "Documentation | Object types > Create Ontology objects from Gaia",
+  "context": "object-link-types",
+  "en_bytes": 56308,
+  "zh_bytes": 51629
+ },
+ {
+  "file": "object-link-types/create-shared-property.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/create-shared-property/",
+  "title": "Documentation | Shared properties > Create shared properties",
+  "context": "object-link-types",
+  "en_bytes": 3096,
+  "zh_bytes": 3075
+ },
+ {
+  "file": "object-link-types/create-struct-type.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/create-struct-type/",
+  "title": "Documentation | Structs > Create a struct type",
+  "context": "object-link-types",
+  "en_bytes": 1502,
+  "zh_bytes": 1890
+ },
+ {
+  "file": "object-link-types/create-value-type.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/create-value-type/",
+  "title": "Documentation | Value types > Create a value type",
+  "context": "object-link-types",
+  "en_bytes": 1505,
+  "zh_bytes": 1659
+ },
+ {
+  "file": "object-link-types/derived-properties.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/derived-properties/",
+  "title": "Documentation | Properties > Derived properties",
+  "context": "object-link-types",
+  "en_bytes": 6787,
+  "zh_bytes": 6491
+ },
+ {
+  "file": "object-link-types/edit-link-types.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/edit-link-types/",
+  "title": "Documentation | Link types > Edit link types",
+  "context": "object-link-types",
+  "en_bytes": 7610,
+  "zh_bytes": 7521
+ },
+ {
+  "file": "object-link-types/edit-object-type.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/edit-object-type/",
+  "title": "Documentation | Object types > Edit object types",
+  "context": "object-link-types",
+  "en_bytes": 12869,
+  "zh_bytes": 12165
+ },
+ {
+  "file": "object-link-types/edit-only-properties.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/edit-only-properties/",
+  "title": "Documentation | Properties > Edit-only properties",
+  "context": "object-link-types",
+  "en_bytes": 2432,
+  "zh_bytes": 2429
+ },
+ {
+  "file": "object-link-types/edit-properties.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/edit-properties/",
+  "title": "Documentation | Properties > Edit object type properties",
+  "context": "object-link-types",
+  "en_bytes": 5155,
+  "zh_bytes": 4842
+ },
+ {
+  "file": "object-link-types/edit-shared-property.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/edit-shared-property/",
+  "title": "Documentation | Shared properties > Edit shared properties",
+  "context": "object-link-types",
+  "en_bytes": 3332,
+  "zh_bytes": 3266
+ },
+ {
+  "file": "object-link-types/edit-struct-type.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/edit-struct-type/",
+  "title": "Documentation | Structs > Edit struct types",
+  "context": "object-link-types",
+  "en_bytes": 1134,
+  "zh_bytes": 1377
+ },
+ {
+  "file": "object-link-types/enable-gotham-integration.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/enable-gotham-integration/",
+  "title": "Documentation | Object types > Enable Gotham integration",
+  "context": "object-link-types",
+  "en_bytes": 8965,
+  "zh_bytes": 8706
+ },
+ {
+  "file": "object-link-types/link-type-metadata.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/link-type-metadata/",
+  "title": "Documentation | Link types > Metadata reference",
+  "context": "object-link-types",
+  "en_bytes": 4727,
+  "zh_bytes": 4715
+ },
+ {
+  "file": "object-link-types/link-types-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/link-types-overview/",
+  "title": "Documentation | Link types > Overview",
+  "context": "object-link-types",
+  "en_bytes": 4321,
+  "zh_bytes": 4264
+ },
+ {
+  "file": "object-link-types/mandatory-control-properties.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/mandatory-control-properties/",
+  "title": "Documentation | Properties > Mandatory control properties",
+  "context": "object-link-types",
+  "en_bytes": 13441,
+  "zh_bytes": 11746
+ },
+ {
+  "file": "object-link-types/marketplace-ontology-types.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/marketplace-ontology-types/",
+  "title": "Documentation | Object and link types > Add Ontology types to a Marketplace product",
+  "context": "object-link-types",
+  "en_bytes": 3193,
+  "zh_bytes": 3448
+ },
+ {
+  "file": "object-link-types/metadata-render-hints.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/metadata-render-hints/",
+  "title": "Documentation | Metadata > Render hints",
+  "context": "object-link-types",
+  "en_bytes": 5582,
+  "zh_bytes": 5399
+ },
+ {
+  "file": "object-link-types/metadata-statuses.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/metadata-statuses/",
+  "title": "Documentation | Metadata > Statuses",
+  "context": "object-link-types",
+  "en_bytes": 8634,
+  "zh_bytes": 8047
+ },
+ {
+  "file": "object-link-types/metadata-typeclasses.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/metadata-typeclasses/",
+  "title": "Documentation | Metadata > Type classes",
+  "context": "object-link-types",
+  "en_bytes": 18212,
+  "zh_bytes": 16751
+ },
+ {
+  "file": "object-link-types/object-type-metadata.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/object-type-metadata/",
+  "title": "Documentation | Object types > Metadata reference",
+  "context": "object-link-types",
+  "en_bytes": 3188,
+  "zh_bytes": 3271
+ },
+ {
+  "file": "object-link-types/object-types-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/object-types-overview/",
+  "title": "Documentation | Object types > Overview",
+  "context": "object-link-types",
+  "en_bytes": 2667,
+  "zh_bytes": 2615
+ },
+ {
+  "file": "object-link-types/properties-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/properties-overview/",
+  "title": "Documentation | Properties > Overview",
+  "context": "object-link-types",
+  "en_bytes": 11849,
+  "zh_bytes": 11941
+ },
+ {
+  "file": "object-link-types/property-metadata.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/property-metadata/",
+  "title": "Documentation | Properties > Metadata reference",
+  "context": "object-link-types",
+  "en_bytes": 5383,
+  "zh_bytes": 5142
+ },
+ {
+  "file": "object-link-types/property-reducers.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/property-reducers/",
+  "title": "Documentation | Properties > Property reducers",
+  "context": "object-link-types",
+  "en_bytes": 12986,
+  "zh_bytes": 12381
+ },
+ {
+  "file": "object-link-types/required-properties.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/required-properties/",
+  "title": "Documentation | Properties > Required properties",
+  "context": "object-link-types",
+  "en_bytes": 6186,
+  "zh_bytes": 6003
+ },
+ {
+  "file": "object-link-types/shared-property-metadata.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/shared-property-metadata/",
+  "title": "Documentation | Shared properties > Metadata reference",
+  "context": "object-link-types",
+  "en_bytes": 2453,
+  "zh_bytes": 2451
+ },
+ {
+  "file": "object-link-types/shared-property-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/shared-property-overview/",
+  "title": "Documentation | Shared properties > Overview",
+  "context": "object-link-types",
+  "en_bytes": 1433,
+  "zh_bytes": 1674
+ },
+ {
+  "file": "object-link-types/struct-automapping.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/struct-automapping/",
+  "title": "Documentation | Structs > Automapping struct types",
+  "context": "object-link-types",
+  "en_bytes": 1333,
+  "zh_bytes": 1665
+ },
+ {
+  "file": "object-link-types/struct-main-fields.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/struct-main-fields/",
+  "title": "Documentation | Structs > Designate struct main fields",
+  "context": "object-link-types",
+  "en_bytes": 6406,
+  "zh_bytes": 6587
+ },
+ {
+  "file": "object-link-types/struct-shared-properties.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/struct-shared-properties/",
+  "title": "Documentation | Structs > Structs and shared properties",
+  "context": "object-link-types",
+  "en_bytes": 3329,
+  "zh_bytes": 3688
+ },
+ {
+  "file": "object-link-types/structs-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/structs-overview/",
+  "title": "Documentation | Structs > Overview",
+  "context": "object-link-types",
+  "en_bytes": 4031,
+  "zh_bytes": 4095
+ },
+ {
+  "file": "object-link-types/type-groups.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/type-groups/",
+  "title": "Documentation | Object and link types > Object type groups",
+  "context": "object-link-types",
+  "en_bytes": 3153,
+  "zh_bytes": 3093
+ },
+ {
+  "file": "object-link-types/type-reference.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/type-reference/",
+  "title": "Documentation | Object and link types > Types reference",
+  "context": "object-link-types",
+  "en_bytes": 4803,
+  "zh_bytes": 4468
+ },
+ {
+  "file": "object-link-types/use-shared-property.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/use-shared-property/",
+  "title": "Documentation | Shared properties > Use shared properties on object types",
+  "context": "object-link-types",
+  "en_bytes": 2025,
+  "zh_bytes": 2052
+ },
+ {
+  "file": "object-link-types/use-value-type.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/use-value-type/",
+  "title": "Documentation | Value types > Use value types",
+  "context": "object-link-types",
+  "en_bytes": 2733,
+  "zh_bytes": 2693
+ },
+ {
+  "file": "object-link-types/value-formatting.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/value-formatting/",
+  "title": "Documentation | Properties > Add value formatting",
+  "context": "object-link-types",
+  "en_bytes": 6741,
+  "zh_bytes": 6748
+ },
+ {
+  "file": "object-link-types/value-type-constraints.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/value-type-constraints/",
+  "title": "Documentation | Value types > Value type constraints",
+  "context": "object-link-types",
+  "en_bytes": 1768,
+  "zh_bytes": 1899
+ },
+ {
+  "file": "object-link-types/value-types-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/value-types-overview/",
+  "title": "Documentation | Value types > Overview",
+  "context": "object-link-types",
+  "en_bytes": 2480,
+  "zh_bytes": 2547
+ },
+ {
+  "file": "object-link-types/value-types-permissions.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/value-types-permissions/",
+  "title": "Documentation | Value types > Value type permissions",
+  "context": "object-link-types",
+  "en_bytes": 657,
+  "zh_bytes": 882
+ },
+ {
+  "file": "object-link-types/value-types-versions.md",
+  "url": "https://www.palantir.com/docs/foundry/object-link-types/value-types-versions/",
+  "title": "Documentation | Value types > Value type versions",
+  "context": "object-link-types",
+  "en_bytes": 1111,
+  "zh_bytes": 1297
+ },
+ {
+  "file": "object-monitors/object-monitors.md",
+  "url": "https://www.palantir.com/docs/foundry/object-monitors/",
+  "title": "Documentation | Object Monitors [Sunset] > Overview",
+  "context": "object-monitors",
+  "en_bytes": 3575,
+  "zh_bytes": 3372
+ },
+ {
+  "file": "object-monitors/actions.md",
+  "url": "https://www.palantir.com/docs/foundry/object-monitors/actions/",
+  "title": "Documentation | Core concepts > Actions",
+  "context": "object-monitors",
+  "en_bytes": 2857,
+  "zh_bytes": 2619
+ },
+ {
+  "file": "object-monitors/activity.md",
+  "url": "https://www.palantir.com/docs/foundry/object-monitors/activity/",
+  "title": "Documentation | Core concepts > Activity",
+  "context": "object-monitors",
+  "en_bytes": 2874,
+  "zh_bytes": 2750
+ },
+ {
+  "file": "object-monitors/condition.md",
+  "url": "https://www.palantir.com/docs/foundry/object-monitors/condition/",
+  "title": "Documentation | Core concepts > Conditions",
+  "context": "object-monitors",
+  "en_bytes": 4474,
+  "zh_bytes": 4255
+ },
+ {
+  "file": "object-monitors/create-new-object-monitor.md",
+  "url": "https://www.palantir.com/docs/foundry/object-monitors/create_new_object_monitor/",
+  "title": "Documentation | Object Monitors [Sunset] > Create a new object monitor",
+  "context": "object-monitors",
+  "en_bytes": 5537,
+  "zh_bytes": 5864
+ },
+ {
+  "file": "object-monitors/errors.md",
+  "url": "https://www.palantir.com/docs/foundry/object-monitors/errors/",
+  "title": "Documentation | Object Monitors [Sunset] > Error reference",
+  "context": "object-monitors",
+  "en_bytes": 2786,
+  "zh_bytes": 2662
+ },
+ {
+  "file": "object-monitors/evaluation.md",
+  "url": "https://www.palantir.com/docs/foundry/object-monitors/evaluation/",
+  "title": "Documentation | Core concepts > Evaluation",
+  "context": "object-monitors",
+  "en_bytes": 3596,
+  "zh_bytes": 3392
+ },
+ {
+  "file": "object-monitors/input.md",
+  "url": "https://www.palantir.com/docs/foundry/object-monitors/input/",
+  "title": "Documentation | Core concepts > Inputs",
+  "context": "object-monitors",
+  "en_bytes": 1703,
+  "zh_bytes": 1744
+ },
+ {
+  "file": "object-monitors/limits.md",
+  "url": "https://www.palantir.com/docs/foundry/object-monitors/limits/",
+  "title": "Documentation | Object Monitors [Sunset] > Monitoring limits",
+  "context": "object-monitors",
+  "en_bytes": 1363,
+  "zh_bytes": 1361
+ },
+ {
+  "file": "object-monitors/monitor.md",
+  "url": "https://www.palantir.com/docs/foundry/object-monitors/monitor/",
+  "title": "Documentation | Core concepts > Monitors",
+  "context": "object-monitors",
+  "en_bytes": 2302,
+  "zh_bytes": 2374
+ },
+ {
+  "file": "object-monitors/notifications.md",
+  "url": "https://www.palantir.com/docs/foundry/object-monitors/notifications/",
+  "title": "Documentation | Core concepts > Notifications",
+  "context": "object-monitors",
+  "en_bytes": 3060,
+  "zh_bytes": 3004
+ },
+ {
+  "file": "object-monitors/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/object-monitors/overview/",
+  "title": "Documentation | Object Monitors [Sunset] > Overview",
+  "context": "object-monitors",
+  "en_bytes": 3575,
+  "zh_bytes": 3383
+ },
+ {
+  "file": "object-permissioning/object-permissioning.md",
+  "url": "https://www.palantir.com/docs/foundry/object-permissioning/",
+  "title": "Documentation | Object permissioning > Overview",
+  "context": "object-permissioning",
+  "en_bytes": 1475,
+  "zh_bytes": 1567
+ },
+ {
+  "file": "object-permissioning/configuring-rv-access-controls.md",
+  "url": "https://www.palantir.com/docs/foundry/object-permissioning/configuring-rv-access-controls/",
+  "title": "Documentation | Object permissioning > Configuring restricted-view-backed object types",
+  "context": "object-permissioning",
+  "en_bytes": 6118,
+  "zh_bytes": 5765
+ },
+ {
+  "file": "object-permissioning/managing-object-security.md",
+  "url": "https://www.palantir.com/docs/foundry/object-permissioning/managing-object-security/",
+  "title": "Documentation | Object permissioning > Managing object security",
+  "context": "object-permissioning",
+  "en_bytes": 10881,
+  "zh_bytes": 9858
+ },
+ {
+  "file": "object-permissioning/multi-datasource-objects.md",
+  "url": "https://www.palantir.com/docs/foundry/object-permissioning/multi-datasource-objects/",
+  "title": "Documentation | Object permissioning > Multi-datasource object types (MDOs)",
+  "context": "object-permissioning",
+  "en_bytes": 6188,
+  "zh_bytes": 5842
+ },
+ {
+  "file": "object-permissioning/object-security-policies.md",
+  "url": "https://www.palantir.com/docs/foundry/object-permissioning/object-security-policies/",
+  "title": "Documentation | Object permissioning > Object security policies",
+  "context": "object-permissioning",
+  "en_bytes": 18826,
+  "zh_bytes": 16932
+ },
+ {
+  "file": "object-permissioning/ontology-permissions-legacy.md",
+  "url": "https://www.palantir.com/docs/foundry/object-permissioning/ontology-permissions-legacy/",
+  "title": "Documentation | Object permissioning > Legacy ontology permissions",
+  "context": "object-permissioning",
+  "en_bytes": 11303,
+  "zh_bytes": 10477
+ },
+ {
+  "file": "object-permissioning/ontology-permissions.md",
+  "url": "https://www.palantir.com/docs/foundry/object-permissioning/ontology-permissions/",
+  "title": "Documentation | Object permissioning > Ontology permissions",
+  "context": "object-permissioning",
+  "en_bytes": 9140,
+  "zh_bytes": 8410
+ },
+ {
+  "file": "object-permissioning/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/object-permissioning/overview/",
+  "title": "Documentation | Object permissioning > Overview",
+  "context": "object-permissioning",
+  "en_bytes": 1475,
+  "zh_bytes": 1557
+ },
+ {
+  "file": "object-views/object-views.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/",
+  "title": "Documentation | Object Views > Overview",
+  "context": "object-views",
+  "en_bytes": 3497,
+  "zh_bytes": 3340
+ },
+ {
+  "file": "object-views/branching-object-views.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/branching-object-views/",
+  "title": "Documentation | Object Views > Branching object views",
+  "context": "object-views",
+  "en_bytes": 8560,
+  "zh_bytes": 8192
+ },
+ {
+  "file": "object-views/comment-on-objects.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/comment-on-objects/",
+  "title": "Documentation | Object Views > Comment on objects",
+  "context": "object-views",
+  "en_bytes": 538,
+  "zh_bytes": 781
+ },
+ {
+  "file": "object-views/config-app-sidebar.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/config-app-sidebar/",
+  "title": "Documentation | Legacy Object Views > Configure the applications sidebar",
+  "context": "object-views",
+  "en_bytes": 5397,
+  "zh_bytes": 5335
+ },
+ {
+  "file": "object-views/config-legacy-object-views.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/config-legacy-object-views/",
+  "title": "Documentation | Legacy Object Views > Configure legacy Object Views",
+  "context": "object-views",
+  "en_bytes": 3719,
+  "zh_bytes": 3609
+ },
+ {
+  "file": "object-views/config-object-views.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/config-object-views/",
+  "title": "Documentation | Full Object Views > Configure full Object Views",
+  "context": "object-views",
+  "en_bytes": 3163,
+  "zh_bytes": 3332
+ },
+ {
+  "file": "object-views/config-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/config-overview/",
+  "title": "Documentation | Object Views > Configured Object View overview",
+  "context": "object-views",
+  "en_bytes": 4718,
+  "zh_bytes": 4900
+ },
+ {
+  "file": "object-views/config-panel-views.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/config-panel-views/",
+  "title": "Documentation | Panel Object Views > Configure panel Object Views",
+  "context": "object-views",
+  "en_bytes": 3448,
+  "zh_bytes": 3399
+ },
+ {
+  "file": "object-views/config-profiles.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/config-profiles/",
+  "title": "Documentation | Legacy Object Views > Configure profiles",
+  "context": "object-views",
+  "en_bytes": 2584,
+  "zh_bytes": 3070
+ },
+ {
+  "file": "object-views/config-tabs.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/config-tabs/",
+  "title": "Documentation | Legacy Object Views > Configure tabs",
+  "context": "object-views",
+  "en_bytes": 5171,
+  "zh_bytes": 5075
+ },
+ {
+  "file": "object-views/generate-urls.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/generate-urls/",
+  "title": "Documentation | Object Views > Generate Object View URLs",
+  "context": "object-views",
+  "en_bytes": 1723,
+  "zh_bytes": 1953
+ },
+ {
+  "file": "object-views/manage-versions.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/manage-versions/",
+  "title": "Documentation | Object Views > Manage configured Object View versions",
+  "context": "object-views",
+  "en_bytes": 2528,
+  "zh_bytes": 2678
+ },
+ {
+  "file": "object-views/marketplace-object-views.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/marketplace-object-views/",
+  "title": "Documentation | Object Views > Add Object Views to a Marketplace product",
+  "context": "object-views",
+  "en_bytes": 1193,
+  "zh_bytes": 1446
+ },
+ {
+  "file": "object-views/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/overview/",
+  "title": "Documentation | Object Views > Overview",
+  "context": "object-views",
+  "en_bytes": 3497,
+  "zh_bytes": 3381
+ },
+ {
+  "file": "object-views/standard-object-views.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/standard-object-views/",
+  "title": "Documentation | Object Views > Standard Object Views",
+  "context": "object-views",
+  "en_bytes": 3386,
+  "zh_bytes": 3313
+ },
+ {
+  "file": "object-views/use-full-views-in-platform.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/use-full-views-in-platform/",
+  "title": "Documentation | Full Object Views > Use full Object Views in the platform",
+  "context": "object-views",
+  "en_bytes": 1735,
+  "zh_bytes": 1891
+ },
+ {
+  "file": "object-views/use-panel-views-in-platform.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/use-panel-views-in-platform/",
+  "title": "Documentation | Panel Object Views > Use panel Object Views in the platform",
+  "context": "object-views",
+  "en_bytes": 1901,
+  "zh_bytes": 2253
+ },
+ {
+  "file": "object-views/widgets-apps-files.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/widgets-apps-files/",
+  "title": "Documentation | Legacy Object Views > Apps and Files",
+  "context": "object-views",
+  "en_bytes": 20488,
+  "zh_bytes": 19245
+ },
+ {
+  "file": "object-views/widgets-filtering.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/widgets-filtering/",
+  "title": "Documentation | Legacy Object Views > Filtering",
+  "context": "object-views",
+  "en_bytes": 27401,
+  "zh_bytes": 25179
+ },
+ {
+  "file": "object-views/widgets-layout.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/widgets-layout/",
+  "title": "Documentation | Legacy Object Views > Layout",
+  "context": "object-views",
+  "en_bytes": 13627,
+  "zh_bytes": 12566
+ },
+ {
+  "file": "object-views/widgets-properties-links.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/widgets-properties-links/",
+  "title": "Documentation | Legacy Object Views > Properties and Links",
+  "context": "object-views",
+  "en_bytes": 13379,
+  "zh_bytes": 12559
+ },
+ {
+  "file": "object-views/widgets-visualization.md",
+  "url": "https://www.palantir.com/docs/foundry/object-views/widgets-visualization/",
+  "title": "Documentation | Legacy Object Views > Visualization",
+  "context": "object-views",
+  "en_bytes": 17170,
+  "zh_bytes": 16537
+ },
+ {
+  "file": "ontologies/ontologies.md",
+  "url": "https://www.palantir.com/docs/foundry/ontologies/",
+  "title": "Documentation | Ontologies > Overview",
+  "context": "ontologies",
+  "en_bytes": 5498,
+  "zh_bytes": 5309
+ },
+ {
+  "file": "ontologies/branching-ontology.md",
+  "url": "https://www.palantir.com/docs/foundry/ontologies/branching-ontology/",
+  "title": "Documentation | Branching the ontology > Overview",
+  "context": "ontologies",
+  "en_bytes": 13885,
+  "zh_bytes": 12926
+ },
+ {
+  "file": "ontologies/compute-usage.md",
+  "url": "https://www.palantir.com/docs/foundry/ontologies/compute-usage/",
+  "title": "Documentation | Usage > Ontology indexing compute",
+  "context": "ontologies",
+  "en_bytes": 5565,
+  "zh_bytes": 5128
+ },
+ {
+  "file": "ontologies/indexing-on-branch.md",
+  "url": "https://www.palantir.com/docs/foundry/ontologies/indexing-on-branch/",
+  "title": "Documentation | Branching the ontology > Indexing on a branch",
+  "context": "ontologies",
+  "en_bytes": 8024,
+  "zh_bytes": 8335
+ },
+ {
+  "file": "ontologies/ontologies-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/ontologies/ontologies-overview/",
+  "title": "Documentation | Ontologies > Overview",
+  "context": "ontologies",
+  "en_bytes": 5498,
+  "zh_bytes": 5347
+ },
+ {
+  "file": "ontologies/ontology-branches-legacy.md",
+  "url": "https://www.palantir.com/docs/foundry/ontologies/ontology-branches-legacy/",
+  "title": "Documentation | Branching the ontology > Ontology branches [Legacy]",
+  "context": "ontologies",
+  "en_bytes": 6159,
+  "zh_bytes": 5588
+ },
+ {
+  "file": "ontologies/ontology-migration.md",
+  "url": "https://www.palantir.com/docs/foundry/ontologies/ontology-migration/",
+  "title": "Documentation | Ontologies > Migrating between ontologies",
+  "context": "ontologies",
+  "en_bytes": 4482,
+  "zh_bytes": 4184
+ },
+ {
+  "file": "ontologies/oss-limitations.md",
+  "url": "https://www.palantir.com/docs/foundry/ontologies/oss-limitations/",
+  "title": "Documentation | Usage > Object Set Service limitations",
+  "context": "ontologies",
+  "en_bytes": 10211,
+  "zh_bytes": 9258
+ },
+ {
+  "file": "ontologies/query-compute-usage.md",
+  "url": "https://www.palantir.com/docs/foundry/ontologies/query-compute-usage/",
+  "title": "Documentation | Usage > Ontology query compute",
+  "context": "ontologies",
+  "en_bytes": 12414,
+  "zh_bytes": 11438
+ },
+ {
+  "file": "ontologies/review-ontology-proposals.md",
+  "url": "https://www.palantir.com/docs/foundry/ontologies/review-ontology-proposals/",
+  "title": "Documentation | Branching the ontology > Review ontology proposals",
+  "context": "ontologies",
+  "en_bytes": 5391,
+  "zh_bytes": 4829
+ },
+ {
+  "file": "ontologies/shared-ontologies.md",
+  "url": "https://www.palantir.com/docs/foundry/ontologies/shared-ontologies/",
+  "title": "Documentation | Ontologies > Shared ontologies",
+  "context": "ontologies",
+  "en_bytes": 1163,
+  "zh_bytes": 1265
+ },
+ {
+  "file": "ontologies/volume-usage.md",
+  "url": "https://www.palantir.com/docs/foundry/ontologies/volume-usage/",
+  "title": "Documentation | Usage > Ontology volume",
+  "context": "ontologies",
+  "en_bytes": 3719,
+  "zh_bytes": 3435
+ },
+ {
+  "file": "ontology/ontology.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/",
+  "title": "Documentation | Ontology building > Overview",
+  "context": "ontology",
+  "en_bytes": 3204,
+  "zh_bytes": 3130
+ },
+ {
+  "file": "ontology/aip-multimodal-and-embedding-models.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/aip-multimodal-and-embedding-models/",
+  "title": "Documentation | Semantic search > Choose multimodal and embedding models",
+  "context": "ontology",
+  "en_bytes": 3821,
+  "zh_bytes": 4141
+ },
+ {
+  "file": "ontology/applications.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/applications/",
+  "title": "Documentation | Ontology building > Ontology-aware applications",
+  "context": "ontology",
+  "en_bytes": 11120,
+  "zh_bytes": 10185
+ },
+ {
+  "file": "ontology/core-concepts.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/core-concepts/",
+  "title": "Documentation | Ontology building > Core concepts",
+  "context": "ontology",
+  "en_bytes": 5278,
+  "zh_bytes": 4880
+ },
+ {
+  "file": "ontology/derived-properties-reference.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/derived-properties-reference/",
+  "title": "Documentation | Ontology building > Derived properties reference",
+  "context": "ontology",
+  "en_bytes": 9547,
+  "zh_bytes": 8943
+ },
+ {
+  "file": "ontology/derived-properties.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/derived-properties/",
+  "title": "Documentation | Ontology building > Derived properties",
+  "context": "ontology",
+  "en_bytes": 11154,
+  "zh_bytes": 10472
+ },
+ {
+  "file": "ontology/document-processing.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/document-processing/",
+  "title": "Documentation | Semantic search > Document processing",
+  "context": "ontology",
+  "en_bytes": 8137,
+  "zh_bytes": 8405
+ },
+ {
+  "file": "ontology/merge-scenario.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/merge-scenario/",
+  "title": "Documentation | Ontology building > Merge scenarios",
+  "context": "ontology",
+  "en_bytes": 1881,
+  "zh_bytes": 1907
+ },
+ {
+  "file": "ontology/models.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/models/",
+  "title": "Documentation | Ontology building > Models in the Ontology",
+  "context": "ontology",
+  "en_bytes": 3019,
+  "zh_bytes": 2988
+ },
+ {
+  "file": "ontology/ontology-anti-patterns.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/ontology-anti-patterns/",
+  "title": "Documentation | Ontology building > Ontology design: Anti-patterns",
+  "context": "ontology",
+  "en_bytes": 31426,
+  "zh_bytes": 31298
+ },
+ {
+  "file": "ontology/ontology-augmented-generation.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/ontology-augmented-generation/",
+  "title": "Documentation | Semantic search > Ontology augmented generation",
+  "context": "ontology",
+  "en_bytes": 14304,
+  "zh_bytes": 13886
+ },
+ {
+  "file": "ontology/ontology-best-practices.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/ontology-best-practices/",
+  "title": "Documentation | Ontology building > Ontology design: Best practices",
+  "context": "ontology",
+  "en_bytes": 19559,
+  "zh_bytes": 19929
+ },
+ {
+  "file": "ontology/ontology-design-validation.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/ontology-design-validation/",
+  "title": "Documentation | Ontology building > Ontology design: Validation",
+  "context": "ontology",
+  "en_bytes": 19777,
+  "zh_bytes": 18577
+ },
+ {
+  "file": "ontology/ontology-structural-guidance.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/ontology-structural-guidance/",
+  "title": "Documentation | Ontology building > Ontology design: Structural guidance",
+  "context": "ontology",
+  "en_bytes": 21310,
+  "zh_bytes": 21691
+ },
+ {
+  "file": "ontology/osdk-scenario.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/osdk-scenario/",
+  "title": "Documentation | Ontology building > Use scenarios with OSDK",
+  "context": "ontology",
+  "en_bytes": 14756,
+  "zh_bytes": 14678
+ },
+ {
+  "file": "ontology/overview-ontology-scenario.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/overview-ontology-scenario/",
+  "title": "Documentation | Ontology building > Overview",
+  "context": "ontology",
+  "en_bytes": 4202,
+  "zh_bytes": 3936
+ },
+ {
+  "file": "ontology/overview-semantic-search.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/overview-semantic-search/",
+  "title": "Documentation | Semantic search > Overview",
+  "context": "ontology",
+  "en_bytes": 1994,
+  "zh_bytes": 2138
+ },
+ {
+  "file": "ontology/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/overview/",
+  "title": "Documentation | Ontology building > Overview",
+  "context": "ontology",
+  "en_bytes": 3204,
+  "zh_bytes": 3067
+ },
+ {
+  "file": "ontology/persisted-scenario.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/persisted-scenario/",
+  "title": "Documentation | Ontology building > Store scenario metadata as objects",
+  "context": "ontology",
+  "en_bytes": 8713,
+  "zh_bytes": 8372
+ },
+ {
+  "file": "ontology/search-syntax.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/search-syntax/",
+  "title": "Documentation | Ontology building > Search syntax",
+  "context": "ontology",
+  "en_bytes": 4520,
+  "zh_bytes": 4443
+ },
+ {
+  "file": "ontology/temporary-scenario.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/temporary-scenario/",
+  "title": "Documentation | Ontology building > Temporary scenarios",
+  "context": "ontology",
+  "en_bytes": 8618,
+  "zh_bytes": 8261
+ },
+ {
+  "file": "ontology/using-custom-models-to-create-a-semantic-search-workflow.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/using-custom-models-to-create-a-semantic-search-workflow/",
+  "title": "Documentation | Semantic search > Use custom models to create a semantic search workflow",
+  "context": "ontology",
+  "en_bytes": 24697,
+  "zh_bytes": 24089
+ },
+ {
+  "file": "ontology/using-palantir-provided-models-to-create-a-semantic-search-workflow.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/using-palantir-provided-models-to-create-a-semantic-search-workflow/",
+  "title": "Documentation | Semantic search > Use Palantir-provided models to create a semantic search workflow",
+  "context": "ontology",
+  "en_bytes": 14608,
+  "zh_bytes": 14666
+ },
+ {
+  "file": "ontology/why-ontology.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology/why-ontology/",
+  "title": "Documentation | Ontology building > Why create an Ontology?",
+  "context": "ontology",
+  "en_bytes": 23378,
+  "zh_bytes": 20762
+ },
+ {
+  "file": "ontology-manager/ontology-manager.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology-manager/",
+  "title": "Documentation | Ontology Manager > Overview",
+  "context": "ontology-manager",
+  "en_bytes": 7010,
+  "zh_bytes": 6663
+ },
+ {
+  "file": "ontology-manager/cleanup.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology-manager/cleanup/",
+  "title": "Documentation | Ontology Manager > Ontology cleanup",
+  "context": "ontology-manager",
+  "en_bytes": 5109,
+  "zh_bytes": 4934
+ },
+ {
+  "file": "ontology-manager/export-import.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology-manager/export-import/",
+  "title": "Documentation | Ontology Manager > Export, edit, and import an Ontology",
+  "context": "ontology-manager",
+  "en_bytes": 2370,
+  "zh_bytes": 2464
+ },
+ {
+  "file": "ontology-manager/migrate-to-project-based-permissions.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology-manager/migrate-to-project-based-permissions/",
+  "title": "Documentation | Ontology Manager > Migrate to project-based permissions",
+  "context": "ontology-manager",
+  "en_bytes": 7942,
+  "zh_bytes": 7510
+ },
+ {
+  "file": "ontology-manager/navigation.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology-manager/navigation/",
+  "title": "Documentation | Ontology Manager > Navigation",
+  "context": "ontology-manager",
+  "en_bytes": 2206,
+  "zh_bytes": 2244
+ },
+ {
+  "file": "ontology-manager/ontology-roles-migration.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology-manager/ontology-roles-migration/",
+  "title": "Documentation | Ontology Manager > Ontology roles migration [Legacy]",
+  "context": "ontology-manager",
+  "en_bytes": 14147,
+  "zh_bytes": 13387
+ },
+ {
+  "file": "ontology-manager/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology-manager/overview/",
+  "title": "Documentation | Ontology Manager > Overview",
+  "context": "ontology-manager",
+  "en_bytes": 7010,
+  "zh_bytes": 6716
+ },
+ {
+  "file": "ontology-manager/restore-changes.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology-manager/restore-changes/",
+  "title": "Documentation | Change management > Review and restore changes",
+  "context": "ontology-manager",
+  "en_bytes": 2864,
+  "zh_bytes": 3000
+ },
+ {
+  "file": "ontology-manager/save-changes.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology-manager/save-changes/",
+  "title": "Documentation | Change management > Save changes to the Ontology",
+  "context": "ontology-manager",
+  "en_bytes": 4927,
+  "zh_bytes": 4999
+ },
+ {
+  "file": "ontology-manager/view-usage.md",
+  "url": "https://www.palantir.com/docs/foundry/ontology-manager/view-usage/",
+  "title": "Documentation | Ontology Manager > Viewing usage",
+  "context": "ontology-manager",
+  "en_bytes": 3524,
+  "zh_bytes": 3584
+ },
+ {
+  "file": "vertex/vertex.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/",
+  "title": "Documentation | Vertex > Overview",
+  "context": "vertex",
+  "en_bytes": 1095,
+  "zh_bytes": 1172
+ },
+ {
+  "file": "vertex/chained-models.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/chained-models/",
+  "title": "Documentation | Scenarios > Configure chained models [Sunset]",
+  "context": "vertex",
+  "en_bytes": 1645,
+  "zh_bytes": 1780
+ },
+ {
+  "file": "vertex/configure-events.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/configure-events/",
+  "title": "Documentation | Events and time series > Configure events",
+  "context": "vertex",
+  "en_bytes": 3000,
+  "zh_bytes": 3061
+ },
+ {
+  "file": "vertex/configure-thresholds.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/configure-thresholds/",
+  "title": "Documentation | Events and time series > Configure thresholds",
+  "context": "vertex",
+  "en_bytes": 283,
+  "zh_bytes": 560
+ },
+ {
+  "file": "vertex/derive-property-functions.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/derive-property-functions/",
+  "title": "Documentation | Graphs > Derive properties using Functions",
+  "context": "vertex",
+  "en_bytes": 3414,
+  "zh_bytes": 3634
+ },
+ {
+  "file": "vertex/diagrams.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/diagrams/",
+  "title": "Documentation | Graphs > Create and edit diagrams",
+  "context": "vertex",
+  "en_bytes": 2810,
+  "zh_bytes": 2797
+ },
+ {
+  "file": "vertex/embed-graph-workshop.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/embed-graph-workshop/",
+  "title": "Documentation | Graphs > Embed a graph in a Workshop module",
+  "context": "vertex",
+  "en_bytes": 15980,
+  "zh_bytes": 14282
+ },
+ {
+  "file": "vertex/events-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/events-overview/",
+  "title": "Documentation | Events and time series > Overview",
+  "context": "vertex",
+  "en_bytes": 1504,
+  "zh_bytes": 1607
+ },
+ {
+  "file": "vertex/example-use-cases.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/example-use-cases/",
+  "title": "Documentation | Vertex > Example use cases",
+  "context": "vertex",
+  "en_bytes": 3257,
+  "zh_bytes": 3218
+ },
+ {
+  "file": "vertex/explore-object-relationships.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/explore-object-relationships/",
+  "title": "Documentation | Graphs > Explore object relationships",
+  "context": "vertex",
+  "en_bytes": 5978,
+  "zh_bytes": 5790
+ },
+ {
+  "file": "vertex/explore-related-events.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/explore-related-events/",
+  "title": "Documentation | Events and time series > Explore related events",
+  "context": "vertex",
+  "en_bytes": 2001,
+  "zh_bytes": 2141
+ },
+ {
+  "file": "vertex/explore-time-series.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/explore-time-series/",
+  "title": "Documentation | Events and time series > Explore related time series",
+  "context": "vertex",
+  "en_bytes": 2739,
+  "zh_bytes": 2766
+ },
+ {
+  "file": "vertex/generate-graph-apps.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/generate-graph-apps/",
+  "title": "Documentation | Graphs > Generate a graph from other applications",
+  "context": "vertex",
+  "en_bytes": 2293,
+  "zh_bytes": 2431
+ },
+ {
+  "file": "vertex/generate-graph-functions.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/generate-graph-functions/",
+  "title": "Documentation | Graphs > Generate graphs using Functions",
+  "context": "vertex",
+  "en_bytes": 11190,
+  "zh_bytes": 10863
+ },
+ {
+  "file": "vertex/graphs-display-options.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/graphs-display-options/",
+  "title": "Documentation | Graphs > Object and edge display options",
+  "context": "vertex",
+  "en_bytes": 17880,
+  "zh_bytes": 16779
+ },
+ {
+  "file": "vertex/graphs-explore.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/graphs-explore/",
+  "title": "Documentation | Graphs > Explore existing graphs",
+  "context": "vertex",
+  "en_bytes": 3671,
+  "zh_bytes": 3612
+ },
+ {
+  "file": "vertex/graphs-template.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/graphs-template/",
+  "title": "Documentation | Graphs > Create a graph template",
+  "context": "vertex",
+  "en_bytes": 5220,
+  "zh_bytes": 4878
+ },
+ {
+  "file": "vertex/link-merging.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/link-merging/",
+  "title": "Documentation | Configuration > Configure link merging",
+  "context": "vertex",
+  "en_bytes": 586,
+  "zh_bytes": 762
+ },
+ {
+  "file": "vertex/marketplace-vertex.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/marketplace-vertex/",
+  "title": "Documentation | Vertex > Add Vertex graph templates to a Marketplace product",
+  "context": "vertex",
+  "en_bytes": 1942,
+  "zh_bytes": 2180
+ },
+ {
+  "file": "vertex/media-layers.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/media-layers/",
+  "title": "Documentation | Graphs > Media layers and image annotations",
+  "context": "vertex",
+  "en_bytes": 11963,
+  "zh_bytes": 11188
+ },
+ {
+  "file": "vertex/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/overview/",
+  "title": "Documentation | Vertex > Overview",
+  "context": "vertex",
+  "en_bytes": 1095,
+  "zh_bytes": 1156
+ },
+ {
+  "file": "vertex/read-only-mode.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/read-only-mode/",
+  "title": "Documentation | Graphs > Read-only mode",
+  "context": "vertex",
+  "en_bytes": 842,
+  "zh_bytes": 973
+ },
+ {
+  "file": "vertex/save-share.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/save-share/",
+  "title": "Documentation | Graphs > Save, share, and collaborate",
+  "context": "vertex",
+  "en_bytes": 2354,
+  "zh_bytes": 2444
+ },
+ {
+  "file": "vertex/saved-search-around-v1.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/saved-search-around-v1/",
+  "title": "Documentation | Graphs > Saved Search Around V1",
+  "context": "vertex",
+  "en_bytes": 4921,
+  "zh_bytes": 4956
+ },
+ {
+  "file": "vertex/saved-search-around-v2.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/saved-search-around-v2/",
+  "title": "Documentation | Graphs > Saved Search Around V2",
+  "context": "vertex",
+  "en_bytes": 21860,
+  "zh_bytes": 22016
+ },
+ {
+  "file": "vertex/scenarios-getting-started.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/scenarios-getting-started/",
+  "title": "Documentation | Scenarios > Getting started",
+  "context": "vertex",
+  "en_bytes": 5993,
+  "zh_bytes": 5619
+ },
+ {
+  "file": "vertex/scenarios-options.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/scenarios-options/",
+  "title": "Documentation | Scenarios > Scenario options",
+  "context": "vertex",
+  "en_bytes": 2663,
+  "zh_bytes": 2621
+ },
+ {
+  "file": "vertex/scenarios-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/scenarios-overview/",
+  "title": "Documentation | Scenarios > Overview",
+  "context": "vertex",
+  "en_bytes": 3594,
+  "zh_bytes": 3445
+ },
+ {
+  "file": "vertex/timeline.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/timeline/",
+  "title": "Documentation | Events and time series > View and filter events on a timeline",
+  "context": "vertex",
+  "en_bytes": 5392,
+  "zh_bytes": 5369
+ },
+ {
+  "file": "vertex/use-time-selection.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/use-time-selection/",
+  "title": "Documentation | Events and time series > Use time selection",
+  "context": "vertex",
+  "en_bytes": 903,
+  "zh_bytes": 1080
+ },
+ {
+  "file": "vertex/vertex-settings-control-panel.md",
+  "url": "https://www.palantir.com/docs/foundry/vertex/vertex-settings-control-panel/",
+  "title": "Documentation | Configuration > Configure settings in Control Panel",
+  "context": "vertex",
+  "en_bytes": 2656,
+  "zh_bytes": 2697
+ },
+ {
+  "file": "vulcan/vulcan.md",
+  "url": "https://www.palantir.com/docs/foundry/vulcan/",
+  "title": "Documentation | Vulcan > Overview",
+  "context": "vulcan",
+  "en_bytes": 2701,
+  "zh_bytes": 2917
+ },
+ {
+  "file": "vulcan/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/vulcan/overview/",
+  "title": "Documentation | Vulcan > Overview",
+  "context": "vulcan",
+  "en_bytes": 2701,
+  "zh_bytes": 2856
+ },
+ {
+  "file": "vulcan/schema-reference.md",
+  "url": "https://www.palantir.com/docs/foundry/vulcan/schema-reference/",
+  "title": "Documentation | Vulcan > Schema reference",
+  "context": "vulcan",
+  "en_bytes": 13141,
+  "zh_bytes": 12579
+ },
+ {
+  "file": "vulcan/tool-overview.md",
+  "url": "https://www.palantir.com/docs/foundry/vulcan/tool-overview/",
+  "title": "Documentation | Vulcan > Tools",
+  "context": "vulcan",
+  "en_bytes": 2826,
+  "zh_bytes": 2844
+ },
+ {
+  "file": "vulcan/widget.md",
+  "url": "https://www.palantir.com/docs/foundry/vulcan/widget/",
+  "title": "Documentation | Vulcan > Embed Vulcan in a Workshop module",
+  "context": "vulcan",
+  "en_bytes": 9329,
+  "zh_bytes": 8978
+ },
+ {
+  "file": "ai-fde/overview.md",
+  "url": "https://www.palantir.com/docs/foundry/ai-fde/overview/",
+  "title": "Documentation | AI FDE > Overview",
+  "context": "ai-fde",
+  "en_bytes": 5694,
+  "zh_bytes": 5335
+ },
+ {
+  "file": "ai-fde/navigation.md",
+  "url": "https://www.palantir.com/docs/foundry/ai-fde/navigation/",
+  "title": "Documentation | AI FDE > Navigation",
+  "context": "ai-fde",
+  "en_bytes": 3540,
+  "zh_bytes": 3410
+ },
+ {
+  "file": "ai-fde/modes-and-capabilities.md",
+  "url": "https://www.palantir.com/docs/foundry/ai-fde/modes-and-capabilities/",
+  "title": "Documentation | AI FDE > Modes and capabilities",
+  "context": "ai-fde",
+  "en_bytes": 4493,
+  "zh_bytes": 4357
+ },
+ {
+  "file": "ai-fde/aip-skills.md",
+  "url": "https://www.palantir.com/docs/foundry/ai-fde/aip-skills/",
+  "title": "Documentation | AI FDE > AIP skills",
+  "context": "ai-fde",
+  "en_bytes": 4452,
+  "zh_bytes": 4731
+ },
+ {
+  "file": "ai-fde/admin-configuration.md",
+  "url": "https://www.palantir.com/docs/foundry/ai-fde/admin-configuration/",
+  "title": "Documentation | AI FDE > Admin configuration",
+  "context": "ai-fde",
+  "en_bytes": 1693,
+  "zh_bytes": 1929
+ },
+ {
+  "file": "ai-fde/prefill-sessions.md",
+  "url": "https://www.palantir.com/docs/foundry/ai-fde/prefill-sessions/",
+  "title": "Documentation | AI FDE > Pre-fill sessions with URL parameters",
+  "context": "ai-fde",
+  "en_bytes": 3082,
+  "zh_bytes": 3303
+ },
+ {
+  "file": "ai-fde/security-and-governance.md",
+  "url": "https://www.palantir.com/docs/foundry/ai-fde/security-and-governance/",
+  "title": "Documentation | AI FDE > Security and governance",
+  "context": "ai-fde",
+  "en_bytes": 4066,
+  "zh_bytes": 4157
+ },
+ {
+  "file": "ai-fde/best-practices.md",
+  "url": "https://www.palantir.com/docs/foundry/ai-fde/best-practices/",
+  "title": "Documentation | AI FDE > Best practices",
+  "context": "ai-fde",
+  "en_bytes": 3513,
+  "zh_bytes": 3232
+ }
+]

@@ -332,6 +332,13 @@
 * [17 上了本体，CRM 和 ERP 要不要重做](/docs/13-读懂Ontology系列/17-上了本体CRM和ERP要不要重做.md)
 * [18 企业真正缺的可能不是本体](/docs/13-读懂Ontology系列/18-企业真正缺的可能不是本体.md)
 
+**14 Palantir Ontology 官方文档**
+
+* [总索引](/docs/14-Palantir-Ontology官方文档/README.md)
+* [术语表](/docs/14-Palantir-Ontology官方文档/GLOSSARY.md)
+* [中文文档总集](/docs/14-Palantir-Ontology官方文档/Palantir-Foundry-Ontology-中文全集.md)
+* [中文文档：本体总览](/docs/14-Palantir-Ontology官方文档/zh/ontology/ontology.md)
+
 **其他**
 
 * [支持与联系](/#/README?id=支持与联系)

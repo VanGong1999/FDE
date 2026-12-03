@@ -1,0 +1,9 @@
+ontology/document-processing.md
+object-edits/schema-migrations.md
+action-types/scale-property-limits.md
+ontologies/query-compute-usage.md
+object-link-types/required-properties.md
+functions/typescript-v2-migration.md
+ontology/ontology-anti-patterns.md
+object-link-types/property-reducers.md
+functions/use-functions.md

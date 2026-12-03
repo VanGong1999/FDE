@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-29T01:26:10.932Z",
-  "trackCount": 14,
-  "docCount": 280,
-  "graphNodeCount": 98,
+  "generatedAt": "2026-12-03T05:40:10.651Z",
+  "trackCount": 15,
+  "docCount": 284,
+  "graphNodeCount": 103,
   "tracks": [
     {
       "id": "track:导读",
@@ -1557,6 +1557,37 @@
       ],
       "progress": 36,
       "status": "READY"
+    },
+    {
+      "id": "track:14-palantir-ontology-官方文档",
+      "name": "14 Palantir Ontology 官方文档",
+      "color": "#ffb454",
+      "docCount": 4,
+      "graphDocCount": 4,
+      "docs": [
+        {
+          "id": "doc:docs/14-Palantir-Ontology官方文档/README.md",
+          "title": "总索引",
+          "path": "docs/14-Palantir-Ontology官方文档/README.md"
+        },
+        {
+          "id": "doc:docs/14-Palantir-Ontology官方文档/GLOSSARY.md",
+          "title": "术语表",
+          "path": "docs/14-Palantir-Ontology官方文档/GLOSSARY.md"
+        },
+        {
+          "id": "doc:docs/14-Palantir-Ontology官方文档/Palantir-Foundry-Ontology-中文全集.md",
+          "title": "中文文档总集",
+          "path": "docs/14-Palantir-Ontology官方文档/Palantir-Foundry-Ontology-中文全集.md"
+        },
+        {
+          "id": "doc:docs/14-Palantir-Ontology官方文档/zh/ontology/ontology.md",
+          "title": "中文文档：本体总览",
+          "path": "docs/14-Palantir-Ontology官方文档/zh/ontology/ontology.md"
+        }
+      ],
+      "progress": 53,
+      "status": "SYNC"
     }
   ]
 }

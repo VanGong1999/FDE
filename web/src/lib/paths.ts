@@ -1,3 +1,5 @@
+import { resolveDocPath } from './docPath'
+
 export function withBase(path: string): string {
   const base = import.meta.env.BASE_URL || '/'
   const normalized = path.replace(/^\//, '')
@@ -38,3 +40,5 @@ export function normalizeDocPath(input: string | null | undefined): string | nul
   if (!value.startsWith('docs/') && !value.includes('/')) return null
   return value
 }
+
+export { resolveDocPath }

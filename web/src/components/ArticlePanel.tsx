@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm'
 import { findDocNeighbors, flattenDocs, type FlatDoc } from '../lib/docNav'
 import { extractToc, type TocItem } from '../lib/markdownToc'
 import { contentUrl, resolveMarkdownAsset } from '../lib/paths'
+import { resolveDocLink } from '../lib/docPath'
 import { useDashboardStore } from '../stores/dashboardStore'
 import type { TrackStatsPayload } from '../types/graph'
 
@@ -218,8 +219,8 @@ export function ArticlePanel({
                       )
                     },
                     a: ({ href, children }) => {
-                      if (href?.startsWith('/docs/') || href?.endsWith('.md')) {
-                        const path = href.replace(/^\//, '')
+                      const path = href ? resolveDocLink(docPath, href) : null
+                      if (path) {
                         const target = flatDocs.find((d) => d.path === path)
                         return (
                           <button
@@ -231,8 +232,11 @@ export function ArticlePanel({
                           </button>
                         )
                       }
+                      const externalHref = href?.startsWith('/docs/foundry/')
+                        ? `https://www.palantir.com${href}`
+                        : href
                       return (
-                        <a href={href} target="_blank" rel="noreferrer">
+                        <a href={externalHref} target="_blank" rel="noreferrer">
                           {children}
                         </a>
                       )

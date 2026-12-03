@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T01:26:10.931Z",
+  "generatedAt": "2026-12-03T05:40:10.650Z",
   "nodes": [
     {
       "id": "hub:fde",
@@ -979,6 +979,56 @@
       "color": "#7dd3fc",
       "path": "docs/13-读懂Ontology系列/05-三种复用的设计模式.md",
       "trackId": "track:13-读懂-ontology-系列"
+    },
+    {
+      "id": "track:14-palantir-ontology-官方文档",
+      "name": "14 Palantir Ontology 官方文档",
+      "type": "track",
+      "group": 15,
+      "val": 20,
+      "color": "#ffb454",
+      "path": "docs/14-Palantir-Ontology官方文档/README.md",
+      "docCount": 4
+    },
+    {
+      "id": "doc:docs/14-Palantir-Ontology官方文档/README.md",
+      "name": "总索引",
+      "type": "doc",
+      "group": 15,
+      "val": 8,
+      "color": "#ffb454",
+      "path": "docs/14-Palantir-Ontology官方文档/README.md",
+      "trackId": "track:14-palantir-ontology-官方文档"
+    },
+    {
+      "id": "doc:docs/14-Palantir-Ontology官方文档/GLOSSARY.md",
+      "name": "术语表",
+      "type": "doc",
+      "group": 15,
+      "val": 7,
+      "color": "#ffb454",
+      "path": "docs/14-Palantir-Ontology官方文档/GLOSSARY.md",
+      "trackId": "track:14-palantir-ontology-官方文档"
+    },
+    {
+      "id": "doc:docs/14-Palantir-Ontology官方文档/Palantir-Foundry-Ontology-中文全集.md",
+      "name": "中文文档总集",
+      "type": "doc",
+      "group": 15,
+      "val": 6,
+      "color": "#ffb454",
+      "path": "docs/14-Palantir-Ontology官方文档/Palantir-Foundry-Ontology-中文全集.md",
+      "trackId": "track:14-palantir-ontology-官方文档"
+    },
+    {
+      "id": "doc:docs/14-Palantir-Ontology官方文档/zh/ontology/ontology.md",
+      "name": "中文文档：本体总览",
+      "type": "doc",
+      "group": 15,
+      "val": 5,
+      "color": "#ffb454",
+      "path": "docs/14-Palantir-Ontology官方文档/zh/ontology/ontology.md",
+      "trackId": "track:14-palantir-ontology-官方文档"
     }
   ],
   "links": [
@@ -1645,6 +1695,38 @@
     {
       "source": "doc:docs/13-读懂Ontology系列/04-建模的四条底层原则.md",
       "target": "doc:docs/13-读懂Ontology系列/05-三种复用的设计模式.md"
+    },
+    {
+      "source": "hub:fde",
+      "target": "track:14-palantir-ontology-官方文档"
+    },
+    {
+      "source": "track:14-palantir-ontology-官方文档",
+      "target": "doc:docs/14-Palantir-Ontology官方文档/README.md"
+    },
+    {
+      "source": "track:14-palantir-ontology-官方文档",
+      "target": "doc:docs/14-Palantir-Ontology官方文档/GLOSSARY.md"
+    },
+    {
+      "source": "doc:docs/14-Palantir-Ontology官方文档/README.md",
+      "target": "doc:docs/14-Palantir-Ontology官方文档/GLOSSARY.md"
+    },
+    {
+      "source": "track:14-palantir-ontology-官方文档",
+      "target": "doc:docs/14-Palantir-Ontology官方文档/Palantir-Foundry-Ontology-中文全集.md"
+    },
+    {
+      "source": "doc:docs/14-Palantir-Ontology官方文档/GLOSSARY.md",
+      "target": "doc:docs/14-Palantir-Ontology官方文档/Palantir-Foundry-Ontology-中文全集.md"
+    },
+    {
+      "source": "track:14-palantir-ontology-官方文档",
+      "target": "doc:docs/14-Palantir-Ontology官方文档/zh/ontology/ontology.md"
+    },
+    {
+      "source": "doc:docs/14-Palantir-Ontology官方文档/Palantir-Foundry-Ontology-中文全集.md",
+      "target": "doc:docs/14-Palantir-Ontology官方文档/zh/ontology/ontology.md"
     }
   ]
 }

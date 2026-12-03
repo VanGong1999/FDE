@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { KnowledgeGraph, TrackStatsPayload } from '../types/graph'
 import { useSimulatedRealtime } from '../hooks/useSimulatedRealtime'
 import { findTrackForDoc, useDashboardStore } from '../stores/dashboardStore'
-import { normalizeDocPath } from '../lib/paths'
+import { normalizeDocPath, resolveDocPath } from '../lib/paths'
 import { ArticlePanel } from './ArticlePanel'
 import { ForceGraphPanel } from './ForceGraphPanel'
 import { Ticker } from './Ticker'
@@ -47,7 +47,8 @@ export function DashboardLayout({
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
-    const fromQuery = normalizeDocPath(params.get('doc'))
+    const knownPaths = stats.tracks.flatMap((track) => track.docs.map((doc) => doc.path))
+    const fromQuery = resolveDocPath(params.get('doc'), knownPaths)
     if (fromQuery) {
       const track = findTrackForDoc(stats.tracks, fromQuery)
       openDoc(fromQuery, track?.id ?? null)
