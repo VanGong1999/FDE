@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T05:40:10.650Z",
+  "generatedAt": "2026-12-13T13:20:22.206Z",
   "nodes": [
     {
       "id": "hub:fde",
@@ -1029,6 +1029,76 @@
       "color": "#ffb454",
       "path": "docs/14-Palantir-Ontology官方文档/zh/ontology/ontology.md",
       "trackId": "track:14-palantir-ontology-官方文档"
+    },
+    {
+      "id": "track:15-fde-30-天-ai-系统设计",
+      "name": "15 FDE 30 天 AI 系统设计",
+      "type": "track",
+      "group": 16,
+      "val": 28,
+      "color": "#c4b5fd",
+      "path": "docs/15-FDE30天-AI系统设计/README.md",
+      "docCount": 13
+    },
+    {
+      "id": "doc:docs/15-FDE30天-AI系统设计/README.md",
+      "name": "总索引",
+      "type": "doc",
+      "group": 16,
+      "val": 8,
+      "color": "#c4b5fd",
+      "path": "docs/15-FDE30天-AI系统设计/README.md",
+      "trackId": "track:15-fde-30-天-ai-系统设计"
+    },
+    {
+      "id": "doc:docs/15-FDE30天-AI系统设计/01-Day1-HVAC维修AI助手.md",
+      "name": "01 HVAC 维修 AI 助手（Day 1）",
+      "type": "doc",
+      "group": 16,
+      "val": 7,
+      "color": "#c4b5fd",
+      "path": "docs/15-FDE30天-AI系统设计/01-Day1-HVAC维修AI助手.md",
+      "trackId": "track:15-fde-30-天-ai-系统设计"
+    },
+    {
+      "id": "doc:docs/15-FDE30天-AI系统设计/02-Day2-权限感知企业RAG搜索.md",
+      "name": "02 权限感知的企业级 RAG 搜索（Day 2）",
+      "type": "doc",
+      "group": 16,
+      "val": 6,
+      "color": "#c4b5fd",
+      "path": "docs/15-FDE30天-AI系统设计/02-Day2-权限感知企业RAG搜索.md",
+      "trackId": "track:15-fde-30-天-ai-系统设计"
+    },
+    {
+      "id": "doc:docs/15-FDE30天-AI系统设计/03-Day3-电信客服LLM-Agent.md",
+      "name": "03 电信客服 LLM Agent（Day 3）",
+      "type": "doc",
+      "group": 16,
+      "val": 5,
+      "color": "#c4b5fd",
+      "path": "docs/15-FDE30天-AI系统设计/03-Day3-电信客服LLM-Agent.md",
+      "trackId": "track:15-fde-30-天-ai-系统设计"
+    },
+    {
+      "id": "doc:docs/15-FDE30天-AI系统设计/04-Day4-理赔文档提取流水线.md",
+      "name": "04 理赔文档提取流水线（Day 4）",
+      "type": "doc",
+      "group": 16,
+      "val": 4,
+      "color": "#c4b5fd",
+      "path": "docs/15-FDE30天-AI系统设计/04-Day4-理赔文档提取流水线.md",
+      "trackId": "track:15-fde-30-天-ai-系统设计"
+    },
+    {
+      "id": "doc:docs/15-FDE30天-AI系统设计/05-Day5-零售Text-to-SQL.md",
+      "name": "05 零售销售数据 Text-to-SQL（Day 5）",
+      "type": "doc",
+      "group": 16,
+      "val": 4,
+      "color": "#c4b5fd",
+      "path": "docs/15-FDE30天-AI系统设计/05-Day5-零售Text-to-SQL.md",
+      "trackId": "track:15-fde-30-天-ai-系统设计"
     }
   ],
   "links": [
@@ -1727,6 +1797,54 @@
     {
       "source": "doc:docs/14-Palantir-Ontology官方文档/Palantir-Foundry-Ontology-中文全集.md",
       "target": "doc:docs/14-Palantir-Ontology官方文档/zh/ontology/ontology.md"
+    },
+    {
+      "source": "hub:fde",
+      "target": "track:15-fde-30-天-ai-系统设计"
+    },
+    {
+      "source": "track:15-fde-30-天-ai-系统设计",
+      "target": "doc:docs/15-FDE30天-AI系统设计/README.md"
+    },
+    {
+      "source": "track:15-fde-30-天-ai-系统设计",
+      "target": "doc:docs/15-FDE30天-AI系统设计/01-Day1-HVAC维修AI助手.md"
+    },
+    {
+      "source": "doc:docs/15-FDE30天-AI系统设计/README.md",
+      "target": "doc:docs/15-FDE30天-AI系统设计/01-Day1-HVAC维修AI助手.md"
+    },
+    {
+      "source": "track:15-fde-30-天-ai-系统设计",
+      "target": "doc:docs/15-FDE30天-AI系统设计/02-Day2-权限感知企业RAG搜索.md"
+    },
+    {
+      "source": "doc:docs/15-FDE30天-AI系统设计/01-Day1-HVAC维修AI助手.md",
+      "target": "doc:docs/15-FDE30天-AI系统设计/02-Day2-权限感知企业RAG搜索.md"
+    },
+    {
+      "source": "track:15-fde-30-天-ai-系统设计",
+      "target": "doc:docs/15-FDE30天-AI系统设计/03-Day3-电信客服LLM-Agent.md"
+    },
+    {
+      "source": "doc:docs/15-FDE30天-AI系统设计/02-Day2-权限感知企业RAG搜索.md",
+      "target": "doc:docs/15-FDE30天-AI系统设计/03-Day3-电信客服LLM-Agent.md"
+    },
+    {
+      "source": "track:15-fde-30-天-ai-系统设计",
+      "target": "doc:docs/15-FDE30天-AI系统设计/04-Day4-理赔文档提取流水线.md"
+    },
+    {
+      "source": "doc:docs/15-FDE30天-AI系统设计/03-Day3-电信客服LLM-Agent.md",
+      "target": "doc:docs/15-FDE30天-AI系统设计/04-Day4-理赔文档提取流水线.md"
+    },
+    {
+      "source": "track:15-fde-30-天-ai-系统设计",
+      "target": "doc:docs/15-FDE30天-AI系统设计/05-Day5-零售Text-to-SQL.md"
+    },
+    {
+      "source": "doc:docs/15-FDE30天-AI系统设计/04-Day4-理赔文档提取流水线.md",
+      "target": "doc:docs/15-FDE30天-AI系统设计/05-Day5-零售Text-to-SQL.md"
     }
   ]
 }

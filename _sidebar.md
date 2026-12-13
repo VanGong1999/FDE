@@ -339,6 +339,22 @@
 * [中文文档总集](/docs/14-Palantir-Ontology官方文档/Palantir-Foundry-Ontology-中文全集.md)
 * [中文文档：本体总览](/docs/14-Palantir-Ontology官方文档/zh/ontology/ontology.md)
 
+**15 FDE 30 天 AI 系统设计**（Priyanka Vergadia 系列笔记）
+
+* [总索引](/docs/15-FDE30天-AI系统设计/README.md)
+* [01 HVAC 维修 AI 助手（Day 1）](/docs/15-FDE30天-AI系统设计/01-Day1-HVAC维修AI助手.md)
+* [02 权限感知的企业级 RAG 搜索（Day 2）](/docs/15-FDE30天-AI系统设计/02-Day2-权限感知企业RAG搜索.md)
+* [03 电信客服 LLM Agent（Day 3）](/docs/15-FDE30天-AI系统设计/03-Day3-电信客服LLM-Agent.md)
+* [04 理赔文档提取流水线（Day 4）](/docs/15-FDE30天-AI系统设计/04-Day4-理赔文档提取流水线.md)
+* [05 零售销售数据 Text-to-SQL（Day 5）](/docs/15-FDE30天-AI系统设计/05-Day5-零售Text-to-SQL.md)
+* [06 永不引用已删除文档的 RAG 摄入（Day 6）](/docs/15-FDE30天-AI系统设计/06-Day6-RAG摄入与文档删除.md)
+* [07 修复失败 CI 的沙箱 Coding Agent（Day 7）](/docs/15-FDE30天-AI系统设计/07-Day7-修复CI的Coding-Agent.md)
+* [08 MCP Tool Gateway（Day 8）](/docs/15-FDE30天-AI系统设计/08-Day8-MCP工具网关.md)
+* [09 可持久化的发票对账 Agent（Day 9）](/docs/15-FDE30天-AI系统设计/09-Day9-发票对账Agent工作流.md)
+* [10 AI Agent 记忆系统（Day 10）](/docs/15-FDE30天-AI系统设计/10-Day10-AI-Agent记忆系统.md)
+* [11 多智能体研究助手（Day 11）](/docs/15-FDE30天-AI系统设计/11-Day11-多智能体研究助手.md)
+* [12 人机交互 HITL Agent（Day 12）](/docs/15-FDE30天-AI系统设计/12-Day12-人机交互HITL-Agent.md)
+
 **其他**
 
 * [支持与联系](/#/README?id=支持与联系)

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-03T05:40:10.651Z",
-  "trackCount": 15,
-  "docCount": 284,
-  "graphNodeCount": 103,
+  "generatedAt": "2026-12-13T13:20:22.207Z",
+  "trackCount": 16,
+  "docCount": 297,
+  "graphNodeCount": 110,
   "tracks": [
     {
       "id": "track:导读",
@@ -1588,6 +1588,82 @@
       ],
       "progress": 53,
       "status": "SYNC"
+    },
+    {
+      "id": "track:15-fde-30-天-ai-系统设计",
+      "name": "15 FDE 30 天 AI 系统设计",
+      "color": "#c4b5fd",
+      "docCount": 13,
+      "graphDocCount": 6,
+      "docs": [
+        {
+          "id": "doc:docs/15-FDE30天-AI系统设计/README.md",
+          "title": "总索引",
+          "path": "docs/15-FDE30天-AI系统设计/README.md"
+        },
+        {
+          "id": "doc:docs/15-FDE30天-AI系统设计/01-Day1-HVAC维修AI助手.md",
+          "title": "01 HVAC 维修 AI 助手（Day 1）",
+          "path": "docs/15-FDE30天-AI系统设计/01-Day1-HVAC维修AI助手.md"
+        },
+        {
+          "id": "doc:docs/15-FDE30天-AI系统设计/02-Day2-权限感知企业RAG搜索.md",
+          "title": "02 权限感知的企业级 RAG 搜索（Day 2）",
+          "path": "docs/15-FDE30天-AI系统设计/02-Day2-权限感知企业RAG搜索.md"
+        },
+        {
+          "id": "doc:docs/15-FDE30天-AI系统设计/03-Day3-电信客服LLM-Agent.md",
+          "title": "03 电信客服 LLM Agent（Day 3）",
+          "path": "docs/15-FDE30天-AI系统设计/03-Day3-电信客服LLM-Agent.md"
+        },
+        {
+          "id": "doc:docs/15-FDE30天-AI系统设计/04-Day4-理赔文档提取流水线.md",
+          "title": "04 理赔文档提取流水线（Day 4）",
+          "path": "docs/15-FDE30天-AI系统设计/04-Day4-理赔文档提取流水线.md"
+        },
+        {
+          "id": "doc:docs/15-FDE30天-AI系统设计/05-Day5-零售Text-to-SQL.md",
+          "title": "05 零售销售数据 Text-to-SQL（Day 5）",
+          "path": "docs/15-FDE30天-AI系统设计/05-Day5-零售Text-to-SQL.md"
+        },
+        {
+          "id": "doc:docs/15-FDE30天-AI系统设计/06-Day6-RAG摄入与文档删除.md",
+          "title": "06 永不引用已删除文档的 RAG 摄入（Day 6）",
+          "path": "docs/15-FDE30天-AI系统设计/06-Day6-RAG摄入与文档删除.md"
+        },
+        {
+          "id": "doc:docs/15-FDE30天-AI系统设计/07-Day7-修复CI的Coding-Agent.md",
+          "title": "07 修复失败 CI 的沙箱 Coding Agent（Day 7）",
+          "path": "docs/15-FDE30天-AI系统设计/07-Day7-修复CI的Coding-Agent.md"
+        },
+        {
+          "id": "doc:docs/15-FDE30天-AI系统设计/08-Day8-MCP工具网关.md",
+          "title": "08 MCP Tool Gateway（Day 8）",
+          "path": "docs/15-FDE30天-AI系统设计/08-Day8-MCP工具网关.md"
+        },
+        {
+          "id": "doc:docs/15-FDE30天-AI系统设计/09-Day9-发票对账Agent工作流.md",
+          "title": "09 可持久化的发票对账 Agent（Day 9）",
+          "path": "docs/15-FDE30天-AI系统设计/09-Day9-发票对账Agent工作流.md"
+        },
+        {
+          "id": "doc:docs/15-FDE30天-AI系统设计/10-Day10-AI-Agent记忆系统.md",
+          "title": "10 AI Agent 记忆系统（Day 10）",
+          "path": "docs/15-FDE30天-AI系统设计/10-Day10-AI-Agent记忆系统.md"
+        },
+        {
+          "id": "doc:docs/15-FDE30天-AI系统设计/11-Day11-多智能体研究助手.md",
+          "title": "11 多智能体研究助手（Day 11）",
+          "path": "docs/15-FDE30天-AI系统设计/11-Day11-多智能体研究助手.md"
+        },
+        {
+          "id": "doc:docs/15-FDE30天-AI系统设计/12-Day12-人机交互HITL-Agent.md",
+          "title": "12 人机交互 HITL Agent（Day 12）",
+          "path": "docs/15-FDE30天-AI系统设计/12-Day12-人机交互HITL-Agent.md"
+        }
+      ],
+      "progress": 70,
+      "status": "ACTIVE"
     }
   ]
 }
