@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { KnowledgeGraph, TrackStatsPayload } from '../types/graph'
 import { useSimulatedRealtime } from '../hooks/useSimulatedRealtime'
 import { findTrackForDoc, useDashboardStore } from '../stores/dashboardStore'
@@ -13,6 +13,8 @@ import { MiniChartCard } from './cards/MiniChartCard'
 import { ProgressCard } from './cards/ProgressCard'
 import { StatCard } from './cards/StatCard'
 import { TrackCard } from './cards/TrackCard'
+
+const OntologyReader = lazy(() => import('../ontology/Reader'))
 
 const panelVariants = {
   hidden: { opacity: 0, y: 12 },
@@ -103,6 +105,14 @@ export function DashboardLayout({
     activeTrack ? `FOCUS · ${activeTrack.name}` : 'FOCUS · ALL',
     '姊妹库: AI 推理工程 · AI Agent',
   ]
+
+  if (selectedDocPath?.startsWith('docs/14-Palantir-Ontology官方文档/')) {
+    return (
+      <Suspense fallback={<p className="p-6">正在打开本体论文档…</p>}>
+        <OntologyReader docPath={selectedDocPath} />
+      </Suspense>
+    )
+  }
 
   return (
     <div className="flex h-dvh min-h-0 flex-col text-ink">

@@ -1,0 +1,821 @@
+.ontology {
+  --teal: #08796d;
+  --ink: #142c3e;
+  --muted: #596f80;
+  --rule: #dce5ea;
+  --rail: 262px;
+  --bar: 62px;
+  display: grid;
+  height: 100dvh;
+  grid-template: var(--bar) minmax(0, 1fr) / var(--rail) minmax(0, 1fr);
+  background: white;
+  color: var(--ink);
+  font:
+    15px/1.7 system-ui,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  -webkit-font-smoothing: auto;
+}
+.ontology :is(a, button, summary) {
+  cursor: pointer;
+}
+.ontology :focus-visible {
+  outline: 2px solid var(--teal);
+}
+.ontology header,
+.ontology .brand,
+.ontology .return,
+.ontology .lookup,
+.ontology .crumb,
+.ontology .source,
+.ontology aside summary,
+.ontology .start,
+.ontology .shortcuts a,
+.ontology .explain a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ontology header {
+  grid-column: 1/-1;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--rule);
+}
+.ontology .brand {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.35px;
+}
+.ontology .brand svg {
+  color: var(--teal);
+}
+.ontology .brand span {
+  margin-left: 9px;
+  padding-left: 17px;
+  border-left: 1px solid var(--rule);
+  font-size: 14px;
+  font-weight: 500;
+}
+.ontology .return,
+.ontology .source {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ontology .mobile,
+.ontology .shade {
+  display: none;
+}
+.ontology aside {
+  background: #f7f9fb;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 22px;
+}
+.ontology .lookup {
+  margin: 0 17px 14px;
+  padding: 0 11px;
+  height: 38px;
+  flex: none;
+  border: 1px solid #d4dfe6;
+  border-radius: 7px;
+  background: white;
+  color: var(--muted);
+}
+.ontology .lookup:focus-within {
+  border-color: var(--teal);
+}
+.ontology input {
+  min-width: 0;
+  width: 100%;
+  outline: none;
+  font-size: 14px;
+  color: var(--ink);
+}
+.ontology input::placeholder {
+  color: #708191;
+}
+.ontology main > .landing .lookup {
+  margin: 22px 0 0;
+  height: 44px;
+}
+.ontology aside nav {
+  padding: 0 12px 24px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.ontology aside :is(a, summary),
+.ontology .hits a {
+  display: block;
+  color: #405367;
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+}
+.ontology aside summary {
+  display: flex;
+  list-style: none;
+  padding-left: 8px;
+  gap: 6px;
+}
+.ontology summary::-webkit-details-marker {
+  display: none;
+}
+.ontology aside summary svg {
+  flex: none;
+}
+.ontology aside details[open] summary svg {
+  transform: rotate(90deg);
+}
+.ontology aside details a {
+  margin-left: 14px;
+  border-left: 1px solid var(--rule);
+  font-size: 13px;
+}
+.ontology aside :is(a, summary):hover,
+.ontology .hits a:hover {
+  background: #eef3f6;
+}
+.ontology aside a[aria-current] {
+  background: #def3ee;
+  color: #09695f;
+  font-weight: 650;
+}
+.ontology aside small,
+.ontology .hits small {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ontology aside a small,
+.ontology .hits small {
+  display: block;
+}
+.ontology .count {
+  margin: 16px 10px 7px;
+  border-top: 1px solid var(--rule);
+  padding: 19px 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.ontology main {
+  overflow: auto;
+}
+.ontology article {
+  max-width: 1100px;
+  margin: auto;
+  padding: 28px 5% 80px;
+}
+.ontology .landing {
+  max-width: 1000px;
+}
+.ontology .crumb {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.ontology .intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0 12px;
+}
+.ontology .blueprint {
+  width: 36%;
+  flex: none;
+}
+.ontology .eyebrow {
+  font: 600 11px/1.5 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--teal);
+}
+.ontology .eyebrow span {
+  color: #a3babb;
+  margin: 0 4px;
+}
+.ontology h1,
+.ontology h2,
+.ontology h3,
+.ontology h4 {
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  scroll-margin-top: 22px;
+  text-wrap: pretty;
+}
+.ontology h1 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  letter-spacing: -0.025em;
+  margin: 0 0 22px;
+}
+.ontology .intro h1 {
+  font-size: clamp(30px, 3.2vw, 46px);
+  margin: 9px 0 12px;
+}
+.ontology .intro p {
+  color: #506476;
+  font-size: 16px;
+  line-height: 1.85;
+  max-width: 31em;
+}
+.ontology .start {
+  width: fit-content;
+  font-size: 14px;
+  border-radius: 7px;
+  padding: 9px 16px;
+  background: var(--teal);
+  color: white;
+  margin-top: 20px;
+}
+.ontology .start:hover {
+  background: #065c53;
+}
+.ontology h2 {
+  font-size: 22px;
+  margin: 1.7em 0 0.75em;
+}
+.ontology h3 {
+  font-size: 18px;
+  margin: 1.55em 0 0.7em;
+}
+.ontology h4 {
+  margin-top: 1.2em;
+}
+.ontology .model {
+  margin: 26px 0;
+  border: 1px solid #d2e1e7;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(#d7e4eb 0.8px, transparent 1px) 0 0/14px 14px,
+    #f6fafc;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.ontology figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 22px 0;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.ontology figcaption span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.ontology .entities,
+.ontology .flow {
+  display: flex;
+  padding: 28px 5% 32px;
+  justify-content: center;
+}
+.ontology .entity {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.ontology .entity:first-child {
+  flex: 0.65;
+}
+.ontology .edge {
+  width: 35%;
+  position: relative;
+  text-align: center;
+  font-size: 12px;
+  color: #43617a;
+  padding-bottom: 24px;
+  white-space: nowrap;
+}
+.ontology .edge:after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 7px;
+  background:
+    radial-gradient(circle at 4px, #5d91a6 3px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 4px), #5d91a6 3px, transparent 3.5px),
+    linear-gradient(#88aabd, #88aabd) center/100% 1px no-repeat;
+}
+.ontology .entity button,
+.ontology .flow > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  flex: 1;
+  gap: 3px;
+  border: 1px solid #c4d7e4;
+  background: white;
+  border-radius: 10px;
+  padding: 16px 5px;
+  font-size: 15px;
+  box-shadow: 0 3px 7px #25496309;
+}
+.ontology .entity svg,
+.ontology .flow svg {
+  color: #366697;
+  margin-bottom: 5px;
+}
+.ontology .entity:last-child svg {
+  color: #7463aa;
+}
+.ontology .entity button:hover {
+  border-color: #359989;
+}
+.ontology .entity [aria-pressed='true'] {
+  background: #e0f6ee;
+  border-color: #19927e;
+  box-shadow: 0 0 0 3px #16837312;
+}
+.ontology .entity [aria-pressed='true'] svg,
+.ontology .flow > div:nth-child(2) svg {
+  color: var(--teal);
+}
+.ontology .model small {
+  font-size: 12px;
+  color: #52687b;
+}
+.ontology .explain {
+  background: white;
+  border-top: 1px solid var(--rule);
+  padding: 16px 22px;
+  font-size: 14px;
+  color: #42596b;
+  line-height: 1.8;
+}
+.ontology .explain a {
+  display: inline-flex;
+  gap: 3px;
+  margin-right: 12px;
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: none;
+}
+.ontology .flow {
+  gap: 34px;
+  padding: 24px;
+}
+.ontology .flow > div {
+  position: relative;
+  text-align: center;
+  font-size: 14px;
+}
+.ontology .connector {
+  position: absolute;
+  left: -27px;
+  top: calc(50% - 9px);
+}
+.ontology .shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.ontology .shortcuts a {
+  border: 1px solid var(--rule);
+  padding: 16px;
+  border-radius: 8px;
+  font-weight: 550;
+}
+.ontology .shortcuts span {
+  font: 12px var(--font-mono);
+  color: var(--teal);
+}
+.ontology .shortcuts svg {
+  margin-left: auto;
+  color: var(--muted);
+}
+.ontology :is(.shortcuts a, footer a):hover {
+  border-color: #76b7af;
+  background: #f5fbfa;
+}
+.ontology .about,
+.ontology footer {
+  border-top: 1px solid var(--rule);
+  margin-top: 32px;
+  padding-top: 20px;
+  color: var(--muted);
+}
+.ontology .copy {
+  max-width: 760px;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.94;
+  color: #32475a;
+  overflow-wrap: anywhere;
+}
+.ontology .reading {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 5%;
+  align-items: flex-start;
+  justify-content: center;
+}
+.ontology .page-index {
+  position: sticky;
+  top: 24px;
+  max-height: 80dvh;
+  overflow: auto;
+  border-left: 1px solid var(--rule);
+  padding-left: 16px;
+  flex: 0 0 176px;
+  font-size: 13px;
+}
+.ontology .page-index a {
+  display: block;
+  color: var(--muted);
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+.ontology .page-index .level3 {
+  padding-left: 12px;
+}
+.ontology .copy :is(p, ul, ol, pre, blockquote),
+.ontology .table-scroll {
+  margin: 1em 0;
+}
+.ontology .copy :is(ul, ol) {
+  padding-left: 1.5em;
+  list-style: disc;
+}
+.ontology .copy ol {
+  list-style: decimal;
+}
+.ontology .copy li {
+  margin: 0.38em 0;
+}
+.ontology .copy li::marker {
+  color: var(--teal);
+}
+.ontology .copy a,
+.ontology .about > a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-decoration-color: #add8d2;
+  text-underline-offset: 4px;
+}
+.ontology :is(.crumb a, .page-index a, .return, .copy a):hover {
+  color: #04584e;
+  text-decoration: underline;
+}
+.ontology .copy blockquote {
+  padding: 1px 18px;
+  color: #345858;
+  background: #edf8f6;
+  border-left: 3px solid #32a291;
+  font-size: 15px;
+}
+.ontology .table-scroll {
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.ontology table {
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: left;
+}
+.ontology :is(td, th) {
+  padding: 11px 14px;
+  min-width: 7em;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+.ontology th {
+  background: #edf4f7;
+}
+.ontology tr:nth-child(even) {
+  background: #f8fafb;
+}
+.ontology code {
+  font: 0.89em/1.65 var(--font-mono);
+  background: #edf2f6;
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+.ontology pre {
+  background: #172b3b;
+  color: #eaf4fc;
+  overflow: auto;
+  padding: 18px;
+  border-radius: 9px;
+}
+.ontology pre code {
+  padding: 0;
+  background: none;
+}
+.ontology footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.ontology footer a {
+  width: 49%;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 14px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.ontology footer small {
+  display: block;
+  color: var(--muted);
+}
+.ontology footer a:last-child {
+  text-align: right;
+}
+@media (max-width: 1150px) {
+  .ontology .reading {
+    display: block;
+  }
+  .ontology .page-index {
+    position: static;
+    margin-bottom: 16px;
+    max-height: 40vh;
+    background: #f6f9fb;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+  }
+  .ontology article {
+    max-width: 840px;
+  }
+}
+@media (max-width: 950px) {
+  .ontology {
+    --rail: 0px;
+    --bar: 54px;
+  }
+  .ontology header {
+    padding: 0 16px;
+  }
+  .ontology .mobile {
+    display: block;
+  }
+  .ontology aside {
+    display: none;
+  }
+  .ontology aside.opened {
+    display: flex;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(320px, 90vw);
+    z-index: 5;
+    padding-top: 48px;
+  }
+  .ontology .dismiss {
+    position: absolute;
+    right: 18px;
+    top: 16px;
+  }
+  .ontology .shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #10263766;
+    z-index: 4;
+  }
+  .ontology main {
+    grid-column: 2;
+  }
+}
+@media (max-width: 650px) {
+  .ontology .brand {
+    font-size: 15px;
+  }
+  .ontology .brand span,
+  .ontology .blueprint {
+    display: none;
+  }
+  .ontology article {
+    padding: 18px 16px 54px;
+  }
+  .ontology .intro {
+    padding: 4px 0;
+  }
+  .ontology .crumb {
+    gap: 5px;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .ontology .entities,
+  .ontology .flow {
+    flex-direction: column;
+    padding: 18px;
+  }
+  .ontology .entity {
+    flex-direction: column;
+  }
+  .ontology .entity button,
+  .ontology .flow > div {
+    width: 100%;
+    flex-direction: row;
+    gap: 10px;
+    padding: 12px 6px;
+    flex-wrap: wrap;
+  }
+  .ontology .entity svg,
+  .ontology .flow svg {
+    margin: 0;
+  }
+  .ontology .edge {
+    width: 100%;
+    padding: 0 0 0 calc(50% + 10px);
+    text-align: left;
+    line-height: 32px;
+  }
+  .ontology .edge:after {
+    width: 1px;
+    height: 100%;
+    top: 0;
+    left: 50%;
+    background: #88aabd;
+  }
+  .ontology .connector {
+    transform: rotate(90deg);
+    top: -27px;
+    left: calc(50% - 9px);
+  }
+  .ontology .shortcuts {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .ontology .shortcuts a {
+    padding: 12px 9px;
+    font-size: 14px;
+    gap: 5px;
+  }
+  .ontology figcaption {
+    padding: 14px 14px 0;
+    flex-wrap: wrap;
+  }
+  .ontology .explain {
+    padding: 14px;
+  }
+}
+.ontology .sample {
+  background: white;
+  margin: 18px;
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.ontology .sample :is(td, th) {
+  min-width: auto;
+}
+.ontology .sample mark,
+.ontology .sample b {
+  border-radius: 5px;
+  color: #195390;
+  background: #dcecff;
+  padding: 3px 7px;
+}
+.ontology .sample .yes,
+.ontology .sample .type1,
+.ontology .sample .gantt-row:nth-child(odd) b {
+  color: #06685a;
+  background: #d7f6e9;
+}
+.ontology .sample .no {
+  color: #963c30;
+  background: #ffe2dd;
+}
+.ontology .sample .type2 {
+  color: #665694;
+  background: #ece5ff;
+}
+.ontology .gantt {
+  display: grid;
+  grid-template-columns: 5em repeat(6, 1fr);
+  font-size: 13px;
+  text-align: center;
+  align-items: center;
+}
+.ontology .gantt-row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1/-1;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  padding: 6px 0;
+}
+.ontology .gantt span {
+  padding: 5px;
+}
+.ontology .decision {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  gap: 16px;
+  padding: 14px;
+  font-size: 14px;
+}
+.ontology .decision strong {
+  grid-column: 1/-1;
+}
+.ontology .decision b {
+  display: block;
+  margin-top: 6px;
+}
+.ontology .page-index summary {
+  font-weight: 650;
+  list-style: revert;
+}
+.ontology .copy blockquote[data-theme='warning'] {
+  background: #fff8e8;
+  border-color: #dc9833;
+  color: #785020;
+}
+.ontology .copy blockquote[data-theme='danger'] {
+  background: #fff1ee;
+  border-color: #d96049;
+  color: #863a30;
+}
+.ontology .timeline {
+  display: flex;
+  padding: 20px 0;
+  background:
+    linear-gradient(#a9c0cf, #a9c0cf) center/100% 1px no-repeat,
+    white;
+}
+.ontology .timeline div {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+}
+.ontology .timeline span {
+  display: block;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  margin: 13px auto;
+}
+.ontology .program b {
+  position: relative;
+}
+.ontology .program .gantt-row:not(:last-child) b:after {
+  content: '↳';
+  position: absolute;
+  right: -8px;
+  bottom: -21px;
+  font-size: 17px;
+  color: #516878;
+}
+.ontology .copy {
+  width: 100%;
+}
+.ontology .slots {
+  display: grid;
+  grid-template-columns: 6.5em repeat(4, 1fr);
+  gap: 7px;
+  padding: 10px;
+  align-items: center;
+  text-align: center;
+  font-size: 13px;
+}
+.ontology .slots b:first-of-type {
+  grid-column: 2/4;
+}
+.ontology .slots span:last-of-type {
+  grid-column: 1;
+}
+.ontology .slots b:last-of-type {
+  grid-column: 4/6;
+}
+.ontology .slots.suggestion b:first-of-type {
+  background: #d7f6e9;
+  color: #06685a;
+}
+.ontology .slots.suggestion b:last-of-type {
+  background: #e1e6ea;
+  color: #394a56;
+}
+.ontology .slots.matches b {
+  border: 2px solid #f3c13a;
+}
+.ontology .results {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+  padding: 14px;
+  font-size: 13px;
+}
+.ontology .results :is(p, b) {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.ontology .results div {
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
