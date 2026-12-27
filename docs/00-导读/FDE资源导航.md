@@ -31,7 +31,7 @@
 | 推荐入口 | 来源 | 主题 | 练习任务 | 讨论 |
 |---|---|---|---|---|
 | [在 OpenAI 做 FDE 意味着什么](https://openai.com/index/forward-deployed-engineering-means/) | OpenAI | 岗位认知 | 从一手文章提取三项能力，为每项写一个可核实的经历。 | — |
-| [Dev 与 Delta 的分工](https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87) | Palantir | 岗位认知 | 从产品开发与现场部署两个角度，重写同一个项目故事。 | — |
+| [Dev 与 Delta 的分工](https://www.palantir.com/careers/students-and-early-talent/) | Palantir | 岗位认知 | 在 New Grads + Early Talent 的 FAQ 中查找 Forward Deployed，再从产品开发与现场部署两个角度重写项目故事。 | — |
 | [企业 FDE 项目与交付方式](https://openai.com/business/forward-deployed-engineering/) | OpenAI | 客户交付 | 选一个业务流程，写清实施前的基线与试点后的结果指标。 | — |
 | [Foundry 入门概念](https://www.palantir.com/docs/foundry/getting-started/introductory-concepts/) | Palantir | 本体建模 | 对照本站中文本体文档，画出从数据源到应用的路径。 | — |
 | [OpenAI Cookbook 实践示例](https://developers.openai.com/cookbook/) | OpenAI | AI 工程 | 找一个相关示例，标注输入输出和出错时的处理策略。运行前先看依赖与费用。 | — |
