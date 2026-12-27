@@ -11,17 +11,17 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "generate": "node scripts/generate-graph.mjs",
-    "prepare-content": "node scripts/prepare-content.mjs"
+    "prepare-content": "node scripts/prepare-content.mjs",
+    "verify": "node scripts/verify-guide.mjs && node scripts/verify-ontology.mjs && node --experimental-strip-types src/lib/docPath.test.ts"
   },
   "dependencies": {
     "lucide-react": "^1.81.0",
-    "motion": "^14.14.0",
+    "mermaid": "^11.17.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-force-graph-2d": "^1.29.2",
     "react-markdown": "^10.1.0",
     "react-router-dom": "^7.18.7",
-    "recharts": "^3.11.1",
     "remark-gfm": "^4.0.1",
     "zustand": "^5.1.0"
   },

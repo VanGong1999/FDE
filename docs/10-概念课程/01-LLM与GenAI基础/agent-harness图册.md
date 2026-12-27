@@ -3,7 +3,7 @@
 > 本页收录 Agent Harness 全部 **62** 张图，存放于 [`docs/assets/agent-harness/`](../../assets/agent-harness/)（URL 安全 slug）。
 > 原始中文文件名见各图下方标注，以及同目录 [`catalog.json`](../../assets/agent-harness/catalog.json)。
 
-配套正文：[32-Agent-Harness开源实践对照.md](./32-Agent-Harness开源实践对照.md)
+配套正文：[32-Agent-Harness开源实践对照.md](../02-检索与Agent/32-Agent-Harness开源实践对照.md)
 
 ---
 

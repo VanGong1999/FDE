@@ -1,0 +1,367 @@
+.guide .reader {
+  padding: 0 0 20px;
+  --reader-width: 790px;
+}
+.guide .reader :is(h1, h2, h3, h4, h5) {
+  font-weight: 680;
+  line-height: 1.48;
+  scroll-margin-top: 126px;
+  text-wrap: pretty;
+  color: var(--ink);
+}
+.read-controls,
+.read-controls a,
+.guide .mark,
+.plan-action,
+.neighbors,
+.neighbors a,
+.copy-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.read-controls {
+  position: sticky;
+  top: 58px;
+  z-index: 9;
+  background: var(--paper);
+  padding: 9px 20px;
+  border-radius: 12px 12px 0 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 12px;
+}
+.read-controls a:first-child {
+  color: var(--ink);
+  margin-right: 8px;
+}
+.read-controls .edit {
+  margin-left: auto;
+  padding: 0 9px;
+}
+.read-controls svg,
+.neighbors svg {
+  width: 15px;
+  height: 15px;
+}
+.guide .mark {
+  border-radius: 6px;
+  padding: 5px 10px;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+.guide .mark:hover,
+.guide .mark.on {
+  border-color: transparent;
+  background: var(--soft);
+  color: var(--brand);
+}
+.guide .read-grid {
+  display: flex;
+  justify-content: center;
+  gap: clamp(22px, 4vw, 80px);
+  padding: 27px clamp(22px, 3vw, 60px);
+}
+.guide .prose {
+  width: 100%;
+  max-width: var(--reader-width);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.86;
+  color: var(--copy);
+}
+.toc {
+  flex: 0 0 194px;
+  font-size: 12.5px;
+  position: sticky;
+  top: 133px;
+  max-height: calc(100dvh - 155px);
+  overflow: auto;
+  scrollbar-width: thin;
+  border-left: 1px solid var(--rule);
+  padding-left: 15px;
+  color: var(--muted);
+  align-self: flex-start;
+}
+.toc summary {
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.toc a {
+  display: block;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+.toc .depth3 {
+  padding-left: 12px;
+  font-size: 12px;
+}
+.toc a:hover,
+.neighbors a:hover,
+.read-controls a:hover,
+.plan-action a:first-child:hover {
+  color: var(--brand);
+}
+.guide .prose h1 {
+  font-size: 1.68em;
+  letter-spacing: -0.02em;
+  margin: 0 0 1em;
+}
+.guide .prose h2 {
+  font-size: 1.32em;
+  margin: 1.7em 0 0.75em;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.guide .prose h3 {
+  font-size: 1.12em;
+  margin: 1.4em 0 0.6em;
+}
+.guide .prose :is(p, ol, ul, blockquote, .wide, figure, .code-sample) {
+  margin: 0.9em 0;
+}
+.guide .prose strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+.guide .prose ol,
+.guide .prose ul {
+  padding-left: 1.55em;
+  list-style: disc;
+}
+.guide .prose ol {
+  list-style: decimal;
+}
+.guide .prose li {
+  margin: 0.25em 0;
+}
+.guide .prose li::marker {
+  color: var(--brand);
+}
+.guide .prose hr {
+  border-color: var(--rule);
+  margin: 1.8em 0;
+}
+.guide .prose a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--brand) 37%, transparent);
+  text-underline-offset: 4px;
+}
+.guide .prose a:hover {
+  text-decoration-color: currentColor;
+}
+.guide .prose img {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+  border-radius: 7px;
+}
+.guide .prose blockquote {
+  background: var(--wash);
+  border-left: 3px solid #df7845;
+  padding: 1px 16px;
+  font-size: 0.95em;
+  color: var(--copy);
+}
+.guide .prose .wide {
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.guide .prose table {
+  width: 100%;
+  font-size: 0.9em;
+  line-height: 1.65;
+  text-align: left;
+}
+.guide .prose th {
+  background: var(--wash);
+  font-weight: 650;
+  color: var(--ink);
+}
+.guide .prose :is(td, th) {
+  min-width: 6em;
+  border-bottom: 1px solid var(--rule);
+  padding: 9px 12px;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.guide .prose :is(td, th):first-child {
+  min-width: 3em;
+}
+.guide .prose tr:last-child td {
+  border: none;
+}
+.guide .prose code {
+  background: var(--wash);
+  padding: 0.13em 0.32em;
+  border-radius: 4px;
+  font:
+    0.89em/1.65 ui-monospace,
+    monospace;
+}
+.guide .prose pre {
+  background: #172a40;
+  color: #eef6fc;
+  padding: 36px 16px 16px;
+  border-radius: 9px;
+  overflow: auto;
+}
+.guide .prose pre code {
+  background: none;
+  padding: 0;
+}
+.guide .code-sample,
+.guide .diagram {
+  position: relative;
+}
+.guide .copy-btn,
+.guide .diagram > button {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #deecfc;
+}
+.guide .diagram {
+  background: #fff;
+  overflow: auto;
+  padding: 26px 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  color: #374b5e;
+  text-align: center;
+}
+.guide .diagram button {
+  color: #40536a;
+  padding: 3px;
+}
+.guide .diagram svg {
+  max-width: 100%;
+  margin: auto;
+  height: auto;
+}
+.guide .diagram dialog {
+  margin: auto;
+  border-radius: 10px;
+  width: 95vw;
+  height: 92dvh;
+  max-height: 92dvh;
+  background: white;
+  overflow: hidden;
+}
+.guide .diagram .zoom-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 44px;
+  font-size: 13px;
+  gap: 10px;
+  padding: 0 14px;
+  border-bottom: 1px solid #e1e6ec;
+  color: #182c44;
+}
+.guide .diagram .zoom-tools button {
+  padding: 6px;
+}
+.guide .diagram .zoom-scroll {
+  height: calc(100% - 44px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.guide .diagram .zoom-scroll svg {
+  max-width: none !important;
+  width: 100%;
+  height: 100%;
+}
+.guide .diagram dialog::backdrop {
+  background: #17273990;
+}
+.guide .neighbors,
+.guide .plan-action {
+  font-size: 13px;
+  justify-content: space-between;
+  margin: 0 22px;
+  border-top: 1px solid var(--rule);
+  padding-top: 17px;
+}
+.guide .plan-action {
+  margin-bottom: 18px;
+}
+.guide .neighbors a {
+  max-width: 46%;
+  color: var(--copy);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1050px) {
+  .guide .read-grid {
+    flex-direction: column-reverse;
+    gap: 19px;
+    align-items: center;
+  }
+  .guide .toc {
+    position: static;
+    width: 100%;
+    max-width: var(--reader-width);
+    align-self: center;
+    flex: auto;
+    border: 0;
+    background: var(--wash);
+    padding: 10px 14px;
+    border-radius: 6px;
+    max-height: 40vh;
+  }
+  .guide .toc summary {
+    margin: 0;
+  }
+}
+@media (max-width: 950px) {
+  .guide .read-controls {
+    top: 52px;
+  }
+}
+@media (max-width: 600px) {
+  .guide .read-controls {
+    padding: 7px 10px;
+    gap: 4px;
+  }
+  .guide .read-controls .edit {
+    font-size: 0;
+    padding: 0;
+  }
+  .guide .read-controls a:first-child {
+    margin: 0;
+  }
+  .guide .read-grid {
+    padding: 16px 13px;
+  }
+  .guide .prose h1 {
+    font-size: 1.4em;
+  }
+  .guide .prose h2 {
+    font-size: 1.18em;
+  }
+  .guide .plan-action,
+  .guide .neighbors {
+    margin-inline: 12px;
+    font-size: 12px;
+  }
+  .guide .plan-action .primary {
+    padding: 8px;
+    font-size: 12px;
+  }
+}
+.guide .read-controls .copy-btn {
+  position: static;
+  color: var(--brand);
+  white-space: nowrap;
+}
+@media (max-width: 500px) {
+  .guide .read-controls > span {
+    display: none;
+  }
+}

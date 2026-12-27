@@ -1,5 +1,4 @@
 {
-  "generatedAt": "2026-12-27T05:20:31.949Z",
   "nodes": [
     {
       "id": "hub:fde",
@@ -15,17 +14,37 @@
       "name": "导读",
       "type": "track",
       "group": 1,
-      "val": 21,
+      "val": 23,
       "color": "#4ee2c5",
-      "path": "docs/00-导读/如何使用本仓库.md",
-      "docCount": 5
+      "path": "docs/00-导读/转岗实战-客服工单试点.md",
+      "docCount": 7
+    },
+    {
+      "id": "doc:docs/00-导读/转岗实战-客服工单试点.md",
+      "name": "转岗实战 · 客服工单试点",
+      "type": "doc",
+      "group": 1,
+      "val": 8,
+      "color": "#4ee2c5",
+      "path": "docs/00-导读/转岗实战-客服工单试点.md",
+      "trackId": "track:导读"
+    },
+    {
+      "id": "doc:docs/00-导读/FDE资源导航.md",
+      "name": "FDE 资源导航",
+      "type": "doc",
+      "group": 1,
+      "val": 7,
+      "color": "#4ee2c5",
+      "path": "docs/00-导读/FDE资源导航.md",
+      "trackId": "track:导读"
     },
     {
       "id": "doc:docs/00-导读/如何使用本仓库.md",
       "name": "如何使用本仓库",
       "type": "doc",
       "group": 1,
-      "val": 8,
+      "val": 6,
       "color": "#4ee2c5",
       "path": "docs/00-导读/如何使用本仓库.md",
       "trackId": "track:导读"
@@ -35,7 +54,7 @@
       "name": "学习路径-转岗者",
       "type": "doc",
       "group": 1,
-      "val": 7,
+      "val": 5,
       "color": "#4ee2c5",
       "path": "docs/00-导读/学习路径-转岗者.md",
       "trackId": "track:导读"
@@ -45,7 +64,7 @@
       "name": "学习路径-零基础",
       "type": "doc",
       "group": 1,
-      "val": 6,
+      "val": 4,
       "color": "#4ee2c5",
       "path": "docs/00-导读/学习路径-零基础.md",
       "trackId": "track:导读"
@@ -55,19 +74,9 @@
       "name": "术语表",
       "type": "doc",
       "group": 1,
-      "val": 5,
-      "color": "#4ee2c5",
-      "path": "docs/00-导读/术语表.md",
-      "trackId": "track:导读"
-    },
-    {
-      "id": "doc:docs/00-导读/扩展阅读清单.md",
-      "name": "扩展阅读清单",
-      "type": "doc",
-      "group": 1,
       "val": 4,
       "color": "#4ee2c5",
-      "path": "docs/00-导读/扩展阅读清单.md",
+      "path": "docs/00-导读/术语表.md",
       "trackId": "track:导读"
     },
     {
@@ -638,11 +647,11 @@
       "val": 28,
       "color": "#fbbf24",
       "path": "docs/09-面试题/README.md",
-      "docCount": 120
+      "docCount": 115
     },
     {
       "id": "doc:docs/09-面试题/README.md",
-      "name": "题目录",
+      "name": "面试题目录",
       "type": "doc",
       "group": 10,
       "val": 8,
@@ -651,21 +660,11 @@
       "trackId": "track:09-面试题"
     },
     {
-      "id": "doc:docs/09-面试题/README.md?id=1-llm和ai基础",
-      "name": "1. LLM和AI基础",
-      "type": "doc",
-      "group": 10,
-      "val": 7,
-      "color": "#fbbf24",
-      "path": "docs/09-面试题/README.md?id=1-llm和ai基础",
-      "trackId": "track:09-面试题"
-    },
-    {
       "id": "doc:docs/09-面试题/1.LLM和AI基础/1.什么是上下文窗口.md",
       "name": "01 什么是上下文窗口？它在生产环境下有哪些实际限制？",
       "type": "doc",
       "group": 10,
-      "val": 6,
+      "val": 7,
       "color": "#fbbf24",
       "path": "docs/09-面试题/1.LLM和AI基础/1.什么是上下文窗口.md",
       "trackId": "track:09-面试题"
@@ -675,7 +674,7 @@
       "name": "02 请为我完整讲解大语言模型生成回复时，到底发生了什么。",
       "type": "doc",
       "group": 10,
-      "val": 5,
+      "val": 6,
       "color": "#fbbf24",
       "path": "docs/09-面试题/1.LLM和AI基础/2.大语言模型生成回复时发生什么.md",
       "trackId": "track:09-面试题"
@@ -685,7 +684,7 @@
       "name": "03 从头到尾梳理Transformer架构，不用复杂数学",
       "type": "doc",
       "group": 10,
-      "val": 4,
+      "val": 5,
       "color": "#fbbf24",
       "path": "docs/09-面试题/1.LLM和AI基础/3.从头到尾梳理transformer.md",
       "trackId": "track:09-面试题"
@@ -698,6 +697,16 @@
       "val": 4,
       "color": "#fbbf24",
       "path": "docs/09-面试题/1.LLM和AI基础/4.token是什么FDE为何关注分词.md",
+      "trackId": "track:09-面试题"
+    },
+    {
+      "id": "doc:docs/09-面试题/1.LLM和AI基础/5.解释temperature和top-p.md",
+      "name": "05 解释 temperature（温度）与 top-p。在企业工作流中，什么时候会将 temperature 设置为0？",
+      "type": "doc",
+      "group": 10,
+      "val": 4,
+      "color": "#fbbf24",
+      "path": "docs/09-面试题/1.LLM和AI基础/5.解释temperature和top-p.md",
       "trackId": "track:09-面试题"
     },
     {
@@ -1108,6 +1117,22 @@
     },
     {
       "source": "track:导读",
+      "target": "doc:docs/00-导读/转岗实战-客服工单试点.md"
+    },
+    {
+      "source": "track:导读",
+      "target": "doc:docs/00-导读/FDE资源导航.md"
+    },
+    {
+      "source": "doc:docs/00-导读/转岗实战-客服工单试点.md",
+      "target": "doc:docs/00-导读/FDE资源导航.md"
+    },
+    {
+      "source": "track:导读",
+      "target": "doc:docs/00-导读/如何使用本仓库.md"
+    },
+    {
+      "source": "doc:docs/00-导读/FDE资源导航.md",
       "target": "doc:docs/00-导读/如何使用本仓库.md"
     },
     {
@@ -1133,14 +1158,6 @@
     {
       "source": "doc:docs/00-导读/学习路径-零基础.md",
       "target": "doc:docs/00-导读/术语表.md"
-    },
-    {
-      "source": "track:导读",
-      "target": "doc:docs/00-导读/扩展阅读清单.md"
-    },
-    {
-      "source": "doc:docs/00-导读/术语表.md",
-      "target": "doc:docs/00-导读/扩展阅读清单.md"
     },
     {
       "source": "hub:fde",
@@ -1536,18 +1553,10 @@
     },
     {
       "source": "track:09-面试题",
-      "target": "doc:docs/09-面试题/README.md?id=1-llm和ai基础"
-    },
-    {
-      "source": "doc:docs/09-面试题/README.md",
-      "target": "doc:docs/09-面试题/README.md?id=1-llm和ai基础"
-    },
-    {
-      "source": "track:09-面试题",
       "target": "doc:docs/09-面试题/1.LLM和AI基础/1.什么是上下文窗口.md"
     },
     {
-      "source": "doc:docs/09-面试题/README.md?id=1-llm和ai基础",
+      "source": "doc:docs/09-面试题/README.md",
       "target": "doc:docs/09-面试题/1.LLM和AI基础/1.什么是上下文窗口.md"
     },
     {
@@ -1573,6 +1582,14 @@
     {
       "source": "doc:docs/09-面试题/1.LLM和AI基础/3.从头到尾梳理transformer.md",
       "target": "doc:docs/09-面试题/1.LLM和AI基础/4.token是什么FDE为何关注分词.md"
+    },
+    {
+      "source": "track:09-面试题",
+      "target": "doc:docs/09-面试题/1.LLM和AI基础/5.解释temperature和top-p.md"
+    },
+    {
+      "source": "doc:docs/09-面试题/1.LLM和AI基础/4.token是什么FDE为何关注分词.md",
+      "target": "doc:docs/09-面试题/1.LLM和AI基础/5.解释temperature和top-p.md"
     },
     {
       "source": "hub:fde",

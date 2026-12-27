@@ -25,6 +25,7 @@ declare module 'react-force-graph-2d' {
     enableNodeDrag?: boolean
     enableZoomInteraction?: boolean
     onNodeClick?: (node: any, event: MouseEvent) => void
+    onNodeHover?: (node: unknown) => void
     onBackgroundClick?: () => void
     nodeCanvasObject?: (node: any, ctx: CanvasRenderingContext2D, globalScale: number) => void
     nodeCanvasObjectMode?: string | ((node: any) => string)

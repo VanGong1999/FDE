@@ -1,16 +1,25 @@
 {
-  "generatedAt": "2026-12-27T05:20:31.949Z",
   "trackCount": 16,
-  "docCount": 350,
-  "graphNodeCount": 110,
+  "docCount": 347,
+  "graphNodeCount": 111,
   "tracks": [
     {
       "id": "track:导读",
       "name": "导读",
       "color": "#4ee2c5",
-      "docCount": 5,
-      "graphDocCount": 5,
+      "docCount": 7,
+      "graphDocCount": 6,
       "docs": [
+        {
+          "id": "doc:docs/00-导读/转岗实战-客服工单试点.md",
+          "title": "转岗实战 · 客服工单试点",
+          "path": "docs/00-导读/转岗实战-客服工单试点.md"
+        },
+        {
+          "id": "doc:docs/00-导读/FDE资源导航.md",
+          "title": "FDE 资源导航",
+          "path": "docs/00-导读/FDE资源导航.md"
+        },
         {
           "id": "doc:docs/00-导读/如何使用本仓库.md",
           "title": "如何使用本仓库",
@@ -36,9 +45,7 @@
           "title": "扩展阅读清单",
           "path": "docs/00-导读/扩展阅读清单.md"
         }
-      ],
-      "progress": 35,
-      "status": "ACTIVE"
+      ]
     },
     {
       "id": "track:01-角色认知",
@@ -82,9 +89,7 @@
           "title": "如何成为 FDE",
           "path": "docs/01-角色认知/如何成为FDE.md"
         }
-      ],
-      "progress": 52,
-      "status": "READY"
+      ]
     },
     {
       "id": "track:02-交付方法论",
@@ -128,9 +133,7 @@
           "title": "客户成果方法论",
           "path": "docs/02-交付方法论/客户成果方法论.md"
         }
-      ],
-      "progress": 69,
-      "status": "SYNC"
+      ]
     },
     {
       "id": "track:03-ai-落地",
@@ -194,9 +197,7 @@
           "title": "AI 系统设计课程·生产篇",
           "path": "docs/03-AI落地/AI系统设计课程-生产篇.md"
         }
-      ],
-      "progress": 86,
-      "status": "ACTIVE"
+      ]
     },
     {
       "id": "track:04-面试通关",
@@ -300,9 +301,7 @@
           "title": "4–6 周备面计划",
           "path": "docs/04-面试通关/4-6周备面计划.md"
         }
-      ],
-      "progress": 48,
-      "status": "READY"
+      ]
     },
     {
       "id": "track:05-能力补强",
@@ -361,9 +360,7 @@
           "title": "解决方案产品化",
           "path": "docs/05-能力补强/解决方案产品化.md"
         }
-      ],
-      "progress": 65,
-      "status": "SYNC"
+      ]
     },
     {
       "id": "track:06-行业案例",
@@ -422,9 +419,7 @@
           "title": "Airbus × Palantir",
           "path": "docs/06-行业案例/09-Airbus-Palantir.md"
         }
-      ],
-      "progress": 82,
-      "status": "ACTIVE"
+      ]
     },
     {
       "id": "track:07-外文精读",
@@ -493,9 +488,7 @@
           "title": "Pragmatic Engineer · FDE 角色深潜",
           "path": "docs/07-外文精读/11-PragmaticEngineer-什么是FDE与为何抢手.md"
         }
-      ],
-      "progress": 44,
-      "status": "READY"
+      ]
     },
     {
       "id": "track:08-工具箱",
@@ -534,26 +527,19 @@
           "title": "现场勘察与范围文档",
           "path": "docs/08-工具箱与清单/现场勘察与范围文档.md"
         }
-      ],
-      "progress": 61,
-      "status": "SYNC"
+      ]
     },
     {
       "id": "track:09-面试题",
       "name": "09 面试题",
       "color": "#fbbf24",
-      "docCount": 120,
+      "docCount": 115,
       "graphDocCount": 6,
       "docs": [
         {
           "id": "doc:docs/09-面试题/README.md",
-          "title": "题目录",
+          "title": "面试题目录",
           "path": "docs/09-面试题/README.md"
-        },
-        {
-          "id": "doc:docs/09-面试题/README.md?id=1-llm和ai基础",
-          "title": "1. LLM和AI基础",
-          "path": "docs/09-面试题/README.md?id=1-llm和ai基础"
         },
         {
           "id": "doc:docs/09-面试题/1.LLM和AI基础/1.什么是上下文窗口.md",
@@ -656,11 +642,6 @@
           "path": "docs/09-面试题/1.LLM和AI基础/20.降低延迟和成本方法.md"
         },
         {
-          "id": "doc:docs/09-面试题/README.md?id=2-rag和agent系统",
-          "title": "2. RAG和Agent系统",
-          "path": "docs/09-面试题/README.md?id=2-rag和agent系统"
-        },
-        {
           "id": "doc:docs/09-面试题/2.RAG和Agent系统/1.RAG流水线.md",
           "title": "01 带你完整走一遍RAG流水线，讲讲它通常会在哪些环节出错",
           "path": "docs/09-面试题/2.RAG和Agent系统/1.RAG流水线.md"
@@ -716,6 +697,11 @@
           "path": "docs/09-面试题/2.RAG和Agent系统/11.设计防护护栏.md"
         },
         {
+          "id": "doc:docs/09-面试题/2.RAG和Agent系统/12.工具超时与重复执行.md",
+          "title": "12 工具调用超时后，怎样避免 Agent 重复创建工单？",
+          "path": "docs/09-面试题/2.RAG和Agent系统/12.工具超时与重复执行.md"
+        },
+        {
           "id": "doc:docs/09-面试题/2.RAG和Agent系统/13.流式交互设计.md",
           "title": "13 你的智能体工作流需要30秒。设计流式用户交互，包含中途失败时的处理逻辑。",
           "path": "docs/09-面试题/2.RAG和Agent系统/13.流式交互设计.md"
@@ -727,22 +713,22 @@
         },
         {
           "id": "doc:docs/09-面试题/2.RAG和Agent系统/15.设计关联引用系统.md",
-          "title": "15 （待补）",
+          "title": "15 模型输出的每一句话都必须关联到原文片段：设计引用系统",
           "path": "docs/09-面试题/2.RAG和Agent系统/15.设计关联引用系统.md"
         },
         {
           "id": "doc:docs/09-面试题/2.RAG和Agent系统/16.设计文本转sql系统.md",
-          "title": "16 （待补）",
+          "title": "16 为高管设计文本转SQL系统：绝不能让看似合理但错误的查询误导任何人",
           "path": "docs/09-面试题/2.RAG和Agent系统/16.设计文本转sql系统.md"
         },
         {
           "id": "doc:docs/09-面试题/2.RAG和Agent系统/17.MCP暴露给模型.md",
-          "title": "17 （待补）",
+          "title": "17 客户希望通过MCP将内部API暴露给模型。安全设计：身份认证、最小权限、版本管理。",
           "path": "docs/09-面试题/2.RAG和Agent系统/17.MCP暴露给模型.md"
         },
         {
           "id": "doc:docs/09-面试题/2.RAG和Agent系统/18.批处理流水线处理1000条记录.md",
-          "title": "18 （待补）",
+          "title": "18 运行LLM每晚处理1000万条记录，控制在预算内。设计批处理流水线",
           "path": "docs/09-面试题/2.RAG和Agent系统/18.批处理流水线处理1000条记录.md"
         },
         {
@@ -752,18 +738,13 @@
         },
         {
           "id": "doc:docs/09-面试题/2.RAG和Agent系统/20.设计评估框架.md",
-          "title": "20 （待补）",
+          "title": "20 为大语言模型产品设计完整评估框架：离线标准集、LLM评判器、线上A/B实验、CI门禁",
           "path": "docs/09-面试题/2.RAG和Agent系统/20.设计评估框架.md"
         },
         {
           "id": "doc:docs/09-面试题/2.RAG和Agent系统/21.千万级带用户权限rag.md",
           "title": "21 设计支持千万级文档、带用户权限控制的RAG：用户绝对不能看到无权访问的数据",
           "path": "docs/09-面试题/2.RAG和Agent系统/21.千万级带用户权限rag.md"
-        },
-        {
-          "id": "doc:docs/09-面试题/README.md?id=4-生产系统设计",
-          "title": "4. 生产系统设计",
-          "path": "docs/09-面试题/README.md?id=4-生产系统设计"
         },
         {
           "id": "doc:docs/09-面试题/4.生产系统设计/1.为个性化信息流设计排序模型.md",
@@ -824,11 +805,6 @@
           "id": "doc:docs/09-面试题/4.生产系统设计/12.为商品交易市场搜索设计排序学习.md",
           "title": "12 为商品/交易市场搜索设计排序学习（Learning-to-rank, LTR）",
           "path": "docs/09-面试题/4.生产系统设计/12.为商品交易市场搜索设计排序学习.md"
-        },
-        {
-          "id": "doc:docs/09-面试题/README.md?id=6-ml基础设施与serving",
-          "title": "6. ML基础设施与Serving",
-          "path": "docs/09-面试题/README.md?id=6-ml基础设施与serving"
         },
         {
           "id": "doc:docs/09-面试题/06-ML基础设施与Serving/1.cuda执行模型如何映射硬件.md",
@@ -931,23 +907,18 @@
           "path": "docs/09-面试题/06-ML基础设施与Serving/20.pagedAttention.md"
         },
         {
-          "id": "doc:docs/09-面试题/README.md?id=8-ai安全隐私与治理",
-          "title": "8. AI安全隐私与治理",
-          "path": "docs/09-面试题/README.md?id=8-ai安全隐私与治理"
-        },
-        {
           "id": "doc:docs/09-面试题/08-AI安全隐私与治理/1.直接提示注入和间接提示注入.md",
           "title": "01 解释直接提示注入与间接提示注入，以及二者分别会如何破坏大语言模型应用。",
           "path": "docs/09-面试题/08-AI安全隐私与治理/1.直接提示注入和间接提示注入.md"
         },
         {
           "id": "doc:docs/09-面试题/08-AI安全隐私与治理/2.模型越狱和提示词注入.md",
-          "title": "02 （待补）",
+          "title": "02 模型越狱（jailbreak）和提示词注入（prompt injection）有什么区别？请分别举出真实应用场景中的例子。",
           "path": "docs/09-面试题/08-AI安全隐私与治理/2.模型越狱和提示词注入.md"
         },
         {
           "id": "doc:docs/09-面试题/08-AI安全隐私与治理/3.系统提示词泄漏和预防.md",
-          "title": "03 （待补）",
+          "title": "03 系统提示词为什么会泄露？哪些内容绝对不能写进系统提示词？",
           "path": "docs/09-面试题/08-AI安全隐私与治理/3.系统提示词泄漏和预防.md"
         },
         {
@@ -957,7 +928,7 @@
         },
         {
           "id": "doc:docs/09-面试题/08-AI安全隐私与治理/5.过度自主权限.md",
-          "title": "05 （待补）",
+          "title": "05 什么是过度自主权限？如何限制智能体的权限？",
           "path": "docs/09-面试题/08-AI安全隐私与治理/5.过度自主权限.md"
         },
         {
@@ -967,22 +938,22 @@
         },
         {
           "id": "doc:docs/09-面试题/08-AI安全隐私与治理/7.MITRE_ATLAS.md",
-          "title": "07 （待补）",
+          "title": "07 解释 MITRE ATLAS。你会如何将一起观测到的针对AI系统的攻击映射到它的战术和技术上？",
           "path": "docs/09-面试题/08-AI安全隐私与治理/7.MITRE_ATLAS.md"
         },
         {
           "id": "doc:docs/09-面试题/08-AI安全隐私与治理/8.防御提示词泄漏.md",
-          "title": "08 （待补）",
+          "title": "08 你的大语言模型智能体（LLM agent）容易遭受提示注入攻击，攻击者可以借此获取系统提示词。你要如何防御？",
           "path": "docs/09-面试题/08-AI安全隐私与治理/8.防御提示词泄漏.md"
         },
         {
           "id": "doc:docs/09-面试题/08-AI安全隐私与治理/9.rag投毒攻击.md",
-          "title": "09 （待补）",
+          "title": "09 如何防御RAG系统中被投毒的检索上下文以及向量/嵌入攻击？",
           "path": "docs/09-面试题/08-AI安全隐私与治理/9.rag投毒攻击.md"
         },
         {
           "id": "doc:docs/09-面试题/08-AI安全隐私与治理/10.工具投毒和提示注入.md",
-          "title": "10 （待补）",
+          "title": "10 工具投毒（tool poisoning）和提示词注入（prompt injection）如何作用于MCP服务端与智能Agent AI，该如何防御？",
           "path": "docs/09-面试题/08-AI安全隐私与治理/10.工具投毒和提示注入.md"
         },
         {
@@ -997,7 +968,7 @@
         },
         {
           "id": "doc:docs/09-面试题/08-AI安全隐私与治理/13.安全护栏设计.md",
-          "title": "13 （待补）",
+          "title": "13 安全护栏应该放在请求链路的哪些位置？",
           "path": "docs/09-面试题/08-AI安全隐私与治理/13.安全护栏设计.md"
         },
         {
@@ -1036,23 +1007,18 @@
           "path": "docs/09-面试题/08-AI安全隐私与治理/20.医院搭建LLM.md"
         },
         {
-          "id": "doc:docs/09-面试题/README.md?id=10-客户面手艺",
-          "title": "10. 客户面手艺",
-          "path": "docs/09-面试题/README.md?id=10-客户面手艺"
-        },
-        {
           "id": "doc:docs/09-面试题/10.客户面手艺/1.第一周做了什么.md",
           "title": "01 讲讲你从头到尾全权负责过的、目标最模糊不清的项目。第一周你做了什么？",
           "path": "docs/09-面试题/10.客户面手艺/1.第一周做了什么.md"
         },
         {
           "id": "doc:docs/09-面试题/10.客户面手艺/2.为啥选择FDE.md",
-          "title": "02 （待补）",
+          "title": "02 为什么选择面向客户的岗位，而不是纯研发岗位？说服我，你不会在一年内离职。",
           "path": "docs/09-面试题/10.客户面手艺/2.为啥选择FDE.md"
         },
         {
           "id": "doc:docs/09-面试题/10.客户面手艺/3.长期出差.md",
-          "title": "03 （待补）",
+          "title": "03 本岗位需要50%-75%出差，有时要在客户现场连续驻场数周。说实话，你要怎么应对？",
           "path": "docs/09-面试题/10.客户面手艺/3.长期出差.md"
         },
         {
@@ -1072,22 +1038,22 @@
         },
         {
           "id": "doc:docs/09-面试题/10.客户面手艺/7.对客户说不.md",
-          "title": "07 （待补）",
+          "title": "07 跟我讲一次你对客户说“不”，而客户后来为此感谢你的经历。",
           "path": "docs/09-面试题/10.客户面手艺/7.对客户说不.md"
         },
         {
           "id": "doc:docs/09-面试题/10.客户面手艺/8.失败的项目.md",
-          "title": "08 （待补）",
+          "title": "08 讲讲一个失败的项目。是谁的责任？",
           "path": "docs/09-面试题/10.客户面手艺/8.失败的项目.md"
         },
         {
           "id": "doc:docs/09-面试题/10.客户面手艺/9.token计算.md",
-          "title": "09 （待补）",
+          "title": "09 估算：一家财富500强客户支持机构每天会消耗多少大语言模型token？",
           "path": "docs/09-面试题/10.客户面手艺/9.token计算.md"
         },
         {
           "id": "doc:docs/09-面试题/10.客户面手艺/10.客户信任.md",
-          "title": "10 （待补）",
+          "title": "10 讲讲如何把持怀疑态度的利益相关方转变为项目拥护者",
           "path": "docs/09-面试题/10.客户面手艺/10.客户信任.md"
         },
         {
@@ -1107,7 +1073,7 @@
         },
         {
           "id": "doc:docs/09-面试题/10.客户面手艺/14.校准式诚信.md",
-          "title": "14 （待补）",
+          "title": "14 一位高管直截了当地发问：“它能做到100%准确吗？”你需要作答，既不能撒谎，也不能丢掉这笔订单。",
           "path": "docs/09-面试题/10.客户面手艺/14.校准式诚信.md"
         },
         {
@@ -1145,9 +1111,7 @@
           "title": "21 你独自在客户现场。客户提出了范围之外的需求，而你的团队在另一个时区，此刻正在休息。现在就要做出决定。",
           "path": "docs/09-面试题/10.客户面手艺/21.范围外需求.md"
         }
-      ],
-      "progress": 78,
-      "status": "ACTIVE"
+      ]
     },
     {
       "id": "track:10-概念课程",
@@ -1261,9 +1225,7 @@
           "title": "31 DevOps",
           "path": "docs/10-概念课程/11-后端开发第一性原理/31-后端工程师的DevOps.md"
         }
-      ],
-      "progress": 40,
-      "status": "READY"
+      ]
     },
     {
       "id": "track:11-课程录音整理",
@@ -1357,9 +1319,7 @@
           "title": "16 用 LangChain 构建理赔 Agent",
           "path": "docs/11-从AIFDE到AgenticAI架构师/16-Day2-用LangChain构建理赔Agent.md"
         }
-      ],
-      "progress": 57,
-      "status": "SYNC"
+      ]
     },
     {
       "id": "track:12-读懂-fde-系列",
@@ -1448,9 +1408,7 @@
           "title": "15 AI 项目做成了，为什么企业还没赚到钱？",
           "path": "docs/12-读懂FDE系列/15-AI项目做成了为什么企业还没赚到钱.md"
         }
-      ],
-      "progress": 74,
-      "status": "ACTIVE"
+      ]
     },
     {
       "id": "track:13-读懂-ontology-系列",
@@ -1554,9 +1512,7 @@
           "title": "18 企业真正缺的可能不是本体",
           "path": "docs/13-读懂Ontology系列/18-企业真正缺的可能不是本体.md"
         }
-      ],
-      "progress": 36,
-      "status": "READY"
+      ]
     },
     {
       "id": "track:14-palantir-ontology-官方文档",
@@ -1585,9 +1541,7 @@
           "title": "中文文档：本体总览",
           "path": "docs/14-Palantir-Ontology官方文档/zh/ontology/ontology.md"
         }
-      ],
-      "progress": 53,
-      "status": "SYNC"
+      ]
     },
     {
       "id": "track:15-fde-30-天-ai-系统设计",
@@ -1926,9 +1880,7 @@
           "title": "如何参与原项目",
           "path": "docs/15-FDE30天-AI系统设计/CONTRIBUTING.md"
         }
-      ],
-      "progress": 70,
-      "status": "ACTIVE"
+      ]
     }
   ]
 }

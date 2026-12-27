@@ -21,3 +21,6 @@ web/public/pictures/
 web/dist/
 .cursor/
 *.local
+
+web/public/library.json
+web/public/search.json

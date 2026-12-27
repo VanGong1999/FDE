@@ -6,7 +6,7 @@
 
 > **理解业务 → 建模与拆解 → 交付 AI 系统 → 验证结果 → 让客户持续使用**
 
-[在线阅读](https://vangong1999.github.io/FDE/) · [四周转岗路径](https://vangong1999.github.io/FDE/#/docs/00-导读/学习路径-转岗者.md) · [面试题库](https://vangong1999.github.io/FDE/#/docs/09-面试题/README.md) · [贡献指南](CONTRIBUTING.md)
+[在线阅读](https://vangong1999.github.io/FDE/) · [选择学习路径](https://vangong1999.github.io/FDE/?view=plan) · [视频与热门文章](https://vangong1999.github.io/FDE/?view=resources) · [面试题库](https://vangong1999.github.io/FDE/#/docs/09-面试题/README.md) · [贡献指南](CONTRIBUTING.md)
 
 我在 [**X @huahua11022**](https://x.com/huahua11022) 分享 AI 前沿资讯、AI Agent 开发和 AI Infra 实践，也聊开源项目和企业 AI 落地案例。欢迎关注！
 
@@ -21,6 +21,13 @@
 - **可直接复用**：提供发现访谈、问题陈述、技术范围、POC 验收、周报、Go-Live 和决策备忘录模板。
 
 ## 先从这里开始
+
+- **第一次接触 FDE** · 用 [什么是 FDE](docs/01-角色认知/什么是FDE.md) 了解岗位，再按背景选一条[学习路径](https://vangong1999.github.io/FDE/?view=plan)。
+- **想做一份作品** · 从[八张工单的交付演练](docs/00-导读/转岗实战-客服工单试点.md)开始，独立写需求、设计验收、判断上线。
+- **想看英文一手材料** · [FDE 资源导航](docs/00-导读/FDE资源导航.md)收录 YouTube 访谈、热门文章和官方案例，每项配一个练习。
+- **正在备面** · [114 道口述题](docs/09-面试题/README.md)支持按主题练习。按 ⌘ K 或 Ctrl K 搜索，勾选「搜索正文」可以查到文内术语。
+
+在线阅读时，收藏、已读和最近阅读记录保存在当前浏览器。
 
 | 你的目标 | 推荐入口 | 你会得到什么 |
 | --- | --- | --- |
@@ -68,6 +75,8 @@ Week 4  面试与现场操练        →  系统设计 / Decomposition / 客户�
 - [读懂 Ontology 系列](docs/13-读懂Ontology系列/README.md)：从数据中心走向决策中心
 - [Palantir Ontology 官方文档](docs/14-Palantir-Ontology官方文档/README.md)：中文索引、术语表和离线文档
 
+- [FDE Cookbook 中文版](docs/15-FDE30天-AI系统设计/README.md) 收录 25 个系统设计案例和配套应用。第 26–30 天尚未收录完整案例。
+
 ## 你可以直接拿走的模板
 
 - [发现访谈纪要](docs/templates/发现访谈纪要.md)
@@ -89,19 +98,20 @@ Week 4  面试与现场操练        →  系统设计 / Decomposition / 客户�
 
 ## 本地阅读与站点开发
 
-课程正文是 Markdown，直接在 GitHub 阅读即可。仓库里的 `web/` 是在线站点的 Dashboard 前端，包含文档索引和知识图谱。
+课程正文是 Markdown，直接在 GitHub 阅读即可。仓库里的 `web/` 是在线阅读前端。开发与校验命令见 [前端说明](web/README.md)。
 
 ```bash
 git clone https://github.com/VanGong1999/FDE.git
 cd FDE/web
-npm install
+npm ci
 npm run dev
 ```
 
-生产构建：
+模拟 GitHub Pages 的生产构建
 
 ```bash
-npm run build
+GITHUB_PAGES=true npm run build
+npm run verify
 ```
 
 如果只想阅读内容，打开[在线站点](https://vangong1999.github.io/FDE/)即可，无需安装依赖。

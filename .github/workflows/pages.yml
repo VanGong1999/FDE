@@ -37,11 +37,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build dashboard
+      - name: Build knowledge base
         env:
           GITHUB_PAGES: 'true'
         run: npm run build
 
+      - name: Verify published documents and learning paths
+        run: npm run verify
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

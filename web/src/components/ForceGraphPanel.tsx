@@ -1,81 +1,52 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import ForceGraph2D, { type ForceGraphMethods } from 'react-force-graph-2d'
 import type { GraphNode, KnowledgeGraph } from '../types/graph'
-import { useDashboardStore } from '../stores/dashboardStore'
 
 export function ForceGraphPanel({
   graph,
+  onOpen,
   width,
   height,
 }: {
   graph: KnowledgeGraph
+  onOpen: (path: string) => void
   width: number
   height: number
 }) {
   const fgRef = useRef<ForceGraphMethods | null>(null)
-  const selectedNodeId = useDashboardStore((s) => s.selectedNodeId)
-  const highlightedTrackId = useDashboardStore((s) => s.highlightedTrackId)
-  const searchQuery = useDashboardStore((s) => s.searchQuery)
-  const selectNode = useDashboardStore((s) => s.selectNode)
-
-  const filtered = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase()
-    if (!q) return graph
-
-    const matched = new Set(
-      graph.nodes
-        .filter((n) => n.name.toLowerCase().includes(q) || (n.path ?? '').toLowerCase().includes(q))
-        .map((n) => n.id),
-    )
-
-    // Keep hubs/tracks connected to matches
-    for (const link of graph.links) {
-      const source = typeof link.source === 'string' ? link.source : link.source.id
-      const target = typeof link.target === 'string' ? link.target : link.target.id
-      if (matched.has(source) || matched.has(target)) {
-        matched.add(source)
-        matched.add(target)
-      }
-    }
-
-    const nodes = graph.nodes.filter((n) => matched.has(n.id) || n.type === 'hub')
-    const nodeIds = new Set(nodes.map((n) => n.id))
-    const links = graph.links.filter((l) => {
-      const source = typeof l.source === 'string' ? l.source : l.source.id
-      const target = typeof l.target === 'string' ? l.target : l.target.id
-      return nodeIds.has(source) && nodeIds.has(target)
-    })
-    return { ...graph, nodes, links }
-  }, [graph, searchQuery])
-
+  const [hovered, setHovered] = useState<GraphNode | null>(null)
+  const highlightedTrackId = hovered?.type === 'track' ? hovered.id : hovered?.trackId
+  const selectedNodeId = hovered?.id
   useEffect(() => {
     const id = window.setTimeout(() => {
       fgRef.current?.zoomToFit(400, 60)
     }, 200)
     return () => window.clearTimeout(id)
-  }, [filtered.nodes.length, width, height])
+  }, [graph.nodes.length, width, height])
 
   return (
     <div className="relative h-full w-full overflow-hidden rounded-xl border border-line bg-[#0c0d14]">
       <div className="pointer-events-none absolute left-3 top-3 z-10 rounded-md border border-line bg-panel/80 px-2 py-1 font-mono text-[10px] tracking-[0.14em] text-muted backdrop-blur">
-        FORCE GRAPH · {filtered.nodes.length} NODES
+        {graph.nodes.length} 个节点
       </div>
       {width > 0 && height > 0 ? (
         <ForceGraph2D
           ref={fgRef}
           width={width}
           height={height}
-          graphData={filtered}
+          graphData={graph}
           backgroundColor="rgba(0,0,0,0)"
           nodeRelSize={5}
           linkColor={() => 'rgba(255,255,255,0.16)'}
           linkWidth={1}
-          linkDirectionalParticles={1}
+          linkDirectionalParticles={0}
           linkDirectionalParticleWidth={1.2}
           cooldownTicks={80}
           warmupTicks={40}
-          onNodeClick={(node) => selectNode(node as GraphNode)}
-          onBackgroundClick={() => selectNode(null)}
+          onNodeClick={(node) => {
+            if (node.path) onOpen(node.path)
+          }}
+          onNodeHover={(node) => setHovered(node as GraphNode | null)}
           nodeCanvasObjectMode={() => 'replace'}
           nodeCanvasObject={(node, ctx, globalScale) => {
             const n = node as GraphNode & { x?: number; y?: number }

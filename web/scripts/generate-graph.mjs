@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { buildLibrary } from './library.mjs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -64,7 +65,7 @@ function parseSidebar(text) {
 
     const title = link[1].trim()
     const href = link[2].trim()
-    if (!href.startsWith('/docs/')) continue
+    if (!href.startsWith('/docs/') || href.includes('?id=')) continue
 
     const docPath = href.replace(/^\//, '')
     current.docs.push({
@@ -147,19 +148,15 @@ function buildGraph(tracks) {
         title: d.title,
         path: d.path,
       })),
-      progress: Math.round(35 + ((index * 17) % 55)),
-      status: index % 3 === 0 ? 'ACTIVE' : index % 3 === 1 ? 'READY' : 'SYNC',
     })
   })
 
   return {
     graph: {
-      generatedAt: new Date().toISOString(),
       nodes,
       links,
     },
     stats: {
-      generatedAt: new Date().toISOString(),
       trackCount: tracks.length,
       docCount: tracks.reduce((sum, t) => sum + t.docs.length, 0),
       graphNodeCount: nodes.length,
@@ -172,6 +169,7 @@ async function main() {
   const sidebarPath = path.join(root, '_sidebar.md')
   const text = await readFile(sidebarPath, 'utf8')
   const tracks = parseSidebar(text)
+  await buildLibrary(root,tracks)
   const { graph, stats } = buildGraph(tracks)
 
   await mkdir(outDir, { recursive: true })

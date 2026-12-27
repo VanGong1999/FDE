@@ -2,7 +2,7 @@
 
 从 Pi / Hermes / OpenClaw / Codex / Claude Code 等开源 Harness 对照，以及上下文压缩、安全隔离、子代理编排等实践中抽出的**可落地工程经验**。偏「怎么造系统」，不是框架品牌巡礼。
 
-> 开源对照总表见 [32-Agent-Harness开源实践对照](../10-概念课程/02-检索与Agent/32-Agent-Harness开源实践对照.md)。概念分拆见 07/08/09/11/13/16/23。原始笔记：[pictures/notes.md](../../pictures/notes.md)。
+> 开源对照总表见 [32-Agent-Harness开源实践对照](../10-概念课程/02-检索与Agent/32-Agent-Harness开源实践对照.md)。概念分拆见 07/08/09/11/13/16/23。原始笔记：`pictures/notes.md`（未公开）。
 
 ---
 

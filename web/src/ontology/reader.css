@@ -819,3 +819,88 @@
   border-top: 1px solid var(--rule);
   padding-top: 8px;
 }
+.ontology .onto-tools {
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+}
+.ontology .onto-tools button {
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 7px;
+}
+.ontology .onto-tools button:hover,
+.ontology .onto-tools [aria-pressed='true'] {
+  color: var(--teal);
+  background: #14897218;
+}
+.ontology .return {
+  margin-left: 8px;
+}
+.ontology .copy {
+  font-size: var(--read-size, 15px);
+  line-height: 1.86;
+}
+.ontology .copy h1 {
+  font-size: 1.75em;
+}
+.ontology .copy h2 {
+  font-size: 1.36em;
+}
+.ontology aside :is(a, summary) {
+  font-size: 13px;
+}
+.ontology.night {
+  --ink: #ecf2fa;
+  --muted: #adc1d2;
+  --rule: #34485b;
+  --teal: #6bd5c0;
+  background: #121c2a;
+  color-scheme: dark;
+}
+.ontology.night :is(aside, .lookup, .page-index, th, tr:nth-child(even), code) {
+  background: #1b2939;
+}
+.ontology.night :is(.copy, aside a, aside summary, .intro p) {
+  color: #cfdeea;
+}
+.ontology.night :is(aside a, aside summary, .shortcuts a, footer a, .hits a):hover,
+.ontology.night aside a[aria-current] {
+  background: #1e3b46;
+  color: #8ee5d6;
+}
+.ontology.night .model {
+  --ink: #142c3e;
+  --teal: #08796d;
+  --muted: #596f80;
+  --rule: #dce5ea;
+}
+.ontology.night .model :is(th, tr:nth-child(even)) {
+  background: #edf4f7;
+}
+.ontology.night .copy blockquote {
+  background: #20374a;
+  color: var(--ink);
+}
+.ontology.night .start {
+  background: #08796d;
+}
+.ontology.night .copy a:hover {
+  color: #89e7d8;
+}
+.ontology.night pre code {
+  background: transparent;
+}
+@media (max-width: 450px) {
+  .ontology .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .ontology .return {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  .ontology .onto-tools {
+    gap: 0;
+  }
+}

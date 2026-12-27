@@ -1,3 +1,5 @@
+import { useStudy } from '../guide/data'
+import { Bookmark, Check, Sun, Moon } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   ArrowLeft,
@@ -12,7 +14,6 @@ import {
 } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { useDashboardStore } from '../stores/dashboardStore'
 import { contentUrl, resolveMarkdownAsset } from '../lib/paths'
 import { extractToc } from '../lib/markdownToc'
 import {
@@ -57,12 +58,8 @@ export function Document({ file, raw }: { file: string; raw: string }) {
   )
   const toc = useMemo(() => extractToc(markdown), [markdown])
   const figures = figureLocations(file, markdown)
-  const headingIds = new Map<number, string>()
-  let index = 0
+  const headingIds = new Map(toc.map((item) => [item.line, item.id]))
   const lines = markdown.split('\n')
-  lines.forEach((line, i) => {
-    if (/^#{2,3}\s+/.test(line.trim())) headingIds.set(i + 1, toc[index++]?.id)
-  })
   function illustrated(line: number, content: ReactNode, listItem = false) {
     // Loose Markdown lists can give a paragraph and its parent item the same source line.
     if (!listItem && /^(?:\*|\d+\.) /.test(lines[line - 1])) return content
@@ -201,7 +198,8 @@ export default function Reader({ docPath }: { docPath: string }) {
   const landing = full || file === home
   const current = pages.findIndex((p) => p.file === file)
   const page = pages[current]
-  const close = useDashboardStore((s) => s.closeArticle)
+  const { saved, done, toggle, dark, change, size } = useStudy()
+  const close = () => window.location.assign(import.meta.env.BASE_URL)
   const [drawer, setDrawer] = useState(false)
   const [query, setQuery] = useState('')
   const [raw, setRaw] = useState('')
@@ -249,7 +247,8 @@ export default function Reader({ docPath }: { docPath: string }) {
   ]
   return (
     <div
-      className="ontology"
+      className={'ontology' + (dark ? ' night' : '')}
+      style={{ '--read-size': size + 'px' } as React.CSSProperties}
       onKeyDown={(e) => {
         if (e.key === 'Escape') setDrawer(false)
       }}
@@ -262,9 +261,28 @@ export default function Reader({ docPath }: { docPath: string }) {
           <Layers size={23} />
           Palantir Foundry <span>本体论文档</span>
         </a>
+        <div className="onto-tools">
+          <button
+            title={saved.includes(docPath) ? '取消收藏' : '收藏'}
+            aria-pressed={saved.includes(docPath)}
+            onClick={() => toggle('saved', docPath)}
+          >
+            <Bookmark size={16} />
+          </button>
+          <button
+            title={done.includes(docPath) ? '标为未读' : '标为已读'}
+            aria-pressed={done.includes(docPath)}
+            onClick={() => toggle('done', docPath)}
+          >
+            <Check size={16} />
+          </button>
+          <button title={dark ? '切换浅色' : '切换深色'} onClick={() => change({ dark: !dark })}>
+            {dark ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+        </div>
         <button className="return" onClick={close}>
           <ArrowLeft size={15} />
-          返回操作台
+          返回知识库
         </button>
       </header>
       {drawer && <button className="shade" aria-label="收起目录" onClick={() => setDrawer(false)} />}

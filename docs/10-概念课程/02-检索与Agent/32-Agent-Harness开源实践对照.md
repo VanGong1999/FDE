@@ -145,7 +145,7 @@ effective_window = context_length - (max_tokens or 0)
 
 - 见上表「专题导读」  
 - 落地：[Agent与工具调用](../../03-AI落地/Agent与工具调用.md) · **[Agent开发工程经验](../../03-AI落地/Agent开发工程经验.md)**（按图意整理的纯文字工程手册）  
-- 原始笔记：[`pictures/notes.md`](../../../pictures/notes.md)
+- 原始笔记：`pictures/notes.md`（未公开）
 
 ---
 

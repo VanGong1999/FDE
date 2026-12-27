@@ -22,7 +22,7 @@ stateDiagram-v2
   S0 --> S_obj: 读到 {
   S_obj --> S_key: 键名中
   S_key --> S_colon: 键结束
-  S_colon --> S_val: :
+  S_colon --> S_val: 冒号
   S_val --> S_obj: 值结束且还需字段
   S_val --> S_end: 值结束且可闭合
   S_end --> [*]: }
