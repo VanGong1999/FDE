@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T13:20:22.206Z",
+  "generatedAt": "2026-12-27T05:20:31.949Z",
   "nodes": [
     {
       "id": "hub:fde",
@@ -1038,7 +1038,7 @@
       "val": 28,
       "color": "#c4b5fd",
       "path": "docs/15-FDE30天-AI系统设计/README.md",
-      "docCount": 13
+      "docCount": 66
     },
     {
       "id": "doc:docs/15-FDE30天-AI系统设计/README.md",
@@ -1051,53 +1051,53 @@
       "trackId": "track:15-fde-30-天-ai-系统设计"
     },
     {
-      "id": "doc:docs/15-FDE30天-AI系统设计/01-Day1-HVAC维修AI助手.md",
-      "name": "01 HVAC 维修 AI 助手（Day 1）",
+      "id": "doc:docs/15-FDE30天-AI系统设计/01-what-is-an-fde/README.md",
+      "name": "FDE 到底做什么？",
       "type": "doc",
       "group": 16,
       "val": 7,
       "color": "#c4b5fd",
-      "path": "docs/15-FDE30天-AI系统设计/01-Day1-HVAC维修AI助手.md",
+      "path": "docs/15-FDE30天-AI系统设计/01-what-is-an-fde/README.md",
       "trackId": "track:15-fde-30-天-ai-系统设计"
     },
     {
-      "id": "doc:docs/15-FDE30天-AI系统设计/02-Day2-权限感知企业RAG搜索.md",
-      "name": "02 权限感知的企业级 RAG 搜索（Day 2）",
+      "id": "doc:docs/15-FDE30天-AI系统设计/02-engineering/README.md",
+      "name": "工程能力与练习方法",
       "type": "doc",
       "group": 16,
       "val": 6,
       "color": "#c4b5fd",
-      "path": "docs/15-FDE30天-AI系统设计/02-Day2-权限感知企业RAG搜索.md",
+      "path": "docs/15-FDE30天-AI系统设计/02-engineering/README.md",
       "trackId": "track:15-fde-30-天-ai-系统设计"
     },
     {
-      "id": "doc:docs/15-FDE30天-AI系统设计/03-Day3-电信客服LLM-Agent.md",
-      "name": "03 电信客服 LLM Agent（Day 3）",
+      "id": "doc:docs/15-FDE30天-AI系统设计/02-engineering/seven-step-answer.md",
+      "name": "45 分钟系统设计面试七步法",
       "type": "doc",
       "group": 16,
       "val": 5,
       "color": "#c4b5fd",
-      "path": "docs/15-FDE30天-AI系统设计/03-Day3-电信客服LLM-Agent.md",
+      "path": "docs/15-FDE30天-AI系统设计/02-engineering/seven-step-answer.md",
       "trackId": "track:15-fde-30-天-ai-系统设计"
     },
     {
-      "id": "doc:docs/15-FDE30天-AI系统设计/04-Day4-理赔文档提取流水线.md",
-      "name": "04 理赔文档提取流水线（Day 4）",
+      "id": "doc:docs/15-FDE30天-AI系统设计/02-engineering/recipes/README.md",
+      "name": "30 天 AI 系统设计案例目录",
       "type": "doc",
       "group": 16,
       "val": 4,
       "color": "#c4b5fd",
-      "path": "docs/15-FDE30天-AI系统设计/04-Day4-理赔文档提取流水线.md",
+      "path": "docs/15-FDE30天-AI系统设计/02-engineering/recipes/README.md",
       "trackId": "track:15-fde-30-天-ai-系统设计"
     },
     {
-      "id": "doc:docs/15-FDE30天-AI系统设计/05-Day5-零售Text-to-SQL.md",
-      "name": "05 零售销售数据 Text-to-SQL（Day 5）",
+      "id": "doc:docs/15-FDE30天-AI系统设计/02-engineering/recipes/1-knowledge-systems/01-answer-framework/README.md",
+      "name": "01 为 8,000 名现场技师设计 HVAC 维修助手",
       "type": "doc",
       "group": 16,
       "val": 4,
       "color": "#c4b5fd",
-      "path": "docs/15-FDE30天-AI系统设计/05-Day5-零售Text-to-SQL.md",
+      "path": "docs/15-FDE30天-AI系统设计/02-engineering/recipes/1-knowledge-systems/01-answer-framework/README.md",
       "trackId": "track:15-fde-30-天-ai-系统设计"
     }
   ],
@@ -1808,43 +1808,43 @@
     },
     {
       "source": "track:15-fde-30-天-ai-系统设计",
-      "target": "doc:docs/15-FDE30天-AI系统设计/01-Day1-HVAC维修AI助手.md"
+      "target": "doc:docs/15-FDE30天-AI系统设计/01-what-is-an-fde/README.md"
     },
     {
       "source": "doc:docs/15-FDE30天-AI系统设计/README.md",
-      "target": "doc:docs/15-FDE30天-AI系统设计/01-Day1-HVAC维修AI助手.md"
+      "target": "doc:docs/15-FDE30天-AI系统设计/01-what-is-an-fde/README.md"
     },
     {
       "source": "track:15-fde-30-天-ai-系统设计",
-      "target": "doc:docs/15-FDE30天-AI系统设计/02-Day2-权限感知企业RAG搜索.md"
+      "target": "doc:docs/15-FDE30天-AI系统设计/02-engineering/README.md"
     },
     {
-      "source": "doc:docs/15-FDE30天-AI系统设计/01-Day1-HVAC维修AI助手.md",
-      "target": "doc:docs/15-FDE30天-AI系统设计/02-Day2-权限感知企业RAG搜索.md"
-    },
-    {
-      "source": "track:15-fde-30-天-ai-系统设计",
-      "target": "doc:docs/15-FDE30天-AI系统设计/03-Day3-电信客服LLM-Agent.md"
-    },
-    {
-      "source": "doc:docs/15-FDE30天-AI系统设计/02-Day2-权限感知企业RAG搜索.md",
-      "target": "doc:docs/15-FDE30天-AI系统设计/03-Day3-电信客服LLM-Agent.md"
+      "source": "doc:docs/15-FDE30天-AI系统设计/01-what-is-an-fde/README.md",
+      "target": "doc:docs/15-FDE30天-AI系统设计/02-engineering/README.md"
     },
     {
       "source": "track:15-fde-30-天-ai-系统设计",
-      "target": "doc:docs/15-FDE30天-AI系统设计/04-Day4-理赔文档提取流水线.md"
+      "target": "doc:docs/15-FDE30天-AI系统设计/02-engineering/seven-step-answer.md"
     },
     {
-      "source": "doc:docs/15-FDE30天-AI系统设计/03-Day3-电信客服LLM-Agent.md",
-      "target": "doc:docs/15-FDE30天-AI系统设计/04-Day4-理赔文档提取流水线.md"
+      "source": "doc:docs/15-FDE30天-AI系统设计/02-engineering/README.md",
+      "target": "doc:docs/15-FDE30天-AI系统设计/02-engineering/seven-step-answer.md"
     },
     {
       "source": "track:15-fde-30-天-ai-系统设计",
-      "target": "doc:docs/15-FDE30天-AI系统设计/05-Day5-零售Text-to-SQL.md"
+      "target": "doc:docs/15-FDE30天-AI系统设计/02-engineering/recipes/README.md"
     },
     {
-      "source": "doc:docs/15-FDE30天-AI系统设计/04-Day4-理赔文档提取流水线.md",
-      "target": "doc:docs/15-FDE30天-AI系统设计/05-Day5-零售Text-to-SQL.md"
+      "source": "doc:docs/15-FDE30天-AI系统设计/02-engineering/seven-step-answer.md",
+      "target": "doc:docs/15-FDE30天-AI系统设计/02-engineering/recipes/README.md"
+    },
+    {
+      "source": "track:15-fde-30-天-ai-系统设计",
+      "target": "doc:docs/15-FDE30天-AI系统设计/02-engineering/recipes/1-knowledge-systems/01-answer-framework/README.md"
+    },
+    {
+      "source": "doc:docs/15-FDE30天-AI系统设计/02-engineering/recipes/README.md",
+      "target": "doc:docs/15-FDE30天-AI系统设计/02-engineering/recipes/1-knowledge-systems/01-answer-framework/README.md"
     }
   ]
 }

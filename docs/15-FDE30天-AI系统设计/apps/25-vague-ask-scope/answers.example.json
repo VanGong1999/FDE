@@ -1,0 +1,38 @@
+{
+  "client": "Example Bank, fraud operations",
+  "their_words": "We want AI.",
+  "why_now": "Alerts grew 20% this year, headcount did not, and there is a two-day backlog.",
+  "sponsor": "head of fraud operations",
+  "numbers": {
+    "analysts": 120,
+    "working_days_per_month": 22,
+    "case_hours_per_day": 6.5,
+    "alerts_per_month": 72000,
+    "false_positive_rate": 0.95,
+    "minutes_per_false_positive": 12,
+    "minutes_per_real_fraud": 50,
+    "target_minutes_per_false_positive": 8
+  },
+  "costs": {
+    "analyst_usd_per_hour": 60,
+    "model_usd_per_alert": 0.024
+  },
+  "consequences": {
+    "if_nothing_changes": "the backlog grows and real fraud waits longer to be seen",
+    "if_the_ai_is_wrong": "an analyst may close a real fraud, and the customer loses money"
+  },
+  "data_owners": {
+    "alert queue and case tool": "fraud operations",
+    "card transactions": "payments IT",
+    "customer profile": "retail banking",
+    "login and device history": "security team",
+    "past cases and outcomes": "fraud operations"
+  },
+  "candidates": [
+    {"name": "triage summary that gathers the facts", "applies_to": "false_positive", "minutes_saved": 4},
+    {"name": "auto-close obvious false positives", "applies_to": "false_positive", "minutes_saved": 12, "blocker": "the AI would decide about a customer's account"},
+    {"name": "draft the write-up for confirmed fraud", "applies_to": "real_fraud", "minutes_saved": 10},
+    {"name": "new scoring model with fewer false alerts", "applies_to": "false_positive", "minutes_saved": 12, "blocker": "changes the bank's most validated model"},
+    {"name": "customer chatbot for fraud claims", "applies_to": "real_fraud", "minutes_saved": 5, "blocker": "talks to customers and is not this team's system"}
+  ]
+}

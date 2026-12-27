@@ -234,7 +234,9 @@ export function ArticlePanel({
                       }
                       const externalHref = href?.startsWith('/docs/foundry/')
                         ? `https://www.palantir.com${href}`
-                        : href
+                        : href && /\.(py|json)$/i.test(href)
+                          ? resolveMarkdownAsset(docPath, href)
+                          : href
                       return (
                         <a href={externalHref} target="_blank" rel="noreferrer">
                           {children}

@@ -1,26 +1,118 @@
 # 15 FDE 30 天 AI 系统设计
 
-Priyanka Vergadia（[@pvergadia](https://x.com/pvergadia)）的「Forward Deployed Engineer in 30 Days」系列中文笔记，目前收录 Day 1–12，持续更新。
+> 译自 Priyanka Vergadia 的 [The FDE Cookbook](https://github.com/priyankavergadia/fde-cookbook/tree/64ff9c8eb627b6f78797033d644c9baa557aa150)。本版含 25 篇完整案例与配套应用，第 26–30 天仅有预告。下文第一人称指原作者。
 
-每篇按统一结构整理：文章精华、正文深度整理、技术重点、技术难点、注意事项与工程经验、技术启发与实践价值、相关技术资料。
+**如何跻身前 1% 的 FDE？** 通过 30 道 AI 系统设计题和配套应用练习工程能力，同时学习代码教不了你的客户协作技巧。
 
-> 原系列的完整版（每题七步法的第 2–7 步与单页架构草图）发布在作者的 Substack 付费专栏。本目录的笔记只基于公开内容整理，不猜测未公开部分。
+[![Stars](https://img.shields.io/github/stars/priyankavergadia/fde-cookbook?style=for-the-badge&logo=github&color=D54852)](https://github.com/priyankavergadia/fde-cookbook/stargazers)
+![十二月每天都有新案例](https://img.shields.io/badge/new_recipe-daily_in_December-4FB8BF?style=for-the-badge)
+![应用无需 API 密钥即可运行](https://img.shields.io/badge/apps-no_API_key_needed-4FB8BF?style=for-the-badge)
 
-| # | 文章 | 发布日期 | 原文 |
-|---|------|----------|------|
-| 01 | [设计面向 8000 名现场技术人员的 HVAC 维修 AI 助手（7 步面试回答框架）](./01-Day1-HVAC维修AI助手.md) | 2026-12-03 | [X](https://x.com/pvergadia/status/2128384421543723501) |
-| 02 | [设计带权限感知的企业级 RAG 搜索系统（银行 1000 万内部文档）](./02-Day2-权限感知企业RAG搜索.md) | 2026-12-03 | [X](https://x.com/pvergadia/status/2128517545393086651) |
-| 03 | [设计可发放账单信用的电信客服 LLM Agent（带工具调用与审批限制）](./03-Day3-电信客服LLM-Agent.md) | 2026-12-03 / 2026-12-04 | [X](https://x.com/pvergadia/status/2128668451451375687) |
-| 04 | [设计每日处理 20 万理赔文档的文档提取流水线（带人工审核）](./04-Day4-理赔文档提取流水线.md) | 2026-12-04 | [X](https://x.com/pvergadia/status/2128892971034521626) |
-| 05 | [设计面向零售销售数据的 Text-to-SQL 系统（带语义层）](./05-Day5-零售Text-to-SQL.md) | 2026-12-05 | [X](https://x.com/pvergadia/status/2129281776027623931) |
-| 06 | [设计永不引用已删除文档的 RAG 摄入流水线](./06-Day6-RAG摄入与文档删除.md) | 2026-12-06 | [X](https://x.com/pvergadia/status/2129713866544468174) |
-| 07 | [设计用于修复失败 CI 的沙箱化 Coding Agent](./07-Day7-修复CI的Coding-Agent.md) | 2026-12-07 / 2026-12-08 | [X](https://x.com/pvergadia/status/2130155947154616425) |
-| 08 | [设计面向 5000 内部服务的 MCP Tool Gateway](./08-Day8-MCP工具网关.md) | 2026-12-08 / 2026-12-09 | [X](https://x.com/pvergadia/status/2130536604821328056) |
-| 09 | [设计可持久化的发票对账 Agent 工作流](./09-Day9-发票对账Agent工作流.md) | 2026-12-09 / 2026-12-10 | [X](https://x.com/pvergadia/status/2131051366063972583) |
-| 10 | [为 3,000 名销售代表设计 AI Agent 记忆系统](./10-Day10-AI-Agent记忆系统.md) | 2026-12-11 | [X](https://x.com/pvergadia/status/2131289895180333089) |
-| 11 | [设计多智能体研究助手](./11-Day11-多智能体研究助手.md) | 2026-12-12 | [X](https://x.com/pvergadia/status/2131574791941612025) |
-| 12 | [设计人机交互（HITL）AI Agent：资金退款场景的审批机制与撤销设计](./12-Day12-人机交互HITL-Agent.md) | 2026-12-13 | [X](https://x.com/pvergadia/status/2131938088289231072) |
+[FDE 是什么](01-what-is-an-fde/README.md) · [案例目录](02-engineering/recipes/README.md) · [运行应用](apps/README.md) · [软技能](03-soft-skills/README.md) · [面试准备](04-interview-prep/README.md) · [路线图](05-roadmap/README.md)
 
-## 版权与来源
+⭐ 给原仓库加星，方便在新案例发布后回来查看。
 
-原文作者：Priyanka Vergadia。本目录为中文整理笔记，版权归原作者所有；引用请注明出处并链接原文。
+## 关于作者
+
+我是 **Priyanka Vergadia**。我为 GitHub Copilot 组建了以交付成果为目标的前沿部署工程团队，在 Google 和 Microsoft 等科技公司带领直接服务客户的团队近 15 年。这本手册源于这些实践。
+
+**关注我的作品：** [Substack](https://priyankavergadia.substack.com) · [领英](https://www.linkedin.com/in/pvergadia/) · [Instagram](https://www.instagram.com/pvergadia) · [X](https://x.com/pvergadia) · [thecloudgirl.dev](https://thecloudgirl.dev)
+
+<!-- status:start -->
+> 原系列计划在 12 月 1–30 日每天发布一道题和一个应用，当前已发布 25 组。我会继续更新这本手册，欢迎关注。
+<!-- status:end -->
+
+![是什么造就了前 1% 的 FDE：工程只是冰山一角，五项软技能隐藏在水下](assets/top-1-percent-fde-iceberg.png)
+
+## 从这里开始
+
+| | |
+|---|---|
+| 🤔 [**FDE 到底是什么？**](01-what-is-an-fde/README.md) | 角色以及为什么仅靠工程设计还不够 |
+| 🛠️ [**第 1 部分：工程**](02-engineering/README.md) | 七步答案和 30 天系列案例 |
+| 🤝 [**第 2 部分：软技能**](03-soft-skills/README.md) | 五种技能、CRAZY方法和模板 |
+| 🎯 [**面试准备**](04-interview-prep/README.md) | 五轮和四周计划 |
+| 🗺️ [**路线图**](05-roadmap/README.md) | 90 天，无论你现在身在何处 |
+
+## 运行第一个应用
+
+在本章目录下运行以下命令。只需 Python 3.9 或更高版本，无需 API 密钥或额外依赖。
+
+```bash
+cd apps/01-answer-framework
+```
+
+```bash
+python3 app.py
+```
+
+## 按主题浏览案例
+
+每道面试题都有七步解答，配套应用用代码实现相同的七个步骤。已发布的案例均含完整正文。
+
+<!-- recipes:start -->
+### 第 1 部分　知识系统
+
+| 天数 | 设计题 | 正文 | 应用 |
+|---|---|---|---|
+| 01 | [为 8,000 名现场技师设计 HVAC 维修助手](02-engineering/recipes/1-knowledge-systems/01-answer-framework/README.md) | [阅读](02-engineering/recipes/1-knowledge-systems/01-answer-framework/README.md) | [运行](apps/01-answer-framework/README.md) |
+| 02 | [为银行的 1,000 万份文档设计权限感知搜索与问答](02-engineering/recipes/1-knowledge-systems/02-enterprise-search-permissions/README.md) | [阅读](02-engineering/recipes/1-knowledge-systems/02-enterprise-search-permissions/README.md) | [运行](apps/02-enterprise-search-permissions/README.md) |
+| 03 | [能发放账单抵扣额的电信客服助手](02-engineering/recipes/1-knowledge-systems/03-support-assistant-credits/README.md) | [阅读](02-engineering/recipes/1-knowledge-systems/03-support-assistant-credits/README.md) | [运行](apps/03-support-assistant-credits/README.md) |
+| 04 | [每天处理 20 万份理赔文档的提取流水线](02-engineering/recipes/1-knowledge-systems/04-document-extraction-review/README.md) | [阅读](02-engineering/recipes/1-knowledge-systems/04-document-extraction-review/README.md) | [运行](apps/04-document-extraction-review/README.md) |
+| 05 | [在 Slack 中用 Text-to-SQL 查询零售销售数据](02-engineering/recipes/1-knowledge-systems/05-text-to-sql/README.md) | [阅读](02-engineering/recipes/1-knowledge-systems/05-text-to-sql/README.md) | [运行](apps/05-text-to-sql/README.md) |
+| 06 | [让 RAG 不再引用已删除文档](02-engineering/recipes/1-knowledge-systems/06-index-freshness/README.md) | [阅读](02-engineering/recipes/1-knowledge-systems/06-index-freshness/README.md) | [运行](apps/06-index-freshness/README.md) |
+
+### 第 2 部分　智能体
+
+| 天数 | 设计题 | 正文 | 应用 |
+|---|---|---|---|
+| 07 | [自动修复 CI 失败的编程智能体](02-engineering/recipes/2-agents/07-coding-agent-ci/README.md) | [阅读](02-engineering/recipes/2-agents/07-coding-agent-ci/README.md) | [运行](apps/07-coding-agent-ci/README.md) |
+| 08 | [连接智能体与 5,000 个内部服务的工具网关](02-engineering/recipes/2-agents/08-tool-gateway/README.md) | [阅读](02-engineering/recipes/2-agents/08-tool-gateway/README.md) | [运行](apps/08-tool-gateway/README.md) |
+| 09 | [核对发票与采购订单的智能体](02-engineering/recipes/2-agents/09-durable-agent-workflows/README.md) | [阅读](02-engineering/recipes/2-agents/09-durable-agent-workflows/README.md) | [运行](apps/09-durable-agent-workflows/README.md) |
+| 10 | [为 3,000 名销售人员的助手设计记忆系统](02-engineering/recipes/2-agents/10-agent-memory/README.md) | [阅读](02-engineering/recipes/2-agents/10-agent-memory/README.md) | [运行](apps/10-agent-memory/README.md) |
+| 11 | [20 分钟内写出带引文简报的研究助手](02-engineering/recipes/2-agents/11-multi-agent-research/README.md) | [阅读](02-engineering/recipes/2-agents/11-multi-agent-research/README.md) | [运行](apps/11-multi-agent-research/README.md) |
+| 12 | [为最高可退款 5,000 美元的智能体设计审批与撤销机制](02-engineering/recipes/2-agents/12-refund-approvals-undo/README.md) | [阅读](02-engineering/recipes/2-agents/12-refund-approvals-undo/README.md) | [运行](apps/12-refund-approvals-undo/README.md) |
+
+### 第 3 部分　推理服务、延迟与成本
+
+| 天数 | 设计题 | 正文 | 应用 |
+|---|---|---|---|
+| 13 | [为 40 个团队和 3 家模型供应商设计统一 LLM 网关](02-engineering/recipes/3-serving-and-cost/13-llm-gateway/README.md) | [阅读](02-engineering/recipes/3-serving-and-cost/13-llm-gateway/README.md) | [运行](apps/13-llm-gateway/README.md) |
+| 14 | [开放权重模型每秒处理 2,000 个请求需要多少 GPU](02-engineering/recipes/3-serving-and-cost/14-gpu-fleet-sizing/README.md) | [阅读](02-engineering/recipes/3-serving-and-cost/14-gpu-fleet-sizing/README.md) | [运行](apps/14-gpu-fleet-sizing/README.md) |
+| 15 | [800 毫秒内响应的诊所电话智能体](02-engineering/recipes/3-serving-and-cost/15-voice-agent-latency/README.md) | [阅读](02-engineering/recipes/3-serving-and-cost/15-voice-agent-latency/README.md) | [运行](apps/15-voice-agent-latency/README.md) |
+| 16 | [在不降低质量的前提下将每月 40 万美元的模型 API 费用减半](02-engineering/recipes/3-serving-and-cost/16-halving-the-bill/README.md) | [阅读](02-engineering/recipes/3-serving-and-cost/16-halving-the-bill/README.md) | [运行](apps/16-halving-the-bill/README.md) |
+| 17 | [一周内完成 5 亿条商品信息的分类与改写](02-engineering/recipes/3-serving-and-cost/17-batch-pipeline/README.md) | [阅读](02-engineering/recipes/3-serving-and-cost/17-batch-pipeline/README.md) | [运行](apps/17-batch-pipeline/README.md) |
+| 18 | [为 1 万家客户提供数据隔离的 SaaS AI 功能](02-engineering/recipes/3-serving-and-cost/18-multi-tenant-isolation/README.md) | [阅读](02-engineering/recipes/3-serving-and-cost/18-multi-tenant-isolation/README.md) | [运行](apps/18-multi-tenant-isolation/README.md) |
+
+### 第 4 部分　评测、安全与治理
+
+| 天数 | 设计题 | 正文 | 应用 |
+|---|---|---|---|
+| 19 | [为每天更新提示词的团队设计评测系统](02-engineering/recipes/4-evals-and-safety/19-eval-system/README.md) | [阅读](02-engineering/recipes/4-evals-and-safety/19-eval-system/README.md) | [运行](apps/19-eval-system/README.md) |
+| 20 | [如何证实助手上周表现变差并找出原因](02-engineering/recipes/4-evals-and-safety/20-llm-observability/README.md) | [阅读](02-engineering/recipes/4-evals-and-safety/20-llm-observability/README.md) | [运行](apps/20-llm-observability/README.md) |
+| 21 | [为可能收到攻击者来信的邮箱设计 AI 助手](02-engineering/recipes/4-evals-and-safety/21-prompt-injection-email/README.md) | [阅读](02-engineering/recipes/4-evals-and-safety/21-prompt-injection-email/README.md) | [运行](apps/21-prompt-injection-email/README.md) |
+| 22 | [根据医患对话安全起草就诊记录](02-engineering/recipes/4-evals-and-safety/22-regulated-deployment/README.md) | [阅读](02-engineering/recipes/4-evals-and-safety/22-regulated-deployment/README.md) | [运行](apps/22-regulated-deployment/README.md) |
+| 23 | [哪些 AI 安全补丁需要人工审查](02-engineering/recipes/4-evals-and-safety/23-agent-patch-checks/README.md) | [阅读](02-engineering/recipes/4-evals-and-safety/23-agent-patch-checks/README.md) | [运行](apps/23-agent-patch-checks/README.md) |
+| 24 | [将 300 条提示词和 200 万用户迁移到新模型](02-engineering/recipes/4-evals-and-safety/24-model-migration/README.md) | [阅读](02-engineering/recipes/4-evals-and-safety/24-model-migration/README.md) | [运行](apps/24-model-migration/README.md) |
+
+### 第 5 部分　客户现场交付
+
+| 天数 | 设计题 | 正文 | 应用 |
+|---|---|---|---|
+| 25 | [从“我们想用 AI”到一小时内界定银行反欺诈项目范围](02-engineering/recipes/5-in-the-field/25-vague-ask-scope/README.md) | [阅读](02-engineering/recipes/5-in-the-field/25-vague-ask-scope/README.md) | [运行](apps/25-vague-ask-scope/README.md) |
+| 26 | 为没有 API 的 25 年老 ERP 系统接入 AI | 预告（12 月 26 日） | 待发布 |
+| 27 | 用大模型为 1 亿条招聘信息匹配候选人并排序 | 预告（12 月 27 日） | 待发布 |
+| 28 | 按企业规范审查合同，如何选择提示词、RAG 或微调 | 预告（12 月 28 日） | 待发布 |
+| 29 | 将 20 人的 AI 试点扩展到六个国家的 8,000 人 | 预告（12 月 29 日） | 待发布 |
+| 30 | 为保险公司设计 AI 理赔智能体 | 预告（12 月 30 日） | 待发布 |
+<!-- recipes:end -->
+
+## 走得更远
+
+- 🎓 [**前 1% FDE 大师班**](https://maven.com/pvergadia/fde-masterclass?promoCode=LLPEEPS250)：现场练习发现、范围界定和讲故事
+- 📬 [**Substack**](https://priyankavergadia.substack.com)：获取每个发布的新案例
+
+- 💬 [**讨论**](https://github.com/priyankavergadia/fde-cookbook/discussions)：分享你对案例的答案，或提出问题
+- 🛠️ [**贡献**](CONTRIBUTING.md)：修复错误或改进应用
+
+如果这本手册对你有帮助，欢迎给原仓库加星，方便更多人找到它。
