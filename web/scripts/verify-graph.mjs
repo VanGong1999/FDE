@@ -113,3 +113,65 @@ console.log(
     topics.topics.filter((c) => c.summary).length +
     ' local summaries',
 )
+
+// Portable replay must retain the original evidence even after the live graph changes.
+const { pack, unpack } = await import('../src/guide/snapshot.ts')
+const frozen = {
+  nodes: sample,
+  lines: relationships.map((e) => ({ ...e, highlighted: false })),
+  groups: [['a', 1]],
+  path: ['a', 'b', 'c'],
+}
+const snapshot = await pack(frozen)
+assert.deepEqual(await unpack(snapshot), frozen)
+await assert.rejects(() => unpack('bad data'))
+await assert.rejects(async () => unpack(await pack({ ...frozen, nodes: sample.slice(1) })))
+assert.deepEqual(run('最短路径').commands.at(-1).edges, ['1', '2'])
+assert.equal(run('社群成员').commands[1].type, 'select_community')
+const crystal = local.nodes.find((n) => n.is_crystal)
+const sourceCheck = investigate(
+  '结晶的依据和来源是什么？',
+  { ...frame, ids: local.nodes.map((n) => n.id), selection: [crystal.id] },
+  local.nodes,
+  local.edges,
+  [],
+)
+assert.equal(sourceCheck.draft, undefined)
+assert.deepEqual(sourceCheck.sources.map((n) => n.id).sort(), frame.ids)
+const fullSnapshot = await pack({ nodes: graph.nodes, lines: graph.edges, groups: [] })
+assert.deepEqual((await unpack(fullSnapshot)).lines, graph.edges)
+console.log('Replay verified for ' + graph.nodes.length + ' nodes, encoded size ' + fullSnapshot.length)
+const { topicLinks, conceptRelations } = await import('../src/guide/graph-model.ts')
+const concepts = conceptRelations(graph.nodes, graph.edges)
+assert.ok(concepts.length > 0)
+for (const pair of concepts) {
+  assert.equal(pair.proof.length, new Set(pair.proof).size)
+  for (const doc of pair.proof) {
+    assert.ok(
+      [pair.source, pair.target].every((target) =>
+        graph.edges.some((e) => e.source === doc && e.target === target && e.kind === 'mentions'),
+      ),
+    )
+  }
+  assert.equal(pair.date, pair.proof.map((id) => nodes.get(id).date).sort()[0])
+}
+for (const group of graph.communities) {
+  const { related, entities } = topicLinks(group.id, graph.communities, graph.edges)
+  for (const [id, total] of entities)
+    assert.equal(
+      total,
+      graph.edges.filter((e) => e.kind === 'mentions' && e.target === id && group.members.includes(e.source))
+        .length,
+    )
+  for (const [id, refs] of related) {
+    const other = graph.communities.find((c) => c.id === id)
+    assert.ok(
+      refs.every(
+        (e) =>
+          (group.members.includes(e.source) && other.members.includes(e.target)) ||
+          (group.members.includes(e.target) && other.members.includes(e.source)),
+      ),
+    )
+  }
+}
+console.log('Verified ' + concepts.length + ' co-mentions with documentary evidence')

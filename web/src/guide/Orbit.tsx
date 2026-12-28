@@ -62,7 +62,7 @@ export default function Orbit({
   dark,
 }: Selection & {
   nodes: GraphNode[]
-  edges: GraphEdge[]
+  edges: (GraphEdge & { highlighted: boolean })[]
   width: number
   height: number
   dark: boolean
@@ -134,12 +134,7 @@ export default function Orbit({
       ctx.beginPath()
       ctx.moveTo(a.x, a.y)
       ctx.lineTo(b.x, b.y)
-      ctx.strokeStyle =
-        marked.has(e.source) && marked.has(e.target)
-          ? '#d87537'
-          : nodes.length > 200
-            ? '#7494b224'
-            : '#7494b25c'
+      ctx.strokeStyle = e.highlighted ? '#d87537' : nodes.length > 200 ? '#7494b224' : '#7494b25c'
       ctx.stroke()
     }
     const labels = pts.toSorted((a, b) => b.r - a.r).slice(0, 6)

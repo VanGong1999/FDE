@@ -10,21 +10,30 @@ export type Artifact = {
   date: string
   kind: '结晶' | '报告' | '博客' | '笔记'
   sources: GraphNode[]
+  community?: string
   anchor: string
   versions?: { date: string; body: string }[]
 }
 export type Frame = {
+  snapshot?: string
   summary?: string
   summaryIds?: string[]
   url: string
   ids: string[]
   selection: string[]
+  community?: string
   anchor: string
   edges: string[]
   date: string
 }
-type Command = { type: 'highlight_nodes' | 'highlight_path' | 'select_community'; ids: string[] }
+type Command = {
+  edges?: string[]
+  type: 'highlight_nodes' | 'highlight_path' | 'select_community'
+  ids: string[]
+}
 export type Turn = {
+  previous?: { id: string; title: string }[]
+  model?: string
   frame: Frame
   question: string
   answer: string
@@ -53,6 +62,7 @@ export function augment(base: KnowledgeGraph, files: Artifact[], threads: Thread
       date: a.date.slice(0, 10),
       kind: ({ 报告: 'report', 博客: 'blog', 笔记: 'memory', 结晶: 'crystal' } as const)[a.kind],
       is_crystal: a.kind === '结晶',
+      sourceUrl: a.kind === '笔记' ? a.sources[0]?.sourceUrl || a.sources[0]?.path : undefined,
       section: a.kind,
       abstract: a.body.slice(0, 500),
     })
@@ -127,8 +137,8 @@ export function pageRank(ids: string[], edges: GraphEdge[]) {
 export function independent(nodes: GraphNode[]) {
   const seen = new Set<string>()
   return nodes.filter((n) => {
-    if (!n.path || n.navigation) return false
-    const key = n.sourceUrl?.split(/[?#]/)[0].replace(/\/$/, '') || n.path
+    if ((!n.path && n.kind !== 'memory') || n.navigation) return false
+    const key = n.sourceUrl?.split(/[?#]/)[0].replace(/\/$/, '') || n.path || n.id
     if (seen.has(key)) return false
     seen.add(key)
     return true
@@ -205,13 +215,18 @@ export function investigate(
   let answer = '',
     draft: Artifact | undefined,
     lit = sorted.slice(0, 5)
-  const kind = /结晶|crystal/i.test(question)
-    ? '结晶'
-    : /博客|blog/i.test(question)
-      ? '博客'
-      : /报告|简报|草稿|brief|report/i.test(question)
-        ? '报告'
-        : null
+  let previousLinks: Turn['previous']
+  const wantsSource = /来源|证据|出自|依据|source|evidence/i.test(question)
+  const kind =
+    wantsSource && !/生成|撰写|起草|写一|draft|create/i.test(question)
+      ? null
+      : /结晶|crystal/i.test(question)
+        ? '结晶'
+        : /博客|blog/i.test(question)
+          ? '博客'
+          : /报告|简报|草稿|brief|report/i.test(question)
+            ? '报告'
+            : null
   if (kind) {
     if (!sources.length || (kind === '结晶' && sources.length < 3))
       answer =
@@ -263,6 +278,7 @@ export function investigate(
         kind,
         sources,
         anchor: frame.anchor,
+        community: frame.community,
       }
       lit = sources.map((s) => s.id)
       answer = '已生成可编辑草稿。请核对以下来源后保存。'
@@ -280,7 +296,7 @@ export function investigate(
         )
         .join('\n')
       lit = path.nodes
-      commands.push({ type: 'highlight_path', ids: lit })
+      commands.push({ type: 'highlight_path', ids: lit, edges: path.edges.map((e) => e.id) })
     } else
       answer = focus.length === 2 ? '当前画布内没有可达路径。可在详情中查找全图路径。' : '请先多选两个节点。'
   } else if (/矛盾|演化|版本|冲突|contradict|evol/i.test(question)) {
@@ -296,8 +312,9 @@ export function investigate(
       found.length
         ? found.map(relation).join('\n')
         : '当前可见版本链没有显式标注的分歧。提交差异需核对原文。',
-      ...candidates
-        .filter((n) => chain.has(n.id) && n.history)
+      ...[...chain]
+        .map((id) => map.get(id)!)
+        .filter((n) => n?.history)
         .slice(0, 5)
         .map(
           (n) =>
@@ -309,14 +326,44 @@ export function investigate(
               .join(' ← '),
         ),
     ].join('\n')
+  } else if (/概念共现|相关概念|时序关系|relates_to/i.test(question)) {
+    const relations = relevant
+      .filter((e) => e.kind === 'related')
+      .sort((a, b) => (a.date || '').localeCompare(b.date || ''))
+    lit = [...new Set(relations.flatMap((e) => [e.source, e.target]))]
+    answer =
+      relations.map((e) => name(e.source) + ' ↔ ' + name(e.target) + ' · ' + e.evidence).join('\n') ||
+      '当前范围没有共同提及的概念。'
+    const evidence = new Set(relations.flatMap((e) => e.proof || []))
+    sources.splice(0, sources.length, ...candidates.filter((n) => evidence.has(n.id)))
   } else if (/会话|调查记录|thread/i.test(question)) {
     const previous = threads.filter((t) =>
       t.turns.some(
         (v) => v.frame.selection.some((id) => chosen.has(id)) || v.sources.some((s) => chosen.has(s.id)),
       ),
     )
+    previousLinks = previous.map(({ id, title }) => ({ id, title }))
     answer = previous.map((t) => t.title + ' · ' + t.turns.length + ' 轮').join('\n') || '尚无相关调查。'
     lit = previous.map((t) => t.id).filter((id) => map.has(id))
+  } else if (/社群成员|所属社群|社区成员|community membership/i.test(question)) {
+    const groups = partitionGraph(nodes, edges)
+    const own = new Set(focus.map((id) => groups.get(id)).filter((i) => i !== undefined))
+    lit = ids.filter((id) => own.has(groups.get(id)!))
+    answer =
+      [...own]
+        .map((i) => {
+          const members = lit.filter((id) => groups.get(id) === i).sort((a, b) => rank.get(b)! - rank.get(a)!)
+          return (
+            '社群 ' +
+            (i! + 1) +
+            ' · ' +
+            members.length +
+            ' 个成员 · ' +
+            members.slice(0, 6).map(name).join('、')
+          )
+        })
+        .join('\n') || '当前子图没有可识别的社群。'
+    commands.push({ type: 'select_community', ids: lit })
   } else if (/桥|bridge/i.test(question)) {
     const groups = partitionGraph(nodes, edges)
     const cross = sorted
@@ -335,7 +382,32 @@ export function investigate(
     answer =
       cross.map((x) => name(x.id) + ' · 连接其他 ' + x.count + ' 个社群').join('\n') ||
       '当前范围没有跨社群连接。'
-  } else if (/证据|来源|关系|邻居|source|neighbor|详情/i.test(question)) {
+  } else if (wantsSource) {
+    const evidence = relevant.filter(
+      (e) => e.label === '证据' || e.kind === 'mentions' || e.kind === 'reference',
+    )
+    const refs = independent(
+      evidence.flatMap((e) => [map.get(e.source)!, map.get(e.target)!]).filter((n) => n && !chosen.has(n.id)),
+    )
+    const selectedRefs = refs.length ? refs : sources
+    lit = selectedRefs.map((n) => n.id)
+    answer = selectedRefs.length
+      ? selectedRefs
+          .map(
+            (n, i) =>
+              '[' +
+              (i + 1) +
+              '] ' +
+              n.name +
+              ' · ' +
+              (evidence.find((e) => e.source === n.id || e.target === n.id)?.evidence ||
+                n.abstract ||
+                n.path),
+          )
+          .join('\n')
+      : '当前范围没有可核查的文档来源。'
+    sources.splice(0, sources.length, ...selectedRefs)
+  } else if (/关系|邻居|neighbor|详情/i.test(question)) {
     answer = [
       ...focus.slice(0, 4).map((id) => name(id) + ' · ' + (map.get(id)?.abstract || '')),
       ...relevant.slice(0, 10).map(relation),
@@ -354,9 +426,24 @@ export function investigate(
               '查看节点关系'),
         )
         .join('\n\n') || '当前选区未找到匹配证据。'
+  } else if (
+    !general &&
+    !matches.length &&
+    !/主题|概括|中心|总结|rank|cluster|what is going on|这里|这组/i.test(question)
+  ) {
+    answer = '当前画布没有直接匹配的证据。请尝试文档标题、概念别名或切换选区。'
+    lit = []
   } else {
     answer = [
       frame.summary || '',
+      candidates.some((n) => n.kind === 'concept')
+        ? '关键概念 · ' +
+          candidates
+            .filter((n) => n.kind === 'concept')
+            .slice(0, 6)
+            .map((n) => n.name)
+            .join('、')
+        : '',
       '当前范围有 ' + adjacent.size + ' 个节点，' + relevant.length + ' 条直接关系。按画布 PageRank 排序',
       ...lit.map((id) => name(id) + ' · ' + (rank.get(id)! * 100).toFixed(2) + '%'),
       ...sources.slice(0, 3).map((s, i) => '[' + (i + 1) + '] ' + (s.abstract || s.name)),
@@ -367,11 +454,13 @@ export function investigate(
   return {
     frame,
     question,
+    previous: previousLinks,
     answer,
     commands,
-    sources: draft
-      ? sources
-      : [...new Set([...sources, ...lit.map((id) => map.get(id)!).filter(Boolean)])].slice(0, 15),
+    sources:
+      draft || wantsSource
+        ? sources
+        : [...new Set([...sources, ...lit.map((id) => map.get(id)!).filter(Boolean)])].slice(0, 15),
     draft,
   }
 }

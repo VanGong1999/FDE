@@ -110,3 +110,62 @@ export function neighborhood(index: Map<string, GraphEdge[]>, start: string, dep
 export function tint(i: number) {
   return 'hsl(' + ((i * 137.508 + 206) % 360) + ' 60% 48%)'
 }
+
+// Co-mentions describe shared documentary evidence, not a causal relation.
+export function conceptRelations(nodes: GraphNode[], edges: GraphEdge[]) {
+  const index = new Map(nodes.map((n) => [n.id, n]))
+  const mentions = new Map<string, Set<string>>()
+  for (const e of edges) {
+    if (e.kind !== 'mentions' || !index.get(e.source)?.path || index.get(e.target)?.kind !== 'concept')
+      continue
+    if (!mentions.has(e.source)) mentions.set(e.source, new Set())
+    mentions.get(e.source)!.add(e.target)
+  }
+  const pairs = new Map<string, GraphEdge>()
+  for (const [doc, concepts] of mentions) {
+    const list = [...concepts].sort()
+    for (let i = 0; i < list.length; i++)
+      for (let j = i + 1; j < list.length; j++) {
+        const source = list[i],
+          target = list[j],
+          id = JSON.stringify(['related', source, target])
+        if (!pairs.has(id)) pairs.set(id, { id, source, target, kind: 'related', evidence: '', proof: [] })
+        pairs.get(id)!.proof!.push(doc)
+      }
+  }
+  for (const e of pairs.values()) {
+    const dates = e
+      .proof!.map((id) => index.get(id)?.date)
+      .filter((x): x is string => !!x)
+      .sort()
+    e.date = dates[0]
+    e.evidence =
+      e.proof!.length +
+      ' 篇文档共同提及' +
+      (dates.length ? ' · 入库 ' + dates[0] + (dates.at(-1) !== dates[0] ? ' 至 ' + dates.at(-1) : '') : '')
+  }
+  return [...pairs.values()]
+}
+
+export function topicLinks(
+  community: string,
+  groups: { id: string; members: string[] }[],
+  edges: GraphEdge[],
+) {
+  const group = new Map(groups.flatMap((c) => c.members.map((id) => [id, c.id] as const)))
+  const entities = new Map<string, number>(),
+    related = new Map<string, GraphEdge[]>()
+  for (const e of edges) {
+    const a = group.get(e.source),
+      b = group.get(e.target)
+    if (a === community && e.kind === 'mentions') entities.set(e.target, 1 + (entities.get(e.target) || 0))
+    if (e.kind !== 'reference' || !a || !b || a === b || (a !== community && b !== community)) continue
+    const other = a === community ? b : a
+    if (!related.has(other)) related.set(other, [])
+    related.get(other)!.push(e)
+  }
+  return {
+    entities: [...entities].sort((a, b) => b[1] - a[1]),
+    related: [...related].sort((a, b) => b[1].length - a[1].length),
+  }
+}

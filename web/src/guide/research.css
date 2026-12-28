@@ -148,3 +148,31 @@
     max-width: 120px;
   }
 }
+.investigation code {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  padding: 8px;
+  background: var(--wash);
+  margin: 6px 0;
+  border-radius: 5px;
+}
+.investigation fieldset {
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin: 8px 0;
+}
+.investigation fieldset label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.investigation fieldset input[type='number'] {
+  width: 85px;
+}
+.investigation > details > label {
+  display: block;
+  padding-top: 6px;
+}

@@ -20,6 +20,7 @@ export const edgeLabels = {
   prerequisite: '建议先读',
   example: '实践示例',
   personal: '个人连线',
+  related: '概念共现',
 } as const
 
 export interface GraphNode {
@@ -44,6 +45,7 @@ export interface GraphEdge {
   target: string
   kind: keyof typeof edgeLabels
   evidence: string
+  proof?: string[]
   date?: string
   label?: string
 }

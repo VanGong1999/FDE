@@ -1,3 +1,6 @@
+import LocalModel from './LocalModel'
+import { synthesize, type ModelSettings } from './local-model'
+import { pack, type Frozen } from './snapshot'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { GraphNode, GraphEdge } from '../types/graph'
@@ -8,6 +11,9 @@ import { link } from './data'
 import { graphHref } from './graph-model'
 
 export default function Investigation({
+  model,
+  configure,
+  frozen,
   frame,
   nodes,
   edges,
@@ -19,12 +25,15 @@ export default function Investigation({
   active,
   choose,
 }: {
+  model: ModelSettings
+  configure: (s: ModelSettings) => void
+  frozen: Frozen
   frame: Frame
   nodes: GraphNode[]
   edges: GraphEdge[]
   threads: Thread[]
   save: (a: Artifact) => void
-  record: (t: Thread[]) => void
+  record: (t: Thread) => void
   show: (turn: Turn, step: number, replay: boolean) => void
   files: Artifact[]
   active: string
@@ -45,36 +54,64 @@ export default function Investigation({
   useEffect(() => {
     if (scroll.current) scroll.current.scrollTop = scroll.current.scrollHeight
   }, [last])
-  async function send(text: string) {
+  const automaticKey = JSON.stringify([frame.url, frame.selection])
+  const seen = useRef('')
+  useEffect(() => {
+    if (!model.auto || !model.pair || !frame.selection.length || seen.current === automaticKey || busy) return
+    const timer = setTimeout(() => {
+      seen.current = automaticKey
+      void send('主题概览', true)
+    }, 5000)
+    return () => clearTimeout(timer)
+  })
+  async function send(text: string, automatic = false) {
     if (!text.trim() || pending.current || !nodes.length) return
     pending.current = true
     wait(true)
     notify('')
-    ask('')
-    const turn = investigate(
-      text,
-      { ...frame, date: new Date().toISOString() },
-      nodes,
-      edges,
-      threads,
-      new URLSearchParams(frame.url).get('directed') === '1',
-    )
-    const history = current?.turns || []
-    for (const [i, c] of turn.commands.entries()) {
-      if (!c.ids.length) continue
-      if (latest.current.url === frame.url && latest.current.selection.join() === frame.selection.join())
-        show(turn, i, false)
-      await new Promise((r) => setTimeout(r, 180))
+    if (!automatic) ask('')
+    try {
+      const turn = investigate(
+        text,
+        { ...frame, date: new Date().toISOString() },
+        nodes,
+        edges,
+        threads,
+        new URLSearchParams(frame.url).get('directed') === '1',
+      )
+      const history = current?.turns || []
+      turn.frame.snapshot = await pack(frozen)
+      const canGenerate =
+        model.pair &&
+        (turn.draft ||
+          !/结晶|报告|博客|路径|矛盾|演化|桥接|会话|社群成员|来源证据|crystal|path|blog|report/i.test(text))
+
+      for (const [i, c] of turn.commands.entries()) {
+        if (!c.ids.length) continue
+        if (latest.current.url === frame.url && latest.current.selection.join() === frame.selection.join())
+          show(turn, i, false)
+        await new Promise((r) => setTimeout(r, 180))
+      }
+      if (canGenerate) {
+        try {
+          await synthesize(model, turn, automatic)
+        } catch (e) {
+          notify('保留浏览器分析 · ' + (e instanceof TypeError ? '未连接本机服务' : (e as Error).message))
+        }
+      }
+      const thread = {
+        id: active || 'thread:' + crypto.randomUUID(),
+        title: current?.title || text.slice(0, 48),
+        turns: [...history, turn],
+      }
+      record(thread)
+      choose(thread.id)
+    } catch {
+      notify('调查未能保存，请检查浏览器的快照支持及可用空间。')
+    } finally {
+      wait(false)
+      pending.current = false
     }
-    const thread = {
-      id: active || 'thread:' + crypto.randomUUID(),
-      title: current?.title || text.slice(0, 48),
-      turns: [...history, turn],
-    }
-    record([thread, ...threads.filter((t) => t.id !== thread.id)])
-    choose(thread.id)
-    wait(false)
-    pending.current = false
   }
   const anchor =
     frame.anchor ||
@@ -95,7 +132,7 @@ export default function Investigation({
       <div className="research-anchor">
         正在调查 · {anchor || '当前画布'}
         <br />
-        {nodes.length} 个节点 · {edges.length} 条关系 · 离线分析
+        {nodes.length} 个节点 · {edges.length} 条关系 · {model.pair ? '本机推理' : '离线分析'}
       </div>
       {frame.summary && (
         <details open={!last}>
@@ -117,7 +154,9 @@ export default function Investigation({
       <div className="research-history" ref={scroll}>
         {current?.turns.map((v, i) => (
           <article key={v.frame.date + i}>
-            <strong>{v.question}</strong>
+            <strong>
+              {v.question} {v.model && <small> · {v.model}</small>}
+            </strong>
             <div className="research-row">
               {v.commands.map((c, k) => (
                 <button key={k} onClick={() => show(v, k, true)}>
@@ -133,6 +172,15 @@ export default function Investigation({
               ))}
             </div>
             <div className="research-text">{v.answer}</div>
+            {v.previous?.map((t) => (
+              <button
+                key={t.id}
+                disabled={busy || !threads.some((x) => x.id === t.id)}
+                onClick={() => choose(t.id)}
+              >
+                恢复 · {t.title}
+              </button>
+            ))}
             {v.draft && !files.some((f) => f.id === v.draft?.id) ? (
               <Editor file={v.draft} save={save} />
             ) : (
@@ -155,6 +203,8 @@ export default function Investigation({
           '最短路径',
           '矛盾与演化',
           '桥接节点',
+          '社群成员',
+          '概念共现',
           '来源证据',
           '历史会话',
           '生成结晶',
@@ -183,7 +233,9 @@ export default function Investigation({
           发送
         </button>
       </form>
+      <LocalModel settings={model} set={configure} />
       {status && <p role="status">{status}</p>}
+      <small>会话导出包含当时画布上的文档摘录与个人关系，请核对后分享。</small>
       <details>
         <summary>导入分享的调查</summary>
         <input
@@ -198,10 +250,22 @@ export default function Investigation({
               const t: Thread = JSON.parse(await file.text())
               if (typeof t.title !== 'string' || !Array.isArray(t.turns) || !t.turns.length) throw Error()
               for (const v of t.turns) {
+                delete v.previous
                 const f = v.frame
                 if (
                   ![v.answer, v.question, f.url, f.anchor, f.date].every((s) => typeof s === 'string') ||
-                  !f.url.startsWith('?view=graph') ||
+                  new URLSearchParams(f.url).get('view') !== 'graph' ||
+                  (f.summary !== undefined && typeof f.summary !== 'string') ||
+                  (f.summaryIds !== undefined &&
+                    (!Array.isArray(f.summaryIds) || !f.summaryIds.every((id) => typeof id === 'string'))) ||
+                  (f.snapshot !== undefined && typeof f.snapshot !== 'string') ||
+                  (v.model !== undefined && typeof v.model !== 'string') ||
+                  !Array.isArray(v.commands) ||
+                  v.commands.some(
+                    (c) =>
+                      c.edges !== undefined &&
+                      (!Array.isArray(c.edges) || !c.edges.every((e) => typeof e === 'string')),
+                  ) ||
                   ![f.ids, f.edges, f.selection, ...v.commands.map((c) => c.ids)].every(
                     (a) => Array.isArray(a) && a.every((x) => typeof x === 'string'),
                   ) ||
@@ -221,7 +285,7 @@ export default function Investigation({
                 }
               }
               t.id = 'thread:' + crypto.randomUUID()
-              record([t, ...threads])
+              record(t)
               choose(t.id)
               notify('已导入只读历史，可继续提问。')
             } catch {

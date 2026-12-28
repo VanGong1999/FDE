@@ -48,6 +48,14 @@ export function Editor({
       ) : (
         <>
           <h3>{file.title}</h3>
+          {file.community && (
+            <Link
+              className="source-row"
+              to={'?view=graph&chat=1&community=' + encodeURIComponent(file.community)}
+            >
+              调查原主题 · {file.anchor}
+            </Link>
+          )}
           <div className="research-text">
             {file.body.split(/(\[\[.*?\]\])/).map((part, i) => {
               const ref = file.sources.find((s) => '[[' + s.name + ']]' === part)

@@ -1,3 +1,5 @@
+import { unpack, type Frozen } from './snapshot'
+import { initialModel } from './local-model'
 import Orbit from './Orbit'
 import Investigation from './Investigation'
 import { Editor } from './Artifacts'
@@ -30,7 +32,17 @@ import { link, repo, shelf, useStudy } from './data'
 import { Save } from './Resources'
 import GraphCanvas from './GraphCanvas'
 import { edgeLabels, nodeLabels, type GraphEdge, type GraphNode, type KnowledgeGraph } from '../types/graph'
-import { tint, colors, indexEdges, neighbor, neighborhood, searchNodes, shortestPath } from './graph-model'
+import {
+  conceptRelations,
+  topicLinks,
+  tint,
+  colors,
+  indexEdges,
+  neighbor,
+  neighborhood,
+  searchNodes,
+  shortestPath,
+} from './graph-model'
 import './graph.css'
 
 const limit = 65
@@ -41,6 +53,7 @@ const initialKinds = [
   'prerequisite',
   'example',
   'personal',
+  'related',
 ] as GraphEdge['kind'][]
 type Snapshot = { name: string; url: string; at: string }
 function readLocal<T>(key: string, fallback: T): T {
@@ -112,7 +125,9 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
   const [multi, toggle] = useState(false)
   const [selection, select] = useState<string[]>([])
   const [lit, highlight] = useState<string[]>([])
-  const [replay, restore] = useState<Turn>()
+  const [replay, restore] = useState<{ turn: Turn; frozen?: Frozen }>()
+  const [model, configure] = useState(initialModel)
+  const [pathEdges, markPath] = useState<string[]>([])
   const spatial = params.has('orbit')
   const computed = params.has('compute')
   const until = params.get('until') || ''
@@ -143,7 +158,13 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
       setNotice('已保存到本浏览器的知识目录。')
     } else setNotice('保存失败，请检查浏览器存储空间。')
   }
-  function record(next: Thread[]) {
+  function record(t: Thread) {
+    const latest = read<Thread>(threadsKey)
+    const next = [
+      t,
+      ...latest.filter((other) => other.id !== t.id),
+      ...threads.filter((other) => other.id !== t.id && !latest.some((s) => s.id === other.id)),
+    ]
     if (!storeLocal(threadsKey, next)) setNotice('存储空间不足，请导出当前调查。')
     setThreads(next)
   }
@@ -183,25 +204,42 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
   }, [])
 
   const nodes = useMemo(() => new Map(data.nodes.map((n) => [n.id, n])), [data])
+  const cluster = data.communities.find((c) => c.id === community)
   const edges = useMemo(
     () => [
       ...data.edges,
+      ...conceptRelations(
+        data.nodes,
+        cluster ? data.edges.filter((e) => cluster.members.includes(e.source)) : data.edges,
+      ),
       ...personal.filter(
         (e) => nodes.has(e.source) && nodes.has(e.target) && (!until || !e.date || e.date <= until),
       ),
     ],
-    [data, personal, nodes, until],
+    [data, personal, nodes, until, cluster],
   )
   const active = useMemo(() => edges.filter((e) => kinds.includes(e.kind)), [edges, kinds])
   const adjacency = useMemo(() => indexEdges(active), [active])
   const allAdjacency = useMemo(() => indexEdges(edges), [edges])
   const partition = useMemo(
-    () => (computed ? partitionGraph(data.nodes, active) : new Map<string, number>()),
-    [computed, data, active],
+    () =>
+      replay?.frozen
+        ? new Map(replay.frozen.groups)
+        : computed
+          ? partitionGraph(data.nodes, active)
+          : new Map<string, number>(),
+    [computed, data, active, replay],
   )
   const node = nodes.get(selected)
   const endpoint = nodes.get(target)
-  const cluster = data.communities.find((c) => c.id === community)
+  const topic = useMemo(
+    () => (cluster ? topicLinks(cluster.id, data.communities, active) : undefined),
+    [cluster, data, active],
+  )
+  const members = useMemo(
+    () => (cluster ? [...cluster.members, ...(topic?.entities.map(([id]) => id) || [])] : []),
+    [cluster, topic],
+  )
   const path = useMemo(
     () =>
       node && endpoint
@@ -228,6 +266,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
   }, [node, adjacency, nodes])
 
   const view = useMemo(() => {
+    if (replay?.frozen) return replay.frozen
     const overview = !node && !cluster
     const overviewNodes =
       mode === 'hubs' || mode === 'all'
@@ -254,16 +293,16 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                 .map((n) => n.id),
             ])
           : neighborhood(adjacency, node.id, depth, limit)
-        : new Set(cluster ? cluster.members : overviewNodes.map((n) => n.id))
+        : new Set(cluster ? members : overviewNodes.map((n) => n.id))
     if (replay) {
       visible.clear()
-      replay.frame.ids.forEach((id) => visible.add(id))
+      replay.turn.frame.ids.forEach((id) => visible.add(id))
     }
     const highlighted = new Set(path?.edges.map((e) => e.id))
     const lines: (GraphEdge & { highlighted: boolean; count?: number })[] = active
       .filter((e) => visible.has(e.source) && visible.has(e.target))
       .map((e) => ({ ...e, highlighted: highlighted.has(e.id) }))
-    if (overview && (mode === 'sections' || mode === 'concepts')) {
+    if (overview && mode === 'sections') {
       const aggregated = new Map<string, GraphEdge & { count: number; highlighted: boolean }>()
       if (mode === 'sections' && kinds.includes('reference')) {
         for (const edge of data.edges) {
@@ -285,43 +324,15 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
           aggregated.get(key)!.count++
         }
         lines.push(...[...aggregated.values()].filter((e) => e.count >= 2))
-      } else if (mode === 'concepts' && kinds.includes('mentions')) {
-        const documents = new Map<string, GraphEdge[]>()
-        for (const edge of data.edges) {
-          if (edge.kind !== 'mentions') continue
-          if (!documents.has(edge.source)) documents.set(edge.source, [])
-          documents.get(edge.source)!.push(edge)
-        }
-        for (const refs of documents.values()) {
-          const concepts = refs.map((e) => e.target).sort()
-          for (let i = 0; i < concepts.length; i++)
-            for (let j = i + 1; j < concepts.length; j++) {
-              const source = concepts[i],
-                target = concepts[j],
-                id = source + '/' + target
-              if (!aggregated.has(id))
-                aggregated.set(id, {
-                  id,
-                  source,
-                  target,
-                  kind: 'mentions',
-                  count: 0,
-                  highlighted: false,
-                  evidence: '',
-                })
-              aggregated.get(id)!.count++
-            }
-        }
-        lines.push(...[...aggregated.values()].filter((e) => e.count >= 3))
       }
     }
     const shown = data.nodes.filter((n) => visible.has(n.id))
     if (replay) {
-      const keep = new Set(replay.frame.edges)
+      const keep = new Set(replay.turn.frame.edges)
       return { nodes: shown, lines: lines.filter((e) => keep.has(e.id)) }
     }
     return { nodes: shown, lines }
-  }, [node, cluster, path, mode, depth, adjacency, nodes, active, data, kinds, replay])
+  }, [node, cluster, members, path, mode, depth, adjacency, nodes, active, data, kinds, replay])
   const visibleIds = useMemo(() => new Set(view.nodes.map((n) => n.id)), [view.nodes])
   const chosen = useMemo(
     () =>
@@ -334,9 +345,9 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
             : node
               ? [node.id]
               : cluster
-                ? cluster.members
+                ? members
                 : [],
-    [selection, visibleIds, multi, lasso, path, selected, target, node, cluster],
+    [selection, visibleIds, multi, lasso, path, selected, target, node, cluster, members],
   )
   const marked = useMemo(() => new Set(lit.length ? lit : chosen), [lit, chosen])
   const rendered = useMemo(
@@ -344,30 +355,38 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
       lit.length
         ? view.lines.map((e) => ({
             ...e,
-            highlighted:
-              e.highlighted ||
-              (lit.length > 1 && lit.length < 16 && marked.has(e.source) && marked.has(e.target)),
+            highlighted: pathEdges.length
+              ? pathEdges.includes(e.id)
+              : e.highlighted ||
+                (lit.length > 1 && lit.length < 16 && marked.has(e.source) && marked.has(e.target)),
           }))
         : view.lines,
-    [view.lines, lit, marked],
+    [view.lines, lit, marked, pathEdges],
   )
   const summary = cluster?.sources?.every(
     (id) => visibleIds.has(id) && (!selection.length || chosen.includes(id)),
   )
     ? cluster.summary
     : undefined
+  const frozen: Frozen = {
+    nodes: view.nodes,
+    lines: view.lines,
+    groups: [...partition].filter(([id]) => visibleIds.has(id)),
+    path: replay?.frozen ? replay.frozen.path : path?.nodes,
+  }
   const frame = {
-    summary,
-    summaryIds: summary ? cluster?.sources : undefined,
+    community: cluster?.id,
+    summary: replay?.turn.frame.summary || summary,
+    summaryIds: replay?.turn.frame.summaryIds || (summary ? cluster?.sources : undefined),
     url: '?' + params.toString(),
     ids: [...visibleIds],
     selection: chosen,
-    anchor: cluster?.name || node?.name || '',
+    anchor: replay?.turn.frame.anchor || cluster?.name || node?.name || '',
     edges: view.lines.map((e) => e.id),
     date: '',
   }
-  function show(turn: Turn, step: number, back: boolean) {
-    if (back && turn.frame.ids.some((id) => !all.nodes.some((n) => n.id === id)))
+  async function show(turn: Turn, step: number, back: boolean) {
+    if (back && !turn.frame.snapshot && turn.frame.ids.some((id) => !all.nodes.some((n) => n.id === id)))
       setNotice('当前库缺少部分节点，仅回放可匹配的记录。')
     if (back) {
       const original = new URLSearchParams(turn.frame.url)
@@ -385,20 +404,29 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
         'until',
       ])
         if (original.has(key)) safe.set(key, original.get(key)!)
-      update(safe)
-      restore(turn)
+      try {
+        const frozen = turn.frame.snapshot ? await unpack(turn.frame.snapshot) : undefined
+        update(safe)
+        restore({ turn, frozen })
+      } catch {
+        setNotice('快照损坏，无法回放。')
+        return
+      }
       select(turn.frame.selection)
     }
+    markPath(turn.commands[step].edges || [])
     highlight(turn.commands[step].ids)
   }
   function finish(ids: string[]) {
     select(ids)
+    markPath([])
     highlight([])
     draw(false)
   }
   const edge = view.lines.find((e) => e.id === activeEdge) || edges.find((e) => e.id === activeEdge)
   const visibleNodes = expanded ? view.nodes : view.nodes.slice(0, 14)
-  const byName = (id: string) => nodes.get(id)?.name || id
+  const byName = (id: string) =>
+    replay?.frozen?.nodes.find((n) => n.id === id)?.name || nodes.get(id)?.name || id
 
   function set(values: Record<string, string>) {
     restore(undefined)
@@ -464,14 +492,13 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
     if (!kinds.includes('personal')) setKinds([...kinds, 'personal'])
   }
   function exportContext() {
-    const ids = new Set([...view.nodes.map((n) => n.id), selected, target].filter(Boolean))
     const context = {
       version: 1,
       url: location.href,
       filters: kinds,
       selection: chosen,
-      nodes: data.nodes.filter((n) => ids.has(n.id)),
-      edges: path ? path.edges : view.lines.filter((e) => ids.has(e.source) && ids.has(e.target)),
+      nodes: view.nodes,
+      edges: view.lines,
       exportedAt: new Date().toISOString(),
     }
     const blob = new Blob([JSON.stringify(context, null, 2)], { type: 'application/json' })
@@ -491,7 +518,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
         </h2>
         <span>
           {data.nodes.filter((n) => n.path).length} 篇文档 ·{' '}
-          {data.edges.filter((e) => e.kind !== 'contains').length} 条关联
+          {edges.filter((e) => e.kind !== 'contains').length} 条关联
         </span>
       </header>
       <div className="graph-tools">
@@ -739,7 +766,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
               finish={finish}
               nodes={view.nodes}
               overview={!node && !cluster && (mode === 'sections' || mode === 'concepts')}
-              pathIds={path?.nodes}
+              pathIds={frozen.path}
               edges={rendered}
               selected={selected}
               dark={dark}
@@ -793,6 +820,11 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
             </button>
           </div>
           {replay && (
+            <p>
+              回放 · {replay.turn.frame.date.slice(0, 16).replace('T', ' ')} · {replay.turn.frame.anchor}
+            </p>
+          )}
+          {replay && (
             <button
               className="graph-button"
               onClick={() => {
@@ -810,6 +842,9 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
           )}
           {chat ? (
             <Investigation
+              model={model}
+              configure={configure}
+              frozen={frozen}
               frame={frame}
               nodes={view.nodes}
               edges={view.lines}
@@ -954,6 +989,37 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                       ))}
                     </details>
                   )}
+                  {topic && (
+                    <section className="investigation">
+                      <div className="research-row">
+                        {topic.entities.map(([id, total]) => (
+                          <button key={id} onClick={() => focus(id)}>
+                            {byName(id)} · {total}
+                          </button>
+                        ))}
+                      </div>
+                      {topic.related.length > 0 && (
+                        <details>
+                          <summary>跨社群引用 · {topic.related.length} 个主题</summary>
+                          {topic.related.map(([id, refs]) => (
+                            <details key={id}>
+                              <summary>
+                                {byName(id)} · {refs.length} 条
+                              </summary>
+                              <button onClick={() => set({ community: id, node: '', target: '' })}>
+                                调查此主题
+                              </button>
+                              {refs.map((e) => (
+                                <Link key={e.id} className="source-row" to={link(e.source)}>
+                                  {byName(e.source)} → {byName(e.target)} · {e.evidence}
+                                </Link>
+                              ))}
+                            </details>
+                          ))}
+                        </details>
+                      )}
+                    </section>
+                  )}
                   <h3>{cluster?.name || '找到下一篇值得读的内容'}</h3>
                   <p>
                     {cluster
@@ -1060,6 +1126,11 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                         : edge.count + ' 条跨分区正文引用'
                       : edge.evidence}
                   </p>
+                  {edge.proof?.map((id) => (
+                    <Link className="source-row" key={id} to={link(id)}>
+                      {byName(id)} · {nodes.get(id)?.date}
+                    </Link>
+                  ))}
                   {nodes.get(edge.source)?.path && (
                     <div className="graph-source">
                       <Link to={link(edge.source)}>打开来源</Link>
