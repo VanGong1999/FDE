@@ -1,0 +1,315 @@
+{
+  "docs/14-Palantir-Ontology官方文档/zh/action-types/overview.md": {
+    "hashes": [
+      "b151d10d63fd00a0b06e1b042adde8dfc97546e3169357190d26498c8c89c201",
+      "184ede2ecb3ca5aeaa1d96c9c28c35ac45b79a08198f05f82816e8f04514e2ee",
+      "51a89b9310a66e9f1f132f722f2cc53eb54c188e1c5a38f72b3fc552ded93a1d",
+      "421af01b231c92984a6da8960402bf59a3e69ea004ff1babcc8a187f136e055b",
+      "f33e5e8a915396b27521f24e77ee971d948196b09bbef59209359f0c8e37b970",
+      "b8c6eec35c9ce4b85d69cf987fad126f416a0309de3cf4153b1c83dba8d7c3be"
+    ],
+    "sources": [
+      "docs/14-Palantir-Ontology官方文档/zh/action-types/overview.md",
+      "docs/14-Palantir-Ontology官方文档/zh/ontology-manager/overview.md",
+      "docs/14-Palantir-Ontology官方文档/zh/interfaces/interface-overview.md",
+      "docs/14-Palantir-Ontology官方文档/zh/object-link-types/create-object-type.md",
+      "docs/14-Palantir-Ontology官方文档/zh/action-types/explore-action-types.md",
+      "docs/14-Palantir-Ontology官方文档/zh/action-types/submission-criteria.md"
+    ],
+    "summary": "本材料围绕 Palantir 本体中的操作、接口及对象类型展开，说明其在数据管理中的作用与关联。建议先了解本体管理器与接口，再学习操作类型及提交条件，最后探索对象类型创建与操作实践。"
+  },
+  "docs/03-AI落地/生产化清单.md": {
+    "hashes": [
+      "39e101a3d085253259fbb8eccdc2d20d12616e45f57989acab795711581ed34f",
+      "20d4e52c6ad9cf130a92a8c67ee7828aaed68e1cd011dad7e00270b758982df5",
+      "97a116177a1f325003a85736d9a26e589961ad90661ee2beabe4ea0f96d5ce4f",
+      "328ddfd84560be0db5a46f4c998b699684b713346d315db9824d1c53d9f7fa7d",
+      "4638808477221e43f95d3edd747085d7f1287b34b1474d03837831ef2744d6e1",
+      "6f47e0ca4d803bc98a3ef1cdf7f4aaf1a9220c9acaf6d2ea6fd0882dd5b1aeaf"
+    ],
+    "sources": [
+      "docs/03-AI落地/生产化清单.md",
+      "docs/03-AI落地/RAG实战精要.md",
+      "docs/03-AI落地/评测Eval与Guardrails.md",
+      "docs/05-能力补强/数据工程基石课程.md",
+      "docs/05-能力补强/GCP云架构与基础设施.md",
+      "docs/03-AI落地/LLM评测双环.md"
+    ],
+    "summary": "本材料围绕 AI 工程化核心议题展开，涵盖 RAG 实践、评测机制、数据架构与安全控制，建议按 RAG→评测→数据工程→云架构顺序阅读，聚焦落地路径与风险管控。"
+  },
+  "docs/14-Palantir-Ontology官方文档/zh/functions/language-feature-support.md": {
+    "hashes": [
+      "e03a1b1ab0f17ee180edd0489803eedd7c56fa538874e810108a9da7b6c22b72",
+      "e2a6ba7346a25f6283e33e827cb53b18246e650ad0bab6a1263efb4bc2949d46",
+      "b80cd7c14521bc9f9be96ba88fe3eb9245fc93b83efa4788ce833e362d152458",
+      "74efc4014f331d3ca3f742c847e4337ace3fcc7608ce32f7b2ef15fffc1cb27d",
+      "5651b6182182513640276eeb3bbf1724eb92254fd91a370e5000a76e58f5297d",
+      "cf61ff30bc3b7dfbc8a8283d50ebe11ef308db415bcad7fa843864c6f05d264c"
+    ],
+    "sources": [
+      "docs/14-Palantir-Ontology官方文档/zh/functions/language-feature-support.md",
+      "docs/14-Palantir-Ontology官方文档/zh/functions/overview.md",
+      "docs/14-Palantir-Ontology官方文档/zh/functions/types-reference.md",
+      "docs/14-Palantir-Ontology官方文档/zh/functions/typescript-v2-migration.md",
+      "docs/14-Palantir-Ontology官方文档/zh/action-types/function-actions-overview.md",
+      "docs/14-Palantir-Ontology官方文档/zh/functions/edits-overview.md"
+    ],
+    "summary": "本材料围绕函数功能支持与语言差异展开，涵盖类型参考、迁移指南及操作类型。建议先读类型参考，再按语言划分功能，最后了解迁移与操作应用。"
+  },
+  "docs/07-外文精读/10-FDEInterviews公开站点地图.md": {
+    "hashes": [
+      "382cbd708540de27d749053fcab98795205d75329ed109f422fd8c2010cc23eb",
+      "b4db9978f87a0ea6d92fc0836afb14ab92df209ad402ec2cc4e3a3ca299e8f49",
+      "5ae7a084515bbb5ced8e0877ef8dd4caf208f9ea9b265df02363fa471bc06aa8",
+      "21fc9aac9efb93badd20567b25773a269b7f38c00c5f1d6843217e7abf8205cd",
+      "c88eb753e6676619123f6d4a7b85e201514a81f294c144a499ec67265e5a76c8",
+      "478d3347dce2cf8eaa8d72f8c0ce259e37ae97be96f28b8a921774df1c7c8ea5"
+    ],
+    "sources": [
+      "docs/07-外文精读/10-FDEInterviews公开站点地图.md",
+      "docs/00-导读/学习路径-转岗者.md",
+      "docs/02-交付方法论/POC到生产.md",
+      "docs/01-角色认知/公司图谱与岗位差异.md",
+      "docs/02-交付方法论/Discover-Design-Deploy-Review.md",
+      "docs/04-面试通关/Decomposition拆解面.md"
+    ],
+    "summary": "本材料聚焦FDE岗位核心能力，涵盖学习路径、面试拆解、项目落地等主题。建议按“学习路径-转岗者”入门，再依次理解POC到生产、公司差异、工作流程及面试拆解。"
+  },
+  "docs/10-概念课程/01-LLM与GenAI基础/26-自回归解码.md": {
+    "hashes": [
+      "b04e179be65ccb567b0f7b45324f50adc9bf2e590e2149eac98876c1c08c1681",
+      "c41965daa87743f9200023a8aee43eecab6bfcc3f724bb0ee3504942088b7ccc",
+      "98e561054dfc7a715f3a6b73b059822b55044d23f60ef1697934cf071ed7fa4c",
+      "e4434d80580e435261f87f622e1184916d81f59ae6514c0678b7f7205ce21a0e",
+      "3de25078b689a3cc4be14aa2e5c272e7697bcc3702bf3bdfc4dcd48f31ecaac4",
+      "533b2236fa85e94c6db5f676ddba11e26bf450e6275b2b930af7bf44efdc2f48"
+    ],
+    "sources": [
+      "docs/10-概念课程/01-LLM与GenAI基础/26-自回归解码.md",
+      "docs/10-概念课程/01-LLM与GenAI基础/27-模型路由与级联.md",
+      "docs/10-概念课程/01-LLM与GenAI基础/29-企业部署模型选型.md",
+      "docs/09-面试题/1.LLM和AI基础/20.降低延迟和成本方法.md",
+      "docs/10-概念课程/01-LLM与GenAI基础/12-微调vs-RAG-vs-Prompt.md",
+      "docs/10-概念课程/01-LLM与GenAI基础/16-KV-Cache.md"
+    ],
+    "summary": "本材料围绕LLM优化展开，涵盖解码机制、模型选型、延迟优化及技术对比，建议从解码原理入手，逐步理解模型路由、缓存机制与优化策略，最后结合实际案例分析延迟控制手段。"
+  },
+  "docs/15-FDE30天-AI系统设计/02-engineering/recipes/1-knowledge-systems/01-answer-framework/README.md": {
+    "hashes": [
+      "c48cab174a1bc6ef427bbbdbf14657aa4e001791153ff9a4b1a802c422c7379b",
+      "f54aa864b55c86c94948826d1501ea3ced6fb1db86b5a4ea9a88727242c23d4b",
+      "ccda8f2ca8c13db2f3e005aecc7533b60f83743894d3903b65f8bc9ad04fb531",
+      "e6bda9d5fc8a43c97c1d182becfbc30bb4a0b66d1745811e65c1eb24d5b46fae",
+      "54db1807ec83a2ac7f3eb34f798662fa66fa97ba564b00861efc8907002cbb6a",
+      "75515601882f420ede258a3963fae2e3c1bd23e7e963be2b72eeed3cd3be5194"
+    ],
+    "sources": [
+      "docs/15-FDE30天-AI系统设计/02-engineering/recipes/1-knowledge-systems/01-answer-framework/README.md",
+      "docs/15-FDE30天-AI系统设计/02-engineering/recipes/1-knowledge-systems/02-enterprise-search-permissions/README.md",
+      "docs/15-FDE30天-AI系统设计/02-engineering/recipes/1-knowledge-systems/03-support-assistant-credits/README.md",
+      "docs/15-FDE30天-AI系统设计/02-engineering/recipes/1-knowledge-systems/04-document-extraction-review/README.md",
+      "docs/15-FDE30天-AI系统设计/02-engineering/recipes/1-knowledge-systems/05-text-to-sql/README.md",
+      "docs/15-FDE30天-AI系统设计/02-engineering/recipes/1-knowledge-systems/06-index-freshness/README.md"
+    ],
+    "summary": "所有材料围绕七步法在不同场景的代码实现，涵盖搜索、数据处理与权限管理。建议按顺序阅读，逐步理解方法论在各应用中的具体落地。"
+  },
+  "docs/03-AI落地/Agent与工具调用.md": {
+    "hashes": [
+      "cdf917ccb907f70abf9a6fa3ac3b082b65883679a899dc0b5c7868fa2b89bccb",
+      "25ab9e7efb95620a406f1353b28fd7cf02d1faab41b9a907c5436fba79dd5b2f",
+      "fa8c9b9257526eb9bd5984d3e3117f6efe0ca975a2a75d0303630a13ed65aa07",
+      "9fa1d3e607050473c5bf85eb2cf6c032473724fe4bed64fd59d736ff879c4c23",
+      "a9c77efecf9a01a2c7534786e379e8a30990f1e790331e7eebfb9358dbdfb4b5",
+      "7719c2ece22f9db8f46373d64d212bc9902e759d2f714865a730cbfc02f681fa"
+    ],
+    "sources": [
+      "docs/03-AI落地/Agent与工具调用.md",
+      "docs/07-外文精读/07-OWASP-LLM应用风险Top10.md",
+      "docs/10-概念课程/08-AI安全隐私与治理/16-Agent沙箱与执行隔离.md",
+      "docs/10-概念课程/02-检索与Agent/32-Agent-Harness开源实践对照.md",
+      "docs/10-概念课程/08-AI安全隐私与治理/01-提示注入与防御.md",
+      "docs/10-概念课程/08-AI安全隐私与治理/10-RBAC-ABAC与Agent运行时身份.md"
+    ],
+    "summary": "本材料聚焦 FDE 中 Agent 安全实践，涵盖权限、隔离、身份控制与风险防御，强调工程实现与风险主动管理，建议按 Agent 沙箱、提示注入、RBAC/ABAC 顺序阅读。"
+  },
+  "docs/14-Palantir-Ontology官方文档/zh/map/visualize-objects.md": {
+    "hashes": [
+      "965dc4afc96c0dbbc0a4ed242a88a0ad7e4257b0c7ddd106e8cc88a45a0085f5",
+      "db73229c0b44155ba3d237a8364b39790e9af3962d6200ac23db62978ae7a40b",
+      "04e8865e32b5fc7550206225bb9365fc4a2e985ae41e23661621e1e2910401fc",
+      "3361aee4cdeffffe23fd444efdf36fc88a6cea30f28f2bf391e7e4079fb1c198",
+      "8d8c4506d9d2049eae1d1afa055bab0068ac31835e139c71cb7a954eee8f6396",
+      "bf97488e3bbc39509ca387ac6c99cfabb572d94c5010800a30b451d51f511aa7"
+    ],
+    "sources": [
+      "docs/14-Palantir-Ontology官方文档/zh/map/visualize-objects.md",
+      "docs/14-Palantir-Ontology官方文档/zh/map/time-overview.md",
+      "docs/14-Palantir-Ontology官方文档/zh/map/integrate-objects.md",
+      "docs/14-Palantir-Ontology官方文档/zh/map/timeline.md",
+      "docs/14-Palantir-Ontology官方文档/zh/map/objects-loading-methods.md",
+      "docs/14-Palantir-Ontology官方文档/zh/map/events.md"
+    ],
+    "summary": "本材料围绕Palantir地图中本体数据的可视化与分析展开，涵盖地理空间、时间数据、加载方式及事件等内容，建议按地理数据、时间数据、加载方式、事件顺序阅读。"
+  },
+  "docs/14-Palantir-Ontology官方文档/zh/foundry-rules/deploy-foundry-rules.md": {
+    "hashes": [
+      "65871488ac082ef99957bf887d14b3e36f97b770e76c0a6bfdda5e8c588be193",
+      "6ac40e4b0d671a9054ddd6dbcd6ff056a8b276b2d97cd345cb385711d7f1c583",
+      "2fa68bcc874523ea1fab8213922462905f18b5f7ea3291856f4686782101f35c",
+      "9b9bba35fc3076fc14cb92c4d6066458e61c8242f65b96e8f8585529b1a52e16",
+      "13797d358f57cc394700e338540d0e4299154302689bc4c386d86d29cca90b53",
+      "1ef2a24acf890ecab3dab3db32914510af965fff5d2cb4a58bcdce817c084fb1"
+    ],
+    "sources": [
+      "docs/14-Palantir-Ontology官方文档/zh/foundry-rules/deploy-foundry-rules.md",
+      "docs/14-Palantir-Ontology官方文档/zh/foundry-rules/configure-transforms-pipeline.md",
+      "docs/14-Palantir-Ontology官方文档/zh/foundry-rules/rule-logic.md",
+      "docs/14-Palantir-Ontology官方文档/zh/foundry-rules/foundry-rules-workflow-configuration.md",
+      "docs/14-Palantir-Ontology官方文档/zh/foundry-rules/legacy-foundry-rules-setup-taurus.md",
+      "docs/14-Palantir-Ontology官方文档/zh/foundry-rules/author-and-run-a-rule.md"
+    ],
+    "summary": "本材料围绕 Foundry 规则部署与配置展开，涵盖工作流配置、旧版 Taurus 配置及规则编写。建议先阅读部署规则，再了解转换数据管道与旧版差异，最后学习规则编写流程。"
+  },
+  "docs/14-Palantir-Ontology官方文档/zh/vertex/explore-object-relationships.md": {
+    "hashes": [
+      "31c0ecc7c9fb128ba542163ccd4d819acd918b3cd74afa7717de7b4fc887695b",
+      "507275ef3b349a9ca75828788783d5b95d204c2cb3a743d67c4d46fb63060a2e",
+      "4a6275c98b3f41ec18b5509d7b39e39d3e5b5a7feb93b8011ca3e803bc4c6655",
+      "38003df769705ad0bce59770f3e973ea44ed6a8880bfd4d39597afafad6c1c17",
+      "f8de8729f6a852b9dd430afb9ae479a027a0a8583ea8a9fc9ef2d5af81a13386",
+      "89df69a28c1e8942b8bce246c8a76cd4794ae41280ad8a49f6503bb857435b0b"
+    ],
+    "sources": [
+      "docs/14-Palantir-Ontology官方文档/zh/vertex/explore-object-relationships.md",
+      "docs/14-Palantir-Ontology官方文档/zh/vertex/events-overview.md",
+      "docs/14-Palantir-Ontology官方文档/zh/vertex/graphs-display-options.md",
+      "docs/14-Palantir-Ontology官方文档/zh/vertex/example-use-cases.md",
+      "docs/14-Palantir-Ontology官方文档/zh/vertex/diagrams.md",
+      "docs/14-Palantir-Ontology官方文档/zh/vertex/graphs-template.md"
+    ],
+    "summary": "本材料围绕Vertex在数字孪生中的应用，涵盖图探索、时间分析、样式配置及用例。建议按主题顺序阅读，先了解核心功能，再深入用例与模板。"
+  },
+  "docs/14-Palantir-Ontology官方文档/zh/object-views/standard-object-views.md": {
+    "hashes": [
+      "17c9a97eaeba5a9c510ba635bda139a72e8f1912b685841cc5b20a08b180aa01",
+      "599c256d1b025967ee3b6d634df76d231969995f51224085a7ceb19aed7b0d26",
+      "5deb7ba8a7bea8844d9da8c7021aec677639e047ba8d825eb41483a51e04aa6b",
+      "d8e559f6ad454784fc60da66e2f281f65c9172920ac2d0f3fbf49f89ee6a4a4e",
+      "a633c1d7a8fdf608f29a550157ace7fab9896b696e58672252d496720262912a",
+      "a89810c04aeda720cc05ea405767a1f0e5cc5f94c4a44fe836b89834e513acbc"
+    ],
+    "sources": [
+      "docs/14-Palantir-Ontology官方文档/zh/object-views/standard-object-views.md",
+      "docs/14-Palantir-Ontology官方文档/zh/object-views/config-object-views.md",
+      "docs/14-Palantir-Ontology官方文档/zh/object-views/config-overview.md",
+      "docs/14-Palantir-Ontology官方文档/zh/object-views/branching-object-views.md",
+      "docs/14-Palantir-Ontology官方文档/zh/object-views/config-legacy-object-views.md",
+      "docs/14-Palantir-Ontology官方文档/zh/object-views/config-panel-views.md"
+    ],
+    "summary": "这些文档围绕Foundry中对象视图的配置与展示展开，涵盖标准视图、完整视图、分支化及旧版配置等内容，建议按“标准对象视图→已配置完整对象视图→配置化对象视图概览→配置型面板对象视图”顺序阅读。"
+  },
+  "docs/14-Palantir-Ontology官方文档/zh/ontology/ontology-structural-guidance.md": {
+    "hashes": [
+      "ad8ae08e6ffdfc100a8b8d2135edd0c123f933663b4621d6472ebd893ccd0fed",
+      "c5936bd6f356b62e0b4879dfe8f8dad247229ab965b4456d06511fa7f4322b4f",
+      "18a570289113d47d4c1900b2eaa4d92cb3c210caf3789192f9d77c36bea4aeda",
+      "71683642c11fe0cb7413b78bd40a6f10029988f6a0cefc5f456b08ff23ee24b2",
+      "3bc843964be1b1e4c7e53a240342b501f7cb42710c17dc86dd3ebeeff30742eb",
+      "ab63e6be8d3847d0ef21742702df10015b7114e3304af4baf43fa66867378969"
+    ],
+    "sources": [
+      "docs/14-Palantir-Ontology官方文档/zh/ontology/ontology-structural-guidance.md",
+      "docs/14-Palantir-Ontology官方文档/zh/ontology/ontology-best-practices.md",
+      "docs/14-Palantir-Ontology官方文档/zh/ontology/why-ontology.md",
+      "docs/14-Palantir-Ontology官方文档/zh/ai-fde/overview.md",
+      "docs/13-读懂Ontology系列/04-建模的四条底层原则.md",
+      "docs/13-读懂Ontology系列/18-企业真正缺的可能不是本体.md"
+    ],
+    "summary": "本体设计聚焦数据规范化与反规范化的权衡，结合AI FDE与建模原则，探讨统一数据表示与高效协作。建议先读本体设计，再结合建模原则与AI应用理解整体逻辑。"
+  },
+  "docs/14-Palantir-Ontology官方文档/zh/dynamic-scheduling/scheduling-gantt-chart-widget.md": {
+    "hashes": [
+      "f3c1f2d1cb484b04115216d328e15047787253b24e472631a0230d44fd852059",
+      "02252469bb955fa0a199d2597ef42f380403b750285393e16d1681ac1ca87978",
+      "7f769ade1f5f26b0a7275a7af426b789a1e5a92492c83e646f8a2b3a642013eb",
+      "86ee00bcda21282051ba75bf54455bb8d5d7ddfc1a891de2ceeb835be42bb7c3",
+      "7168212b1de340bfb028f8e5bef53ee6b9e31b122fe3644995484e8d5f316c2b",
+      "d8fef186c18f579d02331adc7531e44bf7b4b8a4bdff3ef789028037c6739159"
+    ],
+    "sources": [
+      "docs/14-Palantir-Ontology官方文档/zh/dynamic-scheduling/scheduling-gantt-chart-widget.md",
+      "docs/14-Palantir-Ontology官方文档/zh/dynamic-scheduling/scheduling-concepts.md",
+      "docs/14-Palantir-Ontology官方文档/zh/dynamic-scheduling/scheduling-overview.md",
+      "docs/14-Palantir-Ontology官方文档/zh/dynamic-scheduling/scheduling-ontology-primitives.md",
+      "docs/14-Palantir-Ontology官方文档/zh/dynamic-scheduling/dynamic-scheduling.md",
+      "docs/14-Palantir-Ontology官方文档/zh/dynamic-scheduling/program-scheduling-overview.md"
+    ],
+    "summary": "本材料围绕动态调度与甘特图组件展开，涵盖本体配置、核心概念及组件应用。建议先阅读核心概念，再依次了解调度甘特图、动态调度及Program Scheduling组件。"
+  },
+  "docs/15-FDE30天-AI系统设计/03-soft-skills/crazy-method.md": {
+    "hashes": [
+      "138d777d49cfbd32c6075abc13b4faab264185c232783b66e49b28ede3f9c699",
+      "e2687c3fbdd331c6c3a7a71e49be7d823eec086969c4cf0731ae63b498ab45d1",
+      "b617f5a7e9e66648c742bf32295ae4d68fe079690ea37b140f6f1ecc95816aab",
+      "949ef17c31270f6c99a7b8e1e54d13dd27645afea7241f5bc77ecdb1d787bdd5",
+      "b4f13d293ab519d76d032098c76f0a6a409a2b2123095fd6f16504086e2be206",
+      "527b4aa04cc20d1d380490d5517bb36532231dcfddaab33c3acdda05c09961b5"
+    ],
+    "sources": [
+      "docs/15-FDE30天-AI系统设计/03-soft-skills/crazy-method.md",
+      "docs/15-FDE30天-AI系统设计/03-soft-skills/five-skills.md",
+      "docs/15-FDE30天-AI系统设计/03-soft-skills/templates/one-page-scope.md",
+      "docs/15-FDE30天-AI系统设计/03-soft-skills/templates/problem-statement.md",
+      "docs/15-FDE30天-AI系统设计/03-soft-skills/templates/readout.md",
+      "docs/15-FDE30天-AI系统设计/03-soft-skills/templates/stakeholder-map.md"
+    ],
+    "summary": "材料围绕技术沟通与项目管理展开，强调从需求澄清到成果落地的全流程。建议按“CRAZY方法—FDE能力—模板使用”顺序阅读，逐步掌握沟通与执行关键点。"
+  },
+  "docs/14-Palantir-Ontology官方文档/zh/vulcan/overview.md": {
+    "hashes": [
+      "154524424e5b13b7361836ef53ebe29073aa621a6d73b055bc9073530ed5feb3",
+      "176528a2d96334ef024bf787415ead48326e41c41e56c243841a30caf1e9b16f",
+      "1203dcbde14c5fc4b870f1c49af4c91720fb38590b159ae79bde6b462a625dab",
+      "1edeeb14c8a3ea12872539b2e6b1955deaf8d0cecc07d6ebffbdf1dd352b1cb6",
+      "cf26e37b4da56446991af24907fc46eabaf1d4e469d587dd06bb69d9c64bb94f"
+    ],
+    "sources": [
+      "docs/14-Palantir-Ontology官方文档/zh/vulcan/overview.md",
+      "docs/14-Palantir-Ontology官方文档/zh/vulcan/schema-reference.md",
+      "docs/14-Palantir-Ontology官方文档/zh/vulcan/vulcan.md",
+      "docs/14-Palantir-Ontology官方文档/zh/vulcan/tool-overview.md",
+      "docs/14-Palantir-Ontology官方文档/zh/vulcan/widget.md"
+    ],
+    "summary": "本材料围绕 Vulcan 在 Palantir 平台中的功能与集成展开，涵盖数据类型、工具使用及嵌入方式。建议先阅读模式参考，再了解工具与嵌入方法。"
+  },
+  "docs/14-Palantir-Ontology官方文档/zh/action-types/parameters-default-value.md": {
+    "hashes": [
+      "93a983e21224ab60fbc35a2d0d2506a4199487834bacb88d31ac83cec271401e",
+      "cad458e5ea4f4dd6493428f23219555a6826c2f03d02e8d9c7e0419e3169e895",
+      "bc17f1fc67a0aca069254d1e13f45710490af1e025568c2cf48bcd1dcb9f1657",
+      "4cc581a9f18b7f74950e9d83ecff713b623f23f972ce28065211c12efed015d3"
+    ],
+    "sources": [
+      "docs/14-Palantir-Ontology官方文档/zh/action-types/parameters-default-value.md",
+      "docs/14-Palantir-Ontology官方文档/zh/action-types/parameters-filter.md",
+      "docs/14-Palantir-Ontology官方文档/zh/action-types/parameter-performance-considerations.md",
+      "docs/14-Palantir-Ontology官方文档/zh/action-types/dropdown-security.md"
+    ],
+    "summary": "本材料围绕参数配置展开，涵盖默认值设置、筛选逻辑、性能考量及安全问题。建议先读默认值与筛选，再结合性能与安全注意事项。"
+  },
+  "docs/14-Palantir-Ontology官方文档/zh/machinery/connect-data.md": {
+    "hashes": [
+      "c20398e7e477aba36085d6491212cdb01d7ef5f96f205f6b6a01207f8afcd8c6",
+      "5a643bdfb8da4f26c431d4cfb0aec363a746f3ce239f510fecb0870e210d04f3",
+      "bc76caf915d5ab66f0b42c821d1405db80f570628db9640d8cbbd0f86cb075df",
+      "eacdc688e22f1fe53e36ec6595a1ac4c8d541cf456b1601cf7985f694ce7464f"
+    ],
+    "sources": [
+      "docs/14-Palantir-Ontology官方文档/zh/machinery/connect-data.md",
+      "docs/14-Palantir-Ontology官方文档/zh/machinery/draw-a-graph.md",
+      "docs/14-Palantir-Ontology官方文档/zh/machinery/process-mining.md",
+      "docs/14-Palantir-Ontology官方文档/zh/machinery/analyze-and-monitor.md"
+    ],
+    "summary": "本材料围绕 Machinery 流程连接数据与分析，涵盖数据接入、流程建模及监控。建议先读数据连接，再依次了解流程绘制与分析监控。"
+  }
+}

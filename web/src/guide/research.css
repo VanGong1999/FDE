@@ -1,0 +1,150 @@
+.selection-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  z-index: 2;
+}
+.research-row,
+.research-date,
+.cluster-strip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.research-date,
+.cluster-strip {
+  font-size: 11px;
+  color: var(--muted);
+}
+.research-date input {
+  width: 90px;
+  accent-color: var(--brand);
+}
+.cluster-strip {
+  overflow: auto;
+  flex-wrap: nowrap;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.cluster-strip button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  padding: 2px 4px;
+}
+.cluster-strip i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.graph-segment {
+  flex-wrap: wrap;
+}
+.research-tabs {
+  margin-bottom: 12px;
+}
+.research-tabs button {
+  flex: 1;
+}
+.investigation {
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  padding: 4px 0;
+}
+.library .investigation {
+  padding: 10px 14px;
+}
+.investigation :is(input:not([type='checkbox']), select, textarea),
+.investigation button {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 5px 7px;
+  background: var(--paper);
+  font-size: 12px;
+  max-width: 100%;
+  color: inherit;
+}
+.investigation :is(input:not([type='checkbox']), textarea) {
+  width: 100%;
+  margin: 5px 0;
+  resize: vertical;
+}
+.investigation select {
+  flex: 1;
+  min-width: 0;
+}
+.investigation button:hover,
+.research-anchor,
+.research-history strong {
+  color: var(--brand);
+  background: var(--soft);
+}
+.investigation button.primary {
+  background: var(--brand);
+  color: white;
+  width: 100%;
+}
+.investigation button:disabled {
+  opacity: 0.52;
+}
+.research-anchor,
+.research-history strong {
+  display: block;
+  border-radius: 6px;
+  padding: 7px 9px;
+  margin-bottom: 8px;
+}
+.research-history {
+  max-height: 45vh;
+  overflow: auto;
+  margin: 8px 0;
+  scrollbar-width: thin;
+}
+.research-history article {
+  padding-bottom: 12px;
+}
+.research-text {
+  white-space: pre-wrap;
+  padding: 8px 0;
+  line-height: 1.75;
+}
+.investigation summary {
+  padding: 7px 0;
+  cursor: pointer;
+  color: var(--muted);
+}
+.investigation a,
+.source-row {
+  color: var(--brand);
+}
+.source-row {
+  display: block;
+  margin: 3px 0;
+  font-size: 12px;
+}
+.graph-map .graph-toolbar {
+  gap: 5px;
+}
+.graph-inspector {
+  max-height: calc(clamp(330px, 58vh, 740px) + 190px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+@media (max-width: 820px) {
+  .graph-inspector {
+    max-height: none;
+  }
+  .graph-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .graph-segment select {
+    max-width: 120px;
+  }
+}

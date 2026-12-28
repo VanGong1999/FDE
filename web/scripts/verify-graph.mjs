@@ -56,3 +56,60 @@ console.log({
   edges: ids.size,
   communities: graph.communities.length,
 })
+
+const { augment, independent, investigate, pageRank, partitionGraph } = await import(
+  '../src/guide/research.ts'
+)
+const topics = read('topics.json')
+assert.equal(topics.topics.length, graph.communities.length)
+for (const n of graph.nodes.filter((n) => n.path)) {
+  assert.match(n.date, /^\d{4}-\d{2}-\d{2}$/)
+  assert.ok(n.history.some((h) => h.date === n.date))
+}
+for (const c of graph.communities.filter((c) => c.summary)) {
+  assert.ok(c.sources.every((id) => c.members.includes(id)))
+  assert.ok(c.summary.length >= 30)
+}
+const sample = ['a', 'b', 'c'].map((id) => ({ id, path: id, name: id, kind: 'article' }))
+const relationships = [
+  { id: '1', source: 'a', target: 'b', label: '替代', kind: 'personal', evidence: '更新' },
+  { id: '2', source: 'b', target: 'c', kind: 'personal', label: '反驳', evidence: '分歧' },
+]
+const frame = {
+  date: '2026-12-27',
+  ids: ['a', 'b', 'c'],
+  selection: ['a', 'c'],
+  edges: ['1', '2'],
+  anchor: 'test',
+  url: '?view=graph',
+}
+const run = (q) => investigate(q, frame, sample, relationships, [])
+assert.deepEqual(run('最短路径').commands.at(-1).ids, ['a', 'b', 'c'])
+assert.match(run('演化').answer, /反驳/)
+assert.ok(pageRank(frame.ids, relationships).get('b') > pageRank(frame.ids, relationships).get('a'))
+assert.equal(partitionGraph(sample, relationships).size, 3)
+assert.equal(independent([...sample, ...sample]).length, 3)
+assert.equal(
+  investigate(
+    '结晶',
+    { ...frame, ids: ['a', 'b'], selection: [] },
+    sample.slice(0, 2),
+    relationships.slice(0, 1),
+    [],
+  ).draft,
+  undefined,
+)
+const result = run('生成结晶')
+assert.equal(result.draft.sources.length, 3)
+const local = augment(
+  { nodes: sample, edges: [], communities: [] },
+  [result.draft],
+  [{ id: 'thread:test', title: 'test', turns: [result] }],
+)
+assert.ok(local.nodes.some((n) => n.is_crystal))
+assert.equal(local.edges.filter((e) => e.source === result.draft.id).length, 3)
+console.log(
+  'Offline investigation checks passed · ' +
+    topics.topics.filter((c) => c.summary).length +
+    ' local summaries',
+)

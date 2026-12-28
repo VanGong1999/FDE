@@ -1,5 +1,10 @@
 export const nodeLabels = {
   group: '分区',
+  memory: '笔记',
+  crystal: '结晶',
+  report: '报告',
+  blog: '博客',
+  thread: '会话',
   concept: '概念',
   article: '文章',
   exercise: '面试',
@@ -26,6 +31,10 @@ export interface GraphNode {
   section?: string
   aliases?: string[]
   sourceUrl?: string
+  date?: string
+  history?: { sha: string; date: string }[]
+  abstract?: string
+  is_crystal?: boolean
   navigation?: boolean
 }
 
@@ -35,11 +44,12 @@ export interface GraphEdge {
   target: string
   kind: keyof typeof edgeLabels
   evidence: string
+  date?: string
   label?: string
 }
 
 export interface KnowledgeGraph {
   nodes: GraphNode[]
   edges: GraphEdge[]
-  communities: { id: string; name: string; members: string[] }[]
+  communities: { id: string; name: string; members: string[]; summary?: string; sources?: string[] }[]
 }

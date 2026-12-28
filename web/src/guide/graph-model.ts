@@ -2,6 +2,11 @@ import type { GraphNode, GraphEdge } from '../types/graph'
 
 export const colors: Record<GraphNode['kind'], string> = {
   group: '#5075ad',
+  memory: '#338584',
+  crystal: '#c36816',
+  report: '#5568b3',
+  blog: '#486eac',
+  thread: '#8750ab',
   concept: '#9d622a',
   article: '#357887',
   exercise: '#795aae',
@@ -100,4 +105,8 @@ export function neighborhood(index: Map<string, GraphEdge[]>, start: string, dep
     frontier = next
   }
   return ids
+}
+
+export function tint(i: number) {
+  return 'hsl(' + ((i * 137.508 + 206) % 360) + ' 60% 48%)'
 }

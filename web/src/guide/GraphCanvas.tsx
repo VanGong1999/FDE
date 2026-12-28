@@ -1,9 +1,10 @@
+import { Lasso, type Selection } from './Orbit'
 import { useMemo, useRef, useState } from 'react'
 import ForceGraph2D, { type ForceGraphMethods } from 'react-force-graph-2d'
 import { Minus, Plus, Scan } from 'lucide-react'
 import type { GraphNode, GraphEdge } from '../types/graph'
 
-import { colors } from './graph-model'
+import { tint, colors } from './graph-model'
 type Point = GraphNode & { x?: number; y?: number; weight: number }
 type Line = GraphEdge & { highlighted: boolean; count?: number }
 
@@ -18,7 +19,11 @@ export default function GraphCanvas({
   onSelect,
   onEdge,
   dark,
-}: {
+  marked,
+  partition,
+  lasso,
+  finish,
+}: Selection & {
   overview: boolean
   pathIds?: string[]
   nodes: GraphNode[]
@@ -31,6 +36,7 @@ export default function GraphCanvas({
   onEdge: (id: string) => void
 }) {
   const [hover, setHover] = useState<string>()
+  const drawn = useRef<{ x: number; y: number; w: number }[]>([])
   const graph = useRef<ForceGraphMethods<Point, Line>>(undefined)
   const data = useMemo(() => {
     const degree = new Map<string, number>()
@@ -56,7 +62,7 @@ export default function GraphCanvas({
       links: edges.map((edge) => ({ ...edge })),
     }
   }, [nodes, edges, pathIds, overview, width])
-  const fit = () => graph.current?.zoomToFit(220, width < 550 ? 47 : 86)
+  const fit = () => graph.current?.zoomToFit(220, width < 550 ? 37 : 65)
   const radius = (node: Point) =>
     Math.min(11, (node.kind === 'group' ? 6 : 4) + Math.sqrt(node.weight) * 0.72)
   return (
@@ -70,13 +76,16 @@ export default function GraphCanvas({
           nodeLabel={() => ''}
           enableNodeDrag={!overview && !pathIds}
           linkLabel={() => ''}
+          onRenderFramePre={() => {
+            drawn.current = []
+          }}
           nodeCanvasObject={(node, ctx, scale) => {
             const { x = 0, y = 0 } = node
             const r = radius(node)
-            const active = node.id === selected || node.id === hover
+            const active = marked.has(node.id) || node.id === selected || node.id === hover
             ctx.beginPath()
             ctx.arc(x, y, r, 0, 2 * Math.PI)
-            ctx.fillStyle = colors[node.kind]
+            ctx.fillStyle = partition.has(node.id) ? tint(partition.get(node.id)!) : colors[node.kind]
             ctx.fill()
             if (active) {
               ctx.beginPath()
@@ -86,8 +95,10 @@ export default function GraphCanvas({
               ctx.stroke()
             }
             if (
-              active ||
+              (active && marked.size < 12) ||
+              node.id === hover ||
               overview ||
+              (nodes.length <= 65 && node.weight >= 9 && scale > 0.35) ||
               pathIds ||
               (nodes.length <= 22 && scale >= 0.65) ||
               scale >= 1.65 ||
@@ -95,9 +106,18 @@ export default function GraphCanvas({
             ) {
               const font = 11 / scale
               ctx.font = `500 ${font}px system-ui`
-              const length = overview ? (width < 550 ? 8 : 13) : 20
+              const length = width < 550 ? 8 : overview ? 13 : 18
               const label = node.name.length > length ? node.name.slice(0, length - 1) + '…' : node.name
               const textWidth = ctx.measureText(label).width
+              const point = { x: x * scale, y: (y + r) * scale, w: textWidth * scale }
+              if (
+                !active &&
+                drawn.current.some(
+                  (p) => Math.abs(point.y - p.y) < 21 && Math.abs(point.x - p.x) < (p.w + point.w) / 2 + 10,
+                )
+              )
+                return
+              drawn.current.push(point)
               ctx.fillStyle = dark ? '#182231eb' : '#ffffffeb'
               ctx.fillRect(
                 x - textWidth / 2 - 3 / scale,
@@ -141,6 +161,12 @@ export default function GraphCanvas({
           onEngineStop={fit}
           warmupTicks={35}
           cooldownTicks={65}
+        />
+      )}
+      {lasso && (
+        <Lasso
+          points={() => data.nodes.map((n) => [n.id, graph.current!.graph2ScreenCoords(n.x || 0, n.y || 0)])}
+          finish={finish}
         />
       )}
       <div className="map-controls" aria-label="图谱缩放">

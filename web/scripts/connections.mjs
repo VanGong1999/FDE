@@ -1,5 +1,7 @@
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
 import path from 'node:path'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import { unified } from 'unified'
 import remarkParse from 'remark-parse'
 import remarkGfm from 'remark-gfm'
@@ -113,6 +115,12 @@ export async function writeConnections(root, library, corpus) {
   for (const page of documents.values()) {
     if (page.path.includes('中文全集')) continue
     const raw = corpus.get(page.path)
+    page.abstract = raw
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .split('\n')
+      .map((x) => x.trim())
+      .find((x) => x.length > 28 && !/^[#|!<>[-]/.test(x) && !x.includes('原文链接'))
+      ?.slice(0, 220)
     const ast = parser.parse(raw)
     const lines = raw.split('\n')
     const headings = []
@@ -194,8 +202,52 @@ export async function writeConnections(root, library, corpus) {
       return { id: ids[0], name: documents.get(ids[0]).name, members: ids }
     })
     .sort((a, b) => b.members.length - a.members.length)
+  // Preserve actual repository history, including multiple revisions on the same day.
+  const log = execFileSync(
+    'git',
+    ['-c', 'core.quotePath=false', 'log', '--format=@%H %as', '--name-only', '--', 'docs', 'templates'],
+    { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 },
+  )
+  let revision
+  for (const line of log.split('\n')) {
+    if (line.startsWith('@')) {
+      const [sha, date] = line.slice(1).split(' ')
+      revision = { sha, date }
+    } else if (documents.has(line)) {
+      const doc = documents.get(line)
+      ;(doc.history ??= []).push(revision)
+      doc.date = revision.date
+    }
+  }
+  const notes = JSON.parse(await readFile(new URL('./community-notes.json', import.meta.url), 'utf8'))
+  for (const c of communities) {
+    const note = notes[c.id]
+    if (
+      note &&
+      note.sources.every(
+        (id, i) =>
+          c.members.includes(id) &&
+          note.hashes?.[i] === createHash('sha256').update(corpus.get(id)).digest('hex'),
+      )
+    ) {
+      c.summary = note.summary
+      c.sources = note.sources
+    }
+  }
   const out = path.join(root, 'web/public')
   await mkdir(out, { recursive: true })
+  await writeFile(
+    path.join(out, 'topics.json'),
+    JSON.stringify({
+      topics: communities.map(({ id, name, summary, members }) => ({
+        id,
+        name,
+        summary,
+        count: members.length,
+      })),
+      entities: nodes.filter((n) => n.kind === 'concept'),
+    }),
+  )
   await writeFile(path.join(out, 'connections.json'), JSON.stringify({ nodes, edges, communities }))
   console.log(
     `Knowledge graph: ${nodes.length} nodes, ${edges.length} edges, ${communities.length} communities`,

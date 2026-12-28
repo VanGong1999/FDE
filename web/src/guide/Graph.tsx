@@ -1,3 +1,16 @@
+import Orbit from './Orbit'
+import Investigation from './Investigation'
+import { Editor } from './Artifacts'
+import {
+  augment,
+  partitionGraph,
+  read,
+  filesKey,
+  threadsKey,
+  type Thread,
+  type Artifact,
+  type Turn,
+} from './research'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
@@ -17,7 +30,7 @@ import { link, repo, shelf, useStudy } from './data'
 import { Save } from './Resources'
 import GraphCanvas from './GraphCanvas'
 import { edgeLabels, nodeLabels, type GraphEdge, type GraphNode, type KnowledgeGraph } from '../types/graph'
-import { colors, indexEdges, neighbor, neighborhood, searchNodes, shortestPath } from './graph-model'
+import { tint, colors, indexEdges, neighbor, neighborhood, searchNodes, shortestPath } from './graph-model'
 import './graph.css'
 
 const limit = 65
@@ -77,14 +90,64 @@ export default function Graph() {
   return <Explorer data={data} />
 }
 
-function Explorer({ data }: { data: KnowledgeGraph }) {
+function Explorer({ data: base }: { data: KnowledgeGraph }) {
   const [params, update] = useSearchParams()
   const selected = params.get('node') || ''
   const target = params.get('target') || ''
   const community = params.get('community') || ''
   const depth = params.get('depth') === '2' ? 2 : 1
   const ordered = params.get('directed') === '1'
-  const mode = params.get('mode') || 'sections'
+  const mode = params.get('mode') || 'hubs'
+  const [files, setFiles] = useState(() => read<Artifact>(filesKey))
+  const [threads, setThreads] = useState(() => read<Thread>(threadsKey))
+  const [thread, choose] = useState('')
+  const chat = params.has('chat')
+  function openChat(enabled: boolean) {
+    const next = new URLSearchParams(params)
+    if (enabled) next.set('chat', '1')
+    else next.delete('chat')
+    update(next, { replace: true })
+  }
+  const [lasso, draw] = useState(false)
+  const [multi, toggle] = useState(false)
+  const [selection, select] = useState<string[]>([])
+  const [lit, highlight] = useState<string[]>([])
+  const [replay, restore] = useState<Turn>()
+  const spatial = params.has('orbit')
+  const computed = params.has('compute')
+  const until = params.get('until') || ''
+  const all = useMemo(() => augment(base, files, threads), [base, files, threads])
+  const dates = useMemo(
+    () => [...new Set(all.nodes.map((n) => n.date).filter((d): d is string => !!d))].sort(),
+    [all],
+  )
+  const data = useMemo(() => {
+    if (!until) return all
+    const ids = new Set(all.nodes.filter((n) => n.date && n.date <= until).map((n) => n.id))
+    for (const e of all.edges)
+      if (ids.has(e.source) && e.kind === 'mentions') ids.add(e.target)
+      else if (ids.has(e.target) && e.kind === 'contains') ids.add(e.source)
+    return {
+      nodes: all.nodes.filter((n) => ids.has(n.id)),
+      edges: all.edges.filter((e) => ids.has(e.source) && ids.has(e.target)),
+      communities: all.communities
+        .map((c) => ({ ...c, members: c.members.filter((id) => ids.has(id)) }))
+        .filter((c) => c.members.length),
+    }
+  }, [all, until])
+  const file = files.find((a) => a.id === selected)
+  function save(a: Artifact) {
+    const next = [a, ...files.filter((f) => f.id !== a.id)]
+    if (storeLocal(filesKey, next)) {
+      setFiles(next)
+      setNotice('已保存到本浏览器的知识目录。')
+    } else setNotice('保存失败，请检查浏览器存储空间。')
+  }
+  function record(next: Thread[]) {
+    if (!storeLocal(threadsKey, next)) setNotice('存储空间不足，请导出当前调查。')
+    setThreads(next)
+  }
+  const Canvas = spatial ? Orbit : GraphCanvas
   const [query, setQuery] = useState('')
   const [type, setType] = useState('')
   const [queryOpen, setQueryOpen] = useState(false)
@@ -99,6 +162,8 @@ function Explorer({ data }: { data: KnowledgeGraph }) {
   const setKinds = (next: GraphEdge['kind'][]) => {
     const updated = new URLSearchParams(params)
     updated.set('rel', next.join(','))
+    restore(undefined)
+    finish([])
     update(updated)
   }
   const [personal, setPersonal] = useState(() => readLocal<GraphEdge[]>('fde-graph-links-v1', []))
@@ -119,12 +184,21 @@ function Explorer({ data }: { data: KnowledgeGraph }) {
 
   const nodes = useMemo(() => new Map(data.nodes.map((n) => [n.id, n])), [data])
   const edges = useMemo(
-    () => [...data.edges, ...personal.filter((e) => nodes.get(e.source)?.path && nodes.get(e.target)?.path)],
-    [data, personal, nodes],
+    () => [
+      ...data.edges,
+      ...personal.filter(
+        (e) => nodes.has(e.source) && nodes.has(e.target) && (!until || !e.date || e.date <= until),
+      ),
+    ],
+    [data, personal, nodes, until],
   )
   const active = useMemo(() => edges.filter((e) => kinds.includes(e.kind)), [edges, kinds])
   const adjacency = useMemo(() => indexEdges(active), [active])
   const allAdjacency = useMemo(() => indexEdges(edges), [edges])
+  const partition = useMemo(
+    () => (computed ? partitionGraph(data.nodes, active) : new Map<string, number>()),
+    [computed, data, active],
+  )
   const node = nodes.get(selected)
   const endpoint = nodes.get(target)
   const cluster = data.communities.find((c) => c.id === community)
@@ -155,9 +229,19 @@ function Explorer({ data }: { data: KnowledgeGraph }) {
 
   const view = useMemo(() => {
     const overview = !node && !cluster
-    const overviewNodes = data.nodes.filter((n) =>
-      mode === 'concepts' ? n.kind === 'concept' : n.kind === 'group',
-    )
+    const overviewNodes =
+      mode === 'hubs' || mode === 'all'
+        ? data.nodes
+            .filter(
+              (n) => mode === 'all' || (n.kind !== 'group' && !n.navigation && !n.id.startsWith('thread:')),
+            )
+            .sort(
+              (a, b) =>
+                Number(!!b.is_crystal) - Number(!!a.is_crystal) ||
+                (adjacency.get(b.id)?.length || 0) - (adjacency.get(a.id)?.length || 0),
+            )
+            .slice(0, mode === 'all' ? undefined : 60)
+        : data.nodes.filter((n) => (mode === 'concepts' ? n.kind === 'concept' : n.kind === 'group'))
     const visible = path
       ? new Set(path.nodes)
       : node
@@ -170,12 +254,16 @@ function Explorer({ data }: { data: KnowledgeGraph }) {
                 .map((n) => n.id),
             ])
           : neighborhood(adjacency, node.id, depth, limit)
-        : new Set(cluster ? cluster.members.slice(0, limit) : overviewNodes.map((n) => n.id))
+        : new Set(cluster ? cluster.members : overviewNodes.map((n) => n.id))
+    if (replay) {
+      visible.clear()
+      replay.frame.ids.forEach((id) => visible.add(id))
+    }
     const highlighted = new Set(path?.edges.map((e) => e.id))
     const lines: (GraphEdge & { highlighted: boolean; count?: number })[] = active
       .filter((e) => visible.has(e.source) && visible.has(e.target))
       .map((e) => ({ ...e, highlighted: highlighted.has(e.id) }))
-    if (overview) {
+    if (overview && (mode === 'sections' || mode === 'concepts')) {
       const aggregated = new Map<string, GraphEdge & { count: number; highlighted: boolean }>()
       if (mode === 'sections' && kinds.includes('reference')) {
         for (const edge of data.edges) {
@@ -227,13 +315,95 @@ function Explorer({ data }: { data: KnowledgeGraph }) {
         lines.push(...[...aggregated.values()].filter((e) => e.count >= 3))
       }
     }
-    return { nodes: data.nodes.filter((n) => visible.has(n.id)), lines }
-  }, [node, cluster, path, mode, depth, adjacency, nodes, active, data, kinds])
+    const shown = data.nodes.filter((n) => visible.has(n.id))
+    if (replay) {
+      const keep = new Set(replay.frame.edges)
+      return { nodes: shown, lines: lines.filter((e) => keep.has(e.id)) }
+    }
+    return { nodes: shown, lines }
+  }, [node, cluster, path, mode, depth, adjacency, nodes, active, data, kinds, replay])
+  const visibleIds = useMemo(() => new Set(view.nodes.map((n) => n.id)), [view.nodes])
+  const chosen = useMemo(
+    () =>
+      selection.length
+        ? selection.filter((id) => visibleIds.has(id))
+        : multi || lasso
+          ? []
+          : path
+            ? [selected, target]
+            : node
+              ? [node.id]
+              : cluster
+                ? cluster.members
+                : [],
+    [selection, visibleIds, multi, lasso, path, selected, target, node, cluster],
+  )
+  const marked = useMemo(() => new Set(lit.length ? lit : chosen), [lit, chosen])
+  const rendered = useMemo(
+    () =>
+      lit.length
+        ? view.lines.map((e) => ({
+            ...e,
+            highlighted:
+              e.highlighted ||
+              (lit.length > 1 && lit.length < 16 && marked.has(e.source) && marked.has(e.target)),
+          }))
+        : view.lines,
+    [view.lines, lit, marked],
+  )
+  const summary = cluster?.sources?.every(
+    (id) => visibleIds.has(id) && (!selection.length || chosen.includes(id)),
+  )
+    ? cluster.summary
+    : undefined
+  const frame = {
+    summary,
+    summaryIds: summary ? cluster?.sources : undefined,
+    url: '?' + params.toString(),
+    ids: [...visibleIds],
+    selection: chosen,
+    anchor: cluster?.name || node?.name || '',
+    edges: view.lines.map((e) => e.id),
+    date: '',
+  }
+  function show(turn: Turn, step: number, back: boolean) {
+    if (back && turn.frame.ids.some((id) => !all.nodes.some((n) => n.id === id)))
+      setNotice('当前库缺少部分节点，仅回放可匹配的记录。')
+    if (back) {
+      const original = new URLSearchParams(turn.frame.url)
+      const safe = new URLSearchParams({ view: 'graph', chat: '1' })
+      for (const key of [
+        'node',
+        'target',
+        'community',
+        'mode',
+        'compute',
+        'orbit',
+        'depth',
+        'directed',
+        'rel',
+        'until',
+      ])
+        if (original.has(key)) safe.set(key, original.get(key)!)
+      update(safe)
+      restore(turn)
+      select(turn.frame.selection)
+    }
+    highlight(turn.commands[step].ids)
+  }
+  function finish(ids: string[]) {
+    select(ids)
+    highlight([])
+    draw(false)
+  }
   const edge = view.lines.find((e) => e.id === activeEdge) || edges.find((e) => e.id === activeEdge)
   const visibleNodes = expanded ? view.nodes : view.nodes.slice(0, 14)
   const byName = (id: string) => nodes.get(id)?.name || id
 
   function set(values: Record<string, string>) {
+    restore(undefined)
+    finish([])
+    toggle(false)
     const next = new URLSearchParams(params)
     for (const [key, value] of Object.entries(values)) {
       if (value) next.set(key, value)
@@ -249,7 +419,13 @@ function Explorer({ data }: { data: KnowledgeGraph }) {
     setRelating(false)
   }
   function pick(id: string, extend = false) {
-    if (picking || (extend && node && node.id !== id)) {
+    if (!picking && (extend || multi)) {
+      const prior = cluster && !selection.length ? [] : chosen
+      toggle(true)
+      finish(prior.includes(id) ? prior.filter((v) => v !== id) : [...prior, id])
+      return
+    }
+    if (picking) {
       set({ target: id })
       setPicking(false)
       setQueryOpen(false)
@@ -259,7 +435,7 @@ function Explorer({ data }: { data: KnowledgeGraph }) {
   }
   function saveLink(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!node?.path || !endpoint?.path || node.id === endpoint.id) return
+    if (!node || !endpoint || node.id === endpoint.id) return
     const fields = new FormData(event.currentTarget)
     const label = String(fields.get('relation')).trim()
     const reason = String(fields.get('reason')).trim()
@@ -267,7 +443,15 @@ function Explorer({ data }: { data: KnowledgeGraph }) {
     const id = JSON.stringify([node.id, endpoint.id, 'personal', label.toLowerCase()])
     const next = [
       ...personal.filter((e) => e.id !== id),
-      { id, source: node.id, target: endpoint.id, kind: 'personal' as const, label, evidence: reason },
+      {
+        id,
+        source: node.id,
+        target: endpoint.id,
+        kind: 'personal' as const,
+        date: new Date().toISOString().slice(0, 10),
+        label,
+        evidence: reason,
+      },
     ]
     if (!storeLocal('fde-graph-links-v1', next)) {
       setNotice('当前浏览器无法保存连线。')
@@ -285,7 +469,7 @@ function Explorer({ data }: { data: KnowledgeGraph }) {
       version: 1,
       url: location.href,
       filters: kinds,
-      selection: [selected, target].filter(Boolean),
+      selection: chosen,
       nodes: data.nodes.filter((n) => ids.has(n.id)),
       edges: path ? path.edges : view.lines.filter((e) => ids.has(e.source) && ids.has(e.target)),
       exportedAt: new Date().toISOString(),
@@ -314,7 +498,16 @@ function Explorer({ data }: { data: KnowledgeGraph }) {
         <button
           className="graph-button"
           onClick={() => {
-            set({ node: '', target: '', community: '', depth: '', mode: '' })
+            set({
+              node: '',
+              target: '',
+              community: '',
+              depth: '',
+              mode: '',
+              compute: '',
+              orbit: '',
+              until: '',
+            })
             setActiveEdge('')
             setPicking(false)
             setQueryOpen(false)
@@ -404,6 +597,20 @@ function Explorer({ data }: { data: KnowledgeGraph }) {
           <div className="graph-toolbar">
             <div className="graph-segment">
               <button
+                aria-pressed={!node && !cluster && mode === 'hubs'}
+                onClick={() => set({ node: '', community: '', target: '', mode: 'hubs' })}
+              >
+                核心
+              </button>
+              <button
+                aria-pressed={!node && !cluster && mode === 'all'}
+                onClick={() =>
+                  set({ node: '', community: '', target: '', mode: 'all', orbit: '1', compute: '1' })
+                }
+              >
+                全图
+              </button>
+              <button
                 aria-pressed={!node && !cluster && mode === 'sections'}
                 onClick={() => {
                   set({ node: '', target: '', community: '', mode: 'sections' })
@@ -447,17 +654,101 @@ function Explorer({ data }: { data: KnowledgeGraph }) {
               </div>
             )}
           </div>
+          <div className="graph-toolbar">
+            <div className="graph-segment">
+              <button aria-pressed={computed} onClick={() => set({ compute: computed ? '' : '1' })}>
+                {computed ? '社群着色' : '计算社群'}
+              </button>
+              <button aria-pressed={spatial} onClick={() => set({ orbit: spatial ? '' : '1' })}>
+                3D
+              </button>
+              <button
+                aria-pressed={multi}
+                onClick={() => {
+                  if (!multi) finish(node ? [node.id] : [])
+                  toggle(!multi)
+                }}
+              >
+                多选
+              </button>
+              <button aria-pressed={lasso} onClick={() => draw(!lasso)}>
+                套索
+              </button>
+              {chosen.length > 0 &&
+                (selection.length || multi ? (
+                  <button
+                    onClick={() => {
+                      finish([])
+                      toggle(false)
+                      restore(undefined)
+                    }}
+                  >
+                    已选 {chosen.length} ×
+                  </button>
+                ) : (
+                  <small>已选 {chosen.length}</small>
+                ))}
+              {chosen.length === 2 && (
+                <button
+                  onClick={() => {
+                    set({ node: chosen[0], target: chosen[1], community: '', chat: '' })
+                  }}
+                >
+                  连接 / 路径
+                </button>
+              )}
+            </div>
+            <label className="research-date" title="截至所选日期已入库的文档，展示当前引用关系">
+              入库至{' '}
+              <input
+                aria-label="入库时间轴"
+                type="range"
+                min="0"
+                max={dates.length - 1}
+                value={until ? dates.indexOf(until) : dates.length - 1}
+                onChange={(e) =>
+                  set({ until: dates[+e.target.value] === dates.at(-1) ? '' : dates[+e.target.value] })
+                }
+              />
+              {until || dates.at(-1)}
+            </label>
+          </div>
+          {computed && (
+            <div className="cluster-strip">
+              {[...new Set(view.nodes.map((n) => partition.get(n.id)))].map((i) =>
+                i === undefined ? null : (
+                  <button
+                    key={i}
+                    onClick={() => {
+                      finish(view.nodes.filter((n) => partition.get(n.id) === i).map((n) => n.id))
+                      openChat(true)
+                    }}
+                  >
+                    <i style={{ background: tint(i) }} />
+                    社群 {i + 1}
+                  </button>
+                ),
+              )}
+            </div>
+          )}
           <div ref={canvas} className="graph-canvas">
-            <GraphCanvas
+            <Canvas
+              marked={marked}
+              partition={partition}
+              lasso={lasso}
+              finish={finish}
               nodes={view.nodes}
-              overview={!node && !cluster}
+              overview={!node && !cluster && (mode === 'sections' || mode === 'concepts')}
               pathIds={path?.nodes}
-              edges={view.lines}
+              edges={rendered}
               selected={selected}
               dark={dark}
               {...size}
               onSelect={pick}
-              onEdge={(id) => setActiveEdge(id)}
+              onEdge={(id: string) => {
+                setActiveEdge(id)
+                openChat(false)
+              }}
             />
           </div>
           <div className="graph-status">
@@ -468,8 +759,10 @@ function Explorer({ data }: { data: KnowledgeGraph }) {
               {cluster
                 ? `社群共 ${cluster.members.length} 篇`
                 : node
-                  ? '点连线查证据 · ⌘/Ctrl 点击选终点'
-                  : '选择节点展开'}
+                  ? '⌘/Ctrl 多选 · 点击关系查看证据'
+                  : spatial
+                    ? '拖动旋转 · 高度表示连接度'
+                    : '选择节点展开'}
             </span>
           </div>
           <details className="graph-node-list">
@@ -491,303 +784,424 @@ function Explorer({ data }: { data: KnowledgeGraph }) {
         </div>
 
         <aside className="graph-inspector" aria-label="图谱详情">
-          {node ? (
-            <>
-              <div className="graph-caption">
-                <Dot node={node} />
-                {nodeLabels[node.kind]}
-                {node.group && node.kind !== 'group' && ' · ' + byName('group:' + node.group)}
-              </div>
-              <h3>{node.name}</h3>
-              {node.aliases && <p>{node.aliases.slice(1).join(' · ')}</p>}
-              <div className="graph-actions">
-                {node.path && (
-                  <>
-                    <Link className="graph-button" to={link(node.path)}>
-                      <BookOpen size={15} />
-                      阅读正文
-                    </Link>
-                    <Save path={node.path} />
-                  </>
-                )}
-                {node.kind === 'group' && (
-                  <Link className="graph-button" to={shelf(node.group!)}>
-                    浏览目录
-                    <ArrowUpRight size={14} />
-                  </Link>
-                )}
-                <button
-                  className="graph-button"
-                  onClick={() => {
-                    setPicking(true)
-                    setQuery('')
-                    setType('')
-                    setQueryOpen(true)
-                    input.current?.focus()
-                  }}
-                >
-                  <GitFork size={15} />
-                  查找路径
-                </button>
-              </div>
-              {node.path && (
-                <div className="graph-source">
-                  <a
-                    href={repo + '/commits/main/' + node.path.split('/').map(encodeURIComponent).join('/')}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    修订记录 ↗
-                  </a>
-                  {node.sourceUrl && (
-                    <a href={node.sourceUrl} target="_blank" rel="noreferrer">
-                      官方原文 ↗
-                    </a>
-                  )}
-                </div>
-              )}
-            </>
-          ) : (
-            <>
-              <div className="graph-caption">
-                {cluster ? '引用社群' : mode === 'concepts' ? '概念总览' : '分区总览'}
-              </div>
-              <h3>{cluster?.name || '找到下一篇值得读的内容'}</h3>
-              <p>
-                {cluster
-                  ? `社群含 ${cluster.members.length} 篇内容，以引用连接度最高的文章命名。`
-                  : mode === 'concepts'
-                    ? '连线表示同一批文档的标题或小节提到两个概念。'
-                    : '连线表示分区之间的正文引用。点击分区或搜索一个概念，展开对应节点。'}
-              </p>
-            </>
-          )}
-          {selected && !node && <p role="status">该节点可能已改名或移除，请重新搜索。</p>}
-          {endpoint && node && (
-            <section className="graph-sub">
-              <div className="graph-caption">
-                到 {endpoint.name}
-                <button
-                  title="清除路径"
-                  onClick={() => {
-                    set({ target: '' })
-                    setRelating(false)
-                    setActiveEdge('')
-                  }}
-                >
-                  <X size={15} />
-                </button>
-              </div>
-              <label className="graph-check">
-                <input
-                  type="checkbox"
-                  checked={ordered}
-                  onChange={(e) => set({ directed: e.target.checked ? '1' : '' })}
-                />
-                仅沿连线方向
-              </label>
-              <p className="graph-hint">路径基于已启用的正文与概念关系，跳过分区收录边。</p>
-              {path ? (
-                <ol className="graph-path">
-                  {path.nodes.map((id, i) => (
-                    <li key={id}>
-                      <button onClick={() => focus(id)}>{byName(id)}</button>
-                      {path.edges[i] && (
-                        <button className="path-edge" onClick={() => setActiveEdge(path.edges[i].id)}>
-                          <ArrowDown size={12} />
-                          {path.edges[i].label || edgeLabels[path.edges[i].kind]}
-                          {path.edges[i].source !== id ? '（逆向）' : ''}
-                        </button>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <p>当前关系筛选下没有可达路径。</p>
-              )}
-              {node.path && endpoint.path && node.id !== endpoint.id && (
-                <button className="graph-button" onClick={() => setRelating(!relating)}>
-                  添加个人连线
-                </button>
-              )}
-              {relating && (
-                <form className="graph-link-form" onSubmit={saveLink}>
-                  <label>
-                    关系名称
-                    <input name="relation" required maxLength={40} placeholder="例如：给出实现示例" />
-                  </label>
-                  <label>
-                    连接理由
-                    <textarea name="reason" required maxLength={360} />
-                  </label>
-                  <button className="graph-button" type="submit">
-                    保存到本浏览器
-                  </button>
-                </form>
-              )}
-            </section>
-          )}
-          {edge && (
-            <section className="graph-sub">
-              <div className="graph-caption">
-                {edge.label || edgeLabels[edge.kind]}
-                <button title="关闭关系详情" onClick={() => setActiveEdge('')}>
-                  <X size={15} />
-                </button>
-              </div>
-              <p>
-                {byName(edge.source)} {'count' in edge && edge.count ? '↔' : '→'} {byName(edge.target)}
-              </p>
-              <p>
-                {'count' in edge && edge.count
-                  ? mode === 'concepts'
-                    ? edge.count + ' 篇共同提及的文档'
-                    : edge.count + ' 条跨分区正文引用'
-                  : edge.evidence}
-              </p>
-              {nodes.get(edge.source)?.path && (
-                <div className="graph-source">
-                  <Link to={link(edge.source)}>打开来源</Link>
-                  {/^第 (\d+) 行/.test(edge.evidence) && (
-                    <a
-                      target="_blank"
-                      rel="noreferrer"
-                      href={
-                        repo +
-                        '/blob/main/' +
-                        edge.source.split('/').map(encodeURIComponent).join('/') +
-                        '#L' +
-                        edge.evidence.match(/^第 (\d+) 行/)?.[1]
-                      }
-                    >
-                      定位原文行号 ↗
-                    </a>
-                  )}
-                </div>
-              )}
-              {edge.kind === 'personal' && (
-                <button
-                  className="graph-button"
-                  onClick={() => {
-                    const next = personal.filter((e) => e.id !== edge.id)
-                    if (!storeLocal('fde-graph-links-v1', next)) {
-                      setNotice('无法更新浏览器内的连线。')
-                      return
-                    }
-                    setPersonal(next)
-                    setActiveEdge('')
-                  }}
-                >
-                  删除个人连线
-                </button>
-              )}
-            </section>
-          )}
-          <details className="graph-sub" open={!node}>
-            <summary>关系筛选</summary>
-            <div className="graph-filters">
-              {Object.entries(edgeLabels).map(([key, label]) => {
-                const kind = key as GraphEdge['kind']
-                return (
-                  <label className="graph-check" key={key}>
-                    <input
-                      type="checkbox"
-                      checked={kinds.includes(kind)}
-                      onChange={(e) =>
-                        setKinds(e.target.checked ? [...kinds, kind] : kinds.filter((k) => k !== kind))
-                      }
-                    />
-                    {label}
-                  </label>
-                )
-              })}
-            </div>
-          </details>
-          <section className="graph-sub">
-            <div className="graph-caption">
-              {node
-                ? `直接关系 · ${entries.length} / ${allAdjacency.get(node.id)?.length || 0}`
-                : cluster
-                  ? '社群文档'
-                  : mode === 'concepts'
-                    ? '概念'
-                    : '知识分区'}
-            </div>
-            <div className="graph-links">
-              {node && node.kind !== 'group'
-                ? entries.map((e) => {
-                    const next = nodes.get(neighbor(e, node.id))!
-                    return (
-                      <div key={e.id}>
-                        <button onClick={() => pick(next.id)}>
-                          <Dot node={next} />
-                          {next.name}
-                        </button>
-                        <button
-                          className="graph-relation"
-                          title={e.evidence}
-                          onClick={() => setActiveEdge(e.id)}
-                        >
-                          {e.source === node.id ? '→' : '←'} {e.label || edgeLabels[e.kind]}
-                        </button>
-                      </div>
-                    )
-                  })
-                : (cluster
-                    ? cluster.members.map((id) => nodes.get(id)!)
-                    : node
-                      ? data.nodes.filter((n) => n.path && n.group === node.group)
-                      : view.nodes
-                  ).map((n) => (
-                    <div key={n.id}>
-                      <button onClick={() => pick(n.id)}>
-                        <Dot node={n} />
-                        {n.name}
-                      </button>
-                    </div>
-                  ))}
-            </div>
-          </section>
-          <details className="graph-sub">
-            <summary>探索记录</summary>
+          <div className="graph-segment research-tabs">
+            <button aria-pressed={!chat} onClick={() => openChat(false)}>
+              详情
+            </button>
+            <button aria-pressed={chat} onClick={() => openChat(true)}>
+              调查对话
+            </button>
+          </div>
+          {replay && (
             <button
               className="graph-button"
               onClick={() => {
-                const url = '?' + params.toString()
-                const next = [
-                  {
-                    url,
-                    at: new Date().toISOString(),
-                    name:
-                      [node?.name, endpoint?.name].filter(Boolean).join(' → ') || cluster?.name || '图谱总览',
-                  },
-                  ...sessions.filter((s) => s.url !== url),
-                ].slice(0, 16)
-                if (storeLocal('fde-graph-sessions-v1', next)) {
-                  setSessions(next)
-                  setNotice('已保存视图。')
-                } else setNotice('当前浏览器无法保存视图。')
+                restore(undefined)
+                finish([])
               }}
             >
-              <Bookmark size={14} />
-              保存当前视图
+              退出回放
             </button>
-            {sessions.map((s) => (
-              <Link
-                className="graph-session"
-                key={s.url}
-                to={s.url}
-                title={s.at}
-                onClick={() => setActiveEdge('')}
-              >
-                {s.name}
-              </Link>
-            ))}
-          </details>
+          )}
           {notice && (
             <p role="status" className="graph-notice">
               {notice}
             </p>
+          )}
+          {chat ? (
+            <Investigation
+              frame={frame}
+              nodes={view.nodes}
+              edges={view.lines}
+              threads={threads}
+              files={files}
+              save={save}
+              record={record}
+              active={thread}
+              choose={choose}
+              show={show}
+            />
+          ) : (
+            <>
+              {node ? (
+                <>
+                  <div className="graph-caption">
+                    <Dot node={node} />
+                    {nodeLabels[node.kind]}
+                    {node.group && node.kind !== 'group' && ' · ' + byName('group:' + node.group)}
+                  </div>
+                  {!file && <h3>{node.name}</h3>}
+                  {node.path && node.abstract && <p>{node.abstract}</p>}
+                  {file && <Editor key={file.id} existing file={file} save={save} />}
+                  {node.path && (
+                    <details className="graph-sub">
+                      <summary>记录个人笔记</summary>
+                      <Editor
+                        key={node.id}
+                        file={{
+                          kind: '笔记',
+                          body: '',
+                          id: '',
+                          title: node.name + ' · 笔记',
+                          date: node.date || '',
+                          sources: [node],
+                          anchor: node.name,
+                        }}
+                        save={(a) =>
+                          save({ ...a, id: 'local:' + crypto.randomUUID(), date: new Date().toISOString() })
+                        }
+                      />
+                    </details>
+                  )}
+                  {threads.some((t) => t.id === selected) && (
+                    <button
+                      className="graph-button"
+                      onClick={() => {
+                        choose(selected)
+                        openChat(true)
+                      }}
+                    >
+                      恢复调查
+                    </button>
+                  )}
+                  {node.history && (
+                    <details>
+                      <summary>
+                        {node.date} 入库 · {node.history.length} 个版本
+                      </summary>
+                      {node.history.map((h) => (
+                        <a
+                          key={h.sha}
+                          className="source-row"
+                          href={repo + '/commit/' + h.sha}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {h.date} · {h.sha.slice(0, 7)} ↗
+                        </a>
+                      ))}
+                    </details>
+                  )}
+                  {node.aliases && <p>{node.aliases.slice(1).join(' · ')}</p>}
+                  <div className="graph-actions">
+                    {node.path && (
+                      <>
+                        <Link className="graph-button" to={link(node.path)}>
+                          <BookOpen size={15} />
+                          阅读正文
+                        </Link>
+                        <Save path={node.path} />
+                      </>
+                    )}
+                    {node.kind === 'group' && (
+                      <Link className="graph-button" to={shelf(node.group!)}>
+                        浏览目录
+                        <ArrowUpRight size={14} />
+                      </Link>
+                    )}
+                    <button
+                      className="graph-button"
+                      onClick={() => {
+                        setPicking(true)
+                        setQuery('')
+                        setType('')
+                        setQueryOpen(true)
+                        input.current?.focus()
+                      }}
+                    >
+                      <GitFork size={15} />
+                      查找路径
+                    </button>
+                  </div>
+                  {node.path && (
+                    <div className="graph-source">
+                      <a
+                        href={
+                          repo + '/commits/main/' + node.path.split('/').map(encodeURIComponent).join('/')
+                        }
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        修订记录 ↗
+                      </a>
+                      {node.sourceUrl && (
+                        <a href={node.sourceUrl} target="_blank" rel="noreferrer">
+                          官方原文 ↗
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <>
+                  <div className="graph-caption">
+                    {cluster
+                      ? '引用社群'
+                      : mode === 'concepts'
+                        ? '概念总览'
+                        : mode === 'sections'
+                          ? '分区总览'
+                          : '关系网络'}
+                  </div>
+                  {summary && (
+                    <details open>
+                      <summary>本地模型导读 · Qwen3</summary>
+                      <p>{summary}</p>
+                      {cluster?.sources?.map((id) => (
+                        <Link key={id} className="source-row" to={link(id)}>
+                          {byName(id)}
+                        </Link>
+                      ))}
+                    </details>
+                  )}
+                  <h3>{cluster?.name || '找到下一篇值得读的内容'}</h3>
+                  <p>
+                    {cluster
+                      ? `社群含 ${cluster.members.length} 篇内容，以引用连接度最高的文章命名。`
+                      : mode === 'concepts'
+                        ? '连线表示同一批文档的标题或小节提到两个概念。'
+                        : mode === 'hubs' || mode === 'all'
+                          ? '节点大小表示连接度。圈选一组节点，打开调查对话查看来源和桥接关系。'
+                          : '连线表示分区之间的正文引用。点击分区或搜索一个概念，展开对应节点。'}
+                  </p>
+                </>
+              )}
+              {selected && !node && <p role="status">该节点可能已改名或移除，请重新搜索。</p>}
+              {endpoint && node && (
+                <section className="graph-sub">
+                  <div className="graph-caption">
+                    到 {endpoint.name}
+                    <button
+                      title="清除路径"
+                      onClick={() => {
+                        set({ target: '' })
+                        setRelating(false)
+                        setActiveEdge('')
+                      }}
+                    >
+                      <X size={15} />
+                    </button>
+                  </div>
+                  <label className="graph-check">
+                    <input
+                      type="checkbox"
+                      checked={ordered}
+                      onChange={(e) => set({ directed: e.target.checked ? '1' : '' })}
+                    />
+                    仅沿连线方向
+                  </label>
+                  <p className="graph-hint">路径基于已启用的正文与概念关系，跳过分区收录边。</p>
+                  {path ? (
+                    <ol className="graph-path">
+                      {path.nodes.map((id, i) => (
+                        <li key={id}>
+                          <button onClick={() => focus(id)}>{byName(id)}</button>
+                          {path.edges[i] && (
+                            <button className="path-edge" onClick={() => setActiveEdge(path.edges[i].id)}>
+                              <ArrowDown size={12} />
+                              {path.edges[i].label || edgeLabels[path.edges[i].kind]}
+                              {path.edges[i].source !== id ? '（逆向）' : ''}
+                            </button>
+                          )}
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <p>当前关系筛选下没有可达路径。</p>
+                  )}
+                  {node.id !== endpoint.id && (
+                    <button className="graph-button" onClick={() => setRelating(!relating)}>
+                      添加个人连线
+                    </button>
+                  )}
+                  {relating && (
+                    <form className="graph-link-form" onSubmit={saveLink}>
+                      <label>
+                        关系名称
+                        <input
+                          name="relation"
+                          list="evolves"
+                          required
+                          maxLength={40}
+                          placeholder="例如：给出实现示例"
+                        />
+                      </label>
+                      <label>
+                        <datalist id="evolves">
+                          {['替代', '补充', '佐证', '反驳'].map((v) => (
+                            <option key={v}>{v}</option>
+                          ))}
+                        </datalist>
+                        连接理由
+                        <textarea name="reason" required maxLength={360} />
+                      </label>
+                      <button className="graph-button" type="submit">
+                        保存到本浏览器
+                      </button>
+                    </form>
+                  )}
+                </section>
+              )}
+              {edge && (
+                <section className="graph-sub">
+                  <div className="graph-caption">
+                    {edge.label || edgeLabels[edge.kind]}
+                    <button title="关闭关系详情" onClick={() => setActiveEdge('')}>
+                      <X size={15} />
+                    </button>
+                  </div>
+                  <p>
+                    {byName(edge.source)} {'count' in edge && edge.count ? '↔' : '→'} {byName(edge.target)}
+                  </p>
+                  <p>
+                    {'count' in edge && edge.count
+                      ? mode === 'concepts'
+                        ? edge.count + ' 篇共同提及的文档'
+                        : edge.count + ' 条跨分区正文引用'
+                      : edge.evidence}
+                  </p>
+                  {nodes.get(edge.source)?.path && (
+                    <div className="graph-source">
+                      <Link to={link(edge.source)}>打开来源</Link>
+                      {/^第 (\d+) 行/.test(edge.evidence) && (
+                        <a
+                          target="_blank"
+                          rel="noreferrer"
+                          href={
+                            repo +
+                            '/blob/main/' +
+                            edge.source.split('/').map(encodeURIComponent).join('/') +
+                            '#L' +
+                            edge.evidence.match(/^第 (\d+) 行/)?.[1]
+                          }
+                        >
+                          定位原文行号 ↗
+                        </a>
+                      )}
+                    </div>
+                  )}
+                  {edge.kind === 'personal' && (
+                    <button
+                      className="graph-button"
+                      onClick={() => {
+                        const next = personal.filter((e) => e.id !== edge.id)
+                        if (!storeLocal('fde-graph-links-v1', next)) {
+                          setNotice('无法更新浏览器内的连线。')
+                          return
+                        }
+                        setPersonal(next)
+                        setActiveEdge('')
+                      }}
+                    >
+                      删除个人连线
+                    </button>
+                  )}
+                </section>
+              )}
+              <details className="graph-sub" open={!node}>
+                <summary>关系筛选</summary>
+                <div className="graph-filters">
+                  {Object.entries(edgeLabels).map(([key, label]) => {
+                    const kind = key as GraphEdge['kind']
+                    return (
+                      <label className="graph-check" key={key}>
+                        <input
+                          type="checkbox"
+                          checked={kinds.includes(kind)}
+                          onChange={(e) =>
+                            setKinds(e.target.checked ? [...kinds, kind] : kinds.filter((k) => k !== kind))
+                          }
+                        />
+                        {label}
+                      </label>
+                    )
+                  })}
+                </div>
+              </details>
+              <section className="graph-sub">
+                <div className="graph-caption">
+                  {node
+                    ? `直接关系 · ${entries.length} / ${allAdjacency.get(node.id)?.length || 0}`
+                    : cluster
+                      ? '社群文档'
+                      : mode === 'concepts'
+                        ? '概念'
+                        : '可见节点'}
+                </div>
+                <div className="graph-links">
+                  {node && node.kind !== 'group'
+                    ? entries.map((e) => {
+                        const next = nodes.get(neighbor(e, node.id))!
+                        return (
+                          <div key={e.id}>
+                            <button onClick={() => pick(next.id)}>
+                              <Dot node={next} />
+                              {next.name}
+                            </button>
+                            <button
+                              className="graph-relation"
+                              title={e.evidence}
+                              onClick={() => setActiveEdge(e.id)}
+                            >
+                              {e.source === node.id ? '→' : '←'} {e.label || edgeLabels[e.kind]}
+                            </button>
+                          </div>
+                        )
+                      })
+                    : (cluster
+                        ? cluster.members.map((id) => nodes.get(id)!)
+                        : node
+                          ? data.nodes.filter((n) => n.path && n.group === node.group)
+                          : view.nodes
+                      ).map((n) => (
+                        <div key={n.id}>
+                          <button onClick={() => pick(n.id)}>
+                            <Dot node={n} />
+                            {n.name}
+                          </button>
+                        </div>
+                      ))}
+                </div>
+              </section>
+              <details className="graph-sub">
+                <summary>探索记录</summary>
+                <button
+                  className="graph-button"
+                  onClick={() => {
+                    const url = '?' + params.toString()
+                    const next = [
+                      {
+                        url,
+                        at: new Date().toISOString(),
+                        name:
+                          [node?.name, endpoint?.name].filter(Boolean).join(' → ') ||
+                          cluster?.name ||
+                          '图谱总览',
+                      },
+                      ...sessions.filter((s) => s.url !== url),
+                    ].slice(0, 16)
+                    if (storeLocal('fde-graph-sessions-v1', next)) {
+                      setSessions(next)
+                      setNotice('已保存视图。')
+                    } else setNotice('当前浏览器无法保存视图。')
+                  }}
+                >
+                  <Bookmark size={14} />
+                  保存当前视图
+                </button>
+                {sessions.map((s) => (
+                  <Link
+                    className="graph-session"
+                    key={s.url}
+                    to={s.url}
+                    title={s.at}
+                    onClick={() => setActiveEdge('')}
+                  >
+                    {s.name}
+                  </Link>
+                ))}
+              </details>
+            </>
           )}
         </aside>
       </div>

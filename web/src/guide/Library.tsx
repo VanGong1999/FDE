@@ -1,3 +1,6 @@
+import { libraryFiles } from './archive'
+import { Archive } from './Artifacts'
+import { graphHref } from './graph-model'
 import { useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -36,6 +39,16 @@ export function Row({ page, excerpt }: { page: Page; excerpt?: string }) {
 export function Library({ groups, group }: { groups: Group[]; group: string }) {
   const [query, setQuery] = useState('')
   const [section, setSection] = useState(new URLSearchParams(location.search).get('section') || '')
+  const [topics, setTopics] = useState<{
+    topics: { id: string; name: string; summary?: string; count: number }[]
+    entities: { name: string; id: string }[]
+  }>()
+  useEffect(() => {
+    fetch(contentUrl('topics.json'))
+      .then((r) => r.json())
+      .then(setTopics)
+      .catch(() => {})
+  }, [])
   const current = groups.find((g) => g.key === group)
   const pages =
     current?.items.filter(
@@ -54,6 +67,32 @@ export function Library({ groups, group }: { groups: Group[]; group: string }) {
           </h2>
           <span>{groups.length} 个分区</span>
         </div>
+        <Archive />
+        {topics && (
+          <div className="investigation">
+            <details>
+              <summary>调查主题 · {topics.topics.length} 个引用社群</summary>
+              {topics.topics.map((c) => (
+                <div key={c.id}>
+                  <Link to={'?view=graph&chat=1&community=' + encodeURIComponent(c.id)}>
+                    {c.name} · {c.count} 篇 ↗
+                  </Link>
+                  <p>{c.summary}</p>
+                </div>
+              ))}
+            </details>
+            <details>
+              <summary>调查概念 · {topics.entities.length} 个实体</summary>
+              <div className="research-row">
+                {topics.entities.map((n) => (
+                  <Link key={n.id} to={graphHref(n.id) + '&chat=1'}>
+                    {n.name} ↗
+                  </Link>
+                ))}
+              </div>
+            </details>
+          </div>
+        )}
         <div className="directory">
           {groups.map((g) => (
             <Link key={g.key} to={shelf(g.key)} aria-current={group === g.key ? 'page' : undefined}>
@@ -69,6 +108,7 @@ export function Library({ groups, group }: { groups: Group[]; group: string }) {
         <section className="box">
           <div className="box-head">
             <h2>{current.name}</h2>
+            <Link to={graphHref('group:' + current.key) + '&chat=1'}>调查分区 ↗</Link>
             <span>{pages.length} 篇</span>
           </div>
           <div className="filter-group">
@@ -167,6 +207,7 @@ export function SearchPanel({ pages, close }: { pages: Page[]; close: () => void
     if (full) getBodies().then(setBodies, () => setFailed(true))
   }, [full])
   const term = query.trim().toLowerCase()
+  const saved = libraryFiles().filter((a) => term && (a.title + a.body).toLowerCase().includes(term))
   const matched = pages.filter((p) => (p.title + ' ' + p.path).toLowerCase().includes(term))
   const more =
     term && full && bodies ? pages.filter((p) => bodies[p.path]?.includes(term) && !matched.includes(p)) : []
@@ -227,7 +268,7 @@ export function SearchPanel({ pages, close }: { pages: Page[]; close: () => void
               ? '正文索引加载失败，仍可搜索标题'
               : '正在加载全文索引…'
             : term
-              ? docs.length + ' 篇文档 · ' + links.length + ' 个资源'
+              ? saved.length + ' 个成果 · ' + docs.length + ' 篇文档 · ' + links.length + ' 个资源'
               : '输入标题或选择关键词'}
         </div>
         <div className="matches">
@@ -243,6 +284,15 @@ export function SearchPanel({ pages, close }: { pages: Page[]; close: () => void
             </div>
           ) : (
             <>
+              {saved.map((a) => (
+                <div className="doc-row" key={a.id}>
+                  <FileText size={15} />
+                  <Link to={graphHref(a.id)}>
+                    <strong>{a.title}</strong>
+                    <small>{a.kind} · 我的图谱成果</small>
+                  </Link>
+                </div>
+              ))}
               {docs.slice(0, limit).map((p) => {
                 const text = full ? bodies?.[p.path] : undefined
                 const pos = text?.indexOf(term) ?? -1
@@ -262,7 +312,7 @@ export function SearchPanel({ pages, close }: { pages: Page[]; close: () => void
                   显示更多结果
                 </button>
               )}
-              {!docs.length && !links.length && (
+              {!saved.length && !docs.length && !links.length && (
                 <div className="empty">
                   <Clock3 size={18} />
                   没找到匹配内容，尝试更短的关键词{full ? '' : '或开启正文搜索'}。
