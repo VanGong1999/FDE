@@ -2,7 +2,7 @@
 
 作为 FDE 奋斗的工程师很少会在工程方面遇到困难。
 
-![是什么造就了前 1% 的 FDE：工程只是冰山一角，五项软技能隐藏在水下](../assets/top-1-percent-fde-iceberg.png)
+![是什么造就了前 1% 的 FDE：工程只是冰山一角，五项软技能隐藏在水下](../assets/top-1-percent-fde-iceberg.webp)
 
 ## 需要学习的两件事
 

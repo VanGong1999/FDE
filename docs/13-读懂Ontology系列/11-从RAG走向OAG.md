@@ -31,7 +31,7 @@
 
 问题出在，我们很容易把“找到了材料”误认为“理解了业务”。
 
-![](./images/art11-01.jpg)
+![](./images/art11-01.webp)
 
 ## RAG 找段落，业务问题却常常在问对象
 
@@ -63,7 +63,7 @@ OAG 的链路更像：
 
 用户意图 → 找到证据和对象 → 沿关系补齐当前上下文 → 运行规则或 Function → 提出受约束的 Action。
 
-![](./images/art11-02.jpg)
+![](./images/art11-02.webp)
 
 它至少多了四个业务坐标。
 
@@ -101,7 +101,7 @@ Function 读取订单承诺日期、库存缺口、客户优先级和可替代�
 
 Agent 可以解释为什么某三笔订单应优先处理，并给出证据来源。如果需要落地，它提交“创建改配方案”Action；高成本或高风险调整继续等待人工确认。
 
-![](./images/art11-03.jpg)
+![](./images/art11-03.webp)
 
 这个案例是基于 Palantir 的语义检索、Ontology、Function、Action 和权限文档所做的组合推演，不是官方客户案例。
 
@@ -131,7 +131,7 @@ Palantir 的 OAG 文档有一个我很认同的提醒：如果完整上下文本
 
 Palantir 文档还列出了 HyDE、query augmentation 和 hybrid search 等进阶方法。但官方同样强调，没有单一“最佳方案”，应该从简单实现开始，在真实问题暴露后再增加复杂度。
 
-![](./images/art11-04.jpg)
+![](./images/art11-04.webp)
 
 这里还有一条经常被忽略的排查顺序。
 

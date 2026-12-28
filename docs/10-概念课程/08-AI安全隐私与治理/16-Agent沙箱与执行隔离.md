@@ -154,19 +154,19 @@ Pi 类实现用统一 **`BashOperations` 插槽**：同一工具盒可落本地 
 
 ### 两层防御与许可门
 
-![两层防御：许可门降低出事概率 + 沙箱限制破坏程度](../../assets/agent-harness/draw-08.png)
+![两层防御：许可门降低出事概率 + 沙箱限制破坏程度](../../assets/agent-harness/draw-08.webp)
 
 *两层防御：许可门降低出事概率 + 沙箱限制破坏程度*
 
-![许可门：Allow / Ask / Deny 三结果](../../assets/agent-harness/draw-06.png)
+![许可门：Allow / Ask / Deny 三结果](../../assets/agent-harness/draw-06.webp)
 
 *许可门：Allow / Ask / Deny 三结果*
 
-![接入循环的许可门：安全工具自由跑，危险工具先敲门](../../assets/agent-harness/draw-09-permission-gate-in-loop.png)
+![接入循环的许可门：安全工具自由跑，危险工具先敲门](../../assets/agent-harness/draw-09-permission-gate-in-loop.webp)
 
 *接入循环的许可门：安全工具自由跑，危险工具先敲门*
 
-![四套集合交叉才允许工具调用：用户权限×能力清单×策略×ACL](../../assets/agent-harness/gen-39.png)
+![四套集合交叉才允许工具调用：用户权限×能力清单×策略×ACL](../../assets/agent-harness/gen-39.webp)
 
 *四套集合交叉才允许工具调用：用户权限×能力清单×策略×ACL*
 

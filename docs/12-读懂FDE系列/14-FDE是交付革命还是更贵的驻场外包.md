@@ -19,7 +19,7 @@
 
 [上一篇，我们比较了六家公司的 FDE 路线。](https://mp.weixin.qq.com/s?__biz=MjM5MDExNTY2Nw==&mid=2447771776&idx=1&sn=a5c1321c1343ba6c8f078f0701675c25&scene=21#wechat_redirect)这一篇回到中国企业现场，回答一个更现实的问题：FDE 到底是交付机制的升级，还是更贵的驻场外包？
 
-![](./images/art14-01.jpg)
+![](./images/art14-01.webp)
 
 企业 AI 项目很难完全远程完成。
 
@@ -59,7 +59,7 @@ FDE 进入这套结构后，很容易出现四个变形。
 
 这时，FDE 的全栈能力不会解决问题，只会让一支昂贵队伍更能填坑。
 
-![](./images/art14-02.jpg)
+![](./images/art14-02.webp)
 
 ## 真正的 FDE，要同时跑三本账
 
@@ -95,7 +95,7 @@ Palantir 官方把 FDE 称为“人类版反向传播”：现场团队贴近问
 
 项目的尾巴，比项目的名字诚实。
 
-![](./images/art14-03.jpg)
+![](./images/art14-03.webp)
 
 ## 国内 FDE 六问体检表
 
@@ -114,7 +114,7 @@ Palantir 官方把 FDE 称为“人类版反向传播”：现场团队贴近问
 
 这些现象越多，项目越接近高级外包。
 
-![](./images/art14-04.jpg)
+![](./images/art14-04.webp)
 
 ## 在项目制里，仍然可以做出一个健康版本
 

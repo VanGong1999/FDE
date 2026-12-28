@@ -21,7 +21,7 @@ Palantir 给出了一个例子：假设一家航空公司给客服接入了 Agen
 
 企业 AI 的权限从来不是 can_use_ai=true。它更像一连串在运行时重新计算的判断：以谁的身份，对哪个对象，看哪些属性，调用什么工具，在什么条件下执行哪一个动作。
 
-![](./images/art10-01.jpg)
+![](./images/art10-01.webp)
 
 [上一篇，我们把 Action 叫作 Ontology 里的“动词”。](https://mp.weixin.qq.com/s?__biz=MjM5MDExNTY2Nw==&mid=2447770988&idx=1&sn=f08b94dfbba2c08bec3b2359f7934258&scene=21#wechat_redirect)
 
@@ -57,7 +57,7 @@ Palantir 在对象安全文档里就用了 Passenger 作为例子。
 
 所以权限不是给整张表刷一种颜色。它是在“这个人、这条对象、这个属性”相遇时，才得到结果。
 
-![](./images/art10-02.jpg)
+![](./images/art10-02.webp)
 
 还有一个边界容易漏掉：对象和属性策略只约束 Ontology 里的可见性。一个 Media Reference 属性如果指向外部媒体资源，媒体资源本身还要单独配置权限。把入口藏起来，不等于资源已经安全。
 
@@ -129,7 +129,7 @@ Agent 选择 Rebook Passenger 这个业务 Action，填入旅客、目标航班�
 
 写回以后，操作身份、时间、参数和结果进入记录。后续如果出现投诉，团队能追到“谁通过哪个 Agent，在什么上下文里执行了什么动作”。
 
-![](./images/art10-03.png)
+![](./images/art10-03.webp)
 
 这个例子是根据 Palantir 对对象安全、Action 权限、工具配置和 scoped permissions 的文档做的组合推演，不是官方客户案例。
 
@@ -153,7 +153,7 @@ Agent 选择 Rebook Passenger 这个业务 Action，填入旅客、目标航班�
 
 ## 把 Agent 接上生产系统前，过一遍这 6 个问题
 
-![](./images/art10-04.png)
+![](./images/art10-04.webp)
 
 1. 这次执行代表当前用户、自动化所有者，还是一个服务用户？
 2. 它能发现哪些 Object type、Action type 和 Function？
@@ -178,7 +178,7 @@ Agent 选择 Rebook Passenger 这个业务 Action，填入旅客、目标航班�
 
 下一篇，我们进入第四章：RAG 找材料，本体找对象。看看 Ontology-Augmented Generation 究竟比传统检索多了什么。
 
-![](./images/art10-05.png)
+![](./images/art10-05.webp)
 
 ---
 

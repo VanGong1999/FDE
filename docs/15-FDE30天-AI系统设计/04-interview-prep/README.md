@@ -1,6 +1,6 @@
 # FDE 面试准备与四周练习计划
 
-![FDE 面试流程](../assets/interview-loop.png)
+![FDE 面试流程](../assets/interview-loop.webp)
 
 各公司的轮次名称不同，考查的五项能力大致相同。面试流程经常变化，多数公司也不会公开细节。以下内容来自候选人的经验分享。
 
@@ -14,7 +14,7 @@
 
 ## 四周练习计划
 
-![四周备考计划](../assets/interview-prep.png)
+![四周备考计划](../assets/interview-prep.webp)
 
 工作日每天安排一小时左右，周末适当延长。
 

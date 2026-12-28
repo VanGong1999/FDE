@@ -16,7 +16,7 @@ OpenAI 和 Anthropic 的招聘页面上，都已经出现成批的 Forward Deplo
 
 今天先借 Decagon CEO Jesse Zhang 发了一篇长文《To FDE, or not to FDE?》，来做一个导入，到底什么是 FDE，企业到底需不需要 FDE。
 
-![](./images/art01-01.png)
+![](./images/art01-01.webp)
 
 他给出了一组很扎眼的公司口径：Decagon 约三分之二的部署工作，如今已经由自家产品 Duet 自主完成；即使面对银行、航空公司和电信公司，首个 AOP（Agent Operating Procedure）平均也能在几天内上线。
 
@@ -24,7 +24,7 @@ OpenAI 和 Anthropic 的招聘页面上，都已经出现成批的 Forward Deplo
 
 **如果 FDE 做得越来越成功，为什么还需要越来越多 FDE？**
 
-![](./images/art01-02.jpg)
+![](./images/art01-02.webp)
 
 FDE 是 Forward Deployed Engineer，常译作前线部署工程师。这个角色跟普通售前不太一样，也不只是项目实施。
 
@@ -44,7 +44,7 @@ Jesse 在原文里借用了 Palantir CTO Shyam Sankar 的一句话：
 
 现场的痛苦只是原料。它必须变成标准能力、配置项、模板、评测集、连接器，或者一段以后不需要人盯着跑的自动化流程。否则，FDE 吃掉的痛苦只会变成下一张工单。
 
-![](./images/art01-03.jpg)
+![](./images/art01-03.webp)
 
 ## Palantir 真正值得学的，不是“派人”
 
@@ -76,7 +76,7 @@ Ontology、对象模型、权限、工作流、数据血缘，这些后来成为
 
 这时公司看起来有一支 FDE 团队，实际经营的却是服务生意。
 
-![](./images/art01-04.jpg)
+![](./images/art01-04.webp)
 
 ## 别把“实施”也包装成 FDE
 
@@ -110,7 +110,7 @@ FDE 在发现新流程、新失败模式和新边界，还是在第十次手动�
 
 什么时候由客户团队接手？什么时候由自动化完成？什么时候 FDE 可以离场，只在出现新未知时回来？没有退出条件，驻场就会从学习机制变成默认组织结构。
 
-![](./images/art01-05.jpg)
+![](./images/art01-05.webp)
 
 ## 要不要招 FDE，先问这五个问题
 
@@ -136,7 +136,7 @@ FDE 不是一种更高级的外包，也不是企业 AI 的长期人肉补丁。
 
 看下一次，还需不需要它来救同一场火。
 
-![](./images/art01-06.png)
+![](./images/art01-06.webp)
 
 ## 参考来源
 

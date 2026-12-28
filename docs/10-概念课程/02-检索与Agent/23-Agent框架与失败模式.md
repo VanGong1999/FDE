@@ -153,11 +153,11 @@ A：依赖供应链与默认示例配置常过宽，要审默认值。
 
 ### 崩溃票据与磁盘持久化
 
-![无人兑现的票据：外套寄存式崩溃留下非法会话](../../assets/agent-harness/gen-35.png)
+![无人兑现的票据：外套寄存式崩溃留下非法会话](../../assets/agent-harness/gen-35.webp)
 
 *无人兑现的票据：外套寄存式崩溃留下非法会话*
 
-![进程结束时磁盘留下什么：Pi JSONL / Hermes state.db / Codex 文件+缓存 / Claude JSONL](../../assets/agent-harness/gen-34.png)
+![进程结束时磁盘留下什么：Pi JSONL / Hermes state.db / Codex 文件+缓存 / Claude JSONL](../../assets/agent-harness/gen-34.webp)
 
 *进程结束时磁盘留下什么：Pi JSONL / Hermes state.db / Codex 文件+缓存 / Claude JSONL*
 

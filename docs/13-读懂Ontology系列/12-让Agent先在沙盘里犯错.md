@@ -30,7 +30,7 @@ Palantir Ontology scenarios 要解决的，就是行动之前的这一步。
 
 如果 Agent 一找到方案就直接调用 Action，它等于在用生产系统做试验。即使 Action 有权限、参数校验和日志，也只能证明这个动作“允许被执行”，不能证明它“是当前最好的选择”。
 
-![](./images/art12-01.jpg)
+![](./images/art12-01.webp)
 
 Scenario 就是把“可以做”和“值得做”分开。
 
@@ -52,7 +52,7 @@ Palantir 官方把 Scenario 描述为一个叠加在当前 Ontology 数据之上
 
 Scenario（情景） 不是一张单独的结果表，而是一个暂时的业务状态。对象、关系、规则和应用仍然按同一套语义工作。
 
-![](./images/art12-02.jpg)
+![](./images/art12-02.webp)
 
 ## 它不是历史快照，也不是开发分支
 
@@ -92,7 +92,7 @@ Scenario C：拆单加客户协商。
 
 方案 A 可能交付最稳，但成本最高。方案 B 的当前成本较低，却可能把风险转移到另一区域。方案 C 看上去折中，但需要客户接受新的承诺。
 
-![](./images/art12-03.jpg)
+![](./images/art12-03.webp)
 
 这个例子是基于 Palantir Scenario、Action、Function 和 Ontology 关系所做的组合推演，不是官方客户案例。
 
@@ -165,7 +165,7 @@ Palantir 当前文档说明，临时 Scenario 只在当前会话中使用；在 
 
 ## 什么时候值得建一个 Scenario
 
-![](./images/art12-04.png)
+![](./images/art12-04.webp)
 
 不是每个 Action 前面都要加一个沙箱。
 
@@ -200,7 +200,7 @@ Palantir 当前仍将 Ontology scenarios 标记为 Beta，功能可能变化，�
 
 下一篇，我们继续往应用层走：同一套 Ontology，为什么可以同时被 Object Views、Object Explorer、Workshop 和 OSDK 消费？
 
-![](./images/art12-05.png)
+![](./images/art12-05.webp)
 
 ## 参考来源
 

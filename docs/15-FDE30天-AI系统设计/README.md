@@ -22,7 +22,7 @@
 > 原系列计划在 12 月 1–30 日每天发布一道题和一个应用，当前已发布 25 组。我会继续更新这本手册，欢迎关注。
 <!-- status:end -->
 
-![是什么造就了前 1% 的 FDE：工程只是冰山一角，五项软技能隐藏在水下](assets/top-1-percent-fde-iceberg.png)
+![是什么造就了前 1% 的 FDE：工程只是冰山一角，五项软技能隐藏在水下](assets/top-1-percent-fde-iceberg.webp)
 
 ## 从这里开始
 

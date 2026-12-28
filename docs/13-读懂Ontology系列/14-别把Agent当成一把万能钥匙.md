@@ -29,7 +29,7 @@
 
 真正要做的，是把一项任务所需的业务能力，切成少量、语义明确、权限可控的工具。
 
-![](./images/art14-01.jpg)
+![](./images/art14-01.webp)
 
 不是“这个 Agent 能访问多少系统”，而是“为了完成这项任务，它到底需要哪几种能力”。
 
@@ -86,7 +86,7 @@ Agent 先要查询 Customer Order，按承诺日期、客户等级和当前风�
 
 把四层能力串起来，一次高风险订单处置大致会经过下面这条链路。
 
-![](./images/art14-02.jpg)
+![](./images/art14-02.webp)
 
 用户问题或 Automate 触发任务。
 
@@ -102,7 +102,7 @@ Action 完成写回后，还要保留调用的身份、参数、结果和后续�
 
 前面讲的是工具设计，真正落地时，还会碰到三个很容易混在一起的名字：OSDK、Ontology MCP（OMCP）和 Palantir MCP。
 
-![](./images/art14-03.jpg)
+![](./images/art14-03.webp)
 
 **OSDK 是类型化的代码通道。**
 
@@ -198,7 +198,7 @@ OMCP 建立在 Developer Console 的 OAuth 2.0 机制上。在实际应用中，
 
 ## Agent 上生产前，至少过这 6 道闸
 
-![](./images/art14-04.jpg)
+![](./images/art14-04.webp)
 
 **任务边界：** 能不能用一句话说清 Agent 负责什么，又明确不负责什么？
 
