@@ -1,4 +1,5 @@
 import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises'
+import { writeConnections } from './connections.mjs'
 import path from 'node:path'
 
 export async function buildLibrary(root, tracks) {
@@ -6,6 +7,7 @@ export async function buildLibrary(root, tracks) {
   const folders = (await readdir(docs)).filter((n) => /^\d\d-/.test(n) || n === 'templates').sort()
   const library = []
   const bodies = {}
+  const corpus = new Map()
   const aliases = new Map(tracks.flatMap((t) => t.docs.map((d) => [d.path, d.title])))
   const order = new Map([...aliases.keys()].map((p, i) => [p, i]))
   for (const folder of folders) {
@@ -25,6 +27,7 @@ export async function buildLibrary(root, tracks) {
     for (const file of files) {
       const docPath = 'docs/' + folder + '/' + file
       const raw = await readFile(path.join(root, docPath), 'utf8')
+      corpus.set(docPath, raw)
       const heading = raw.match(/^#\s+(.+)$/m)?.[1]?.replace(/[*`]/g, '')
       const alias = aliases.get(docPath)
       const fallback = file.endsWith('conditional-formatting.md') ? '条件格式' : path.basename(file, '.md')
@@ -49,6 +52,7 @@ export async function buildLibrary(root, tracks) {
   await mkdir(out, { recursive: true })
   await writeFile(path.join(out, 'library.json'), JSON.stringify(library))
   await writeFile(path.join(out, 'search.json'), JSON.stringify(bodies))
+  await writeConnections(root, library, corpus)
   console.log(
     'Library:',
     library.reduce((sum, group) => sum + group.items.length, 0),

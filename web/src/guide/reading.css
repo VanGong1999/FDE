@@ -365,3 +365,5 @@
     display: none;
   }
 }
+.guide .investigate{white-space:nowrap;color:var(--brand)}
+@media(max-width:380px){.guide .read-controls:has(.copy-btn) .investigate{font-size:0}}

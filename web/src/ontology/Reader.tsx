@@ -1,3 +1,5 @@
+import { Network } from 'lucide-react'
+import { graphHref } from '../guide/graph-model'
 import { useStudy } from '../guide/data'
 import { Bookmark, Check, Sun, Moon } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -262,6 +264,7 @@ export default function Reader({ docPath }: { docPath: string }) {
           Palantir Foundry <span>本体论文档</span>
         </a>
         <div className="onto-tools">
+          <a className="onto-graph" href={graphHref(docPath)} title="在图谱中查看"><Network size={16}/><span>图谱</span></a>
           <button
             title={saved.includes(docPath) ? '取消收藏' : '收藏'}
             aria-pressed={saved.includes(docPath)}

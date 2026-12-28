@@ -1,3 +1,5 @@
+import { Network } from 'lucide-react'
+import { graphHref } from './graph-model'
 import { useEffect, useRef, useState, useMemo, isValidElement, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
@@ -272,6 +274,7 @@ export default function Reader({ page, group, pages }: { page: Page; group: Grou
           目录
         </Link>
         <span>约 {page.minutes} 分钟</span>
+        <Link to={graphHref(path)} className="investigate" title="在图谱中查看"><Network size={15}/>图谱</Link>
         <a className="edit" href={repo + '/blob/main/' + path} target="_blank" rel="noreferrer">
           GitHub 原文
           <ExternalLink />

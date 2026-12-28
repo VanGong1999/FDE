@@ -1,28 +1,11 @@
 #!/usr/bin/env node
 import { buildLibrary } from './library.mjs'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(__dirname, '../..')
-const outDir = path.resolve(__dirname, '../src/data')
-
-const TRACK_COLORS = [
-  '#4ee2c5',
-  '#7dd3fc',
-  '#ffb454',
-  '#c4b5fd',
-  '#fb7185',
-  '#34d399',
-  '#f472b6',
-  '#a3e635',
-  '#38bdf8',
-  '#fbbf24',
-  '#818cf8',
-  '#2dd4bf',
-]
-
 function slugify(input) {
   return input
     .trim()
@@ -79,106 +62,9 @@ function parseSidebar(text) {
   return tracks.filter((t) => t.docs.length > 0)
 }
 
-function buildGraph(tracks) {
-  /** @type {Array<Record<string, unknown>>} */
-  const nodes = []
-  /** @type {Array<{source: string, target: string}>} */
-  const links = []
-  /** @type {Array<Record<string, unknown>>} */
-  const trackStats = []
-
-  // Hub connecting all tracks lightly
-  nodes.push({
-    id: 'hub:fde',
-    name: 'FDE',
-    type: 'hub',
-    group: 0,
-    val: 28,
-    color: '#4ee2c5',
-    path: null,
-  })
-
-  tracks.forEach((track, index) => {
-    const color = TRACK_COLORS[index % TRACK_COLORS.length]
-    const group = index + 1
-    nodes.push({
-      id: track.id,
-      name: track.name,
-      type: 'track',
-      group,
-      val: 16 + Math.min(track.docs.length, 12),
-      color,
-      path: track.docs[0]?.path ?? null,
-      docCount: track.docs.length,
-    })
-    links.push({ source: 'hub:fde', target: track.id })
-
-    // Graph density control: first 6 docs as graph nodes, rest list-only
-    const graphDocs = track.docs.slice(0, 6)
-    const listDocs = track.docs
-
-    graphDocs.forEach((doc, docIndex) => {
-      nodes.push({
-        id: doc.id,
-        name: doc.title,
-        type: 'doc',
-        group,
-        val: 4 + Math.max(0, 4 - docIndex),
-        color,
-        path: doc.path,
-        trackId: track.id,
-      })
-      links.push({ source: track.id, target: doc.id })
-      if (docIndex > 0) {
-        links.push({
-          source: graphDocs[docIndex - 1].id,
-          target: doc.id,
-        })
-      }
-    })
-
-    trackStats.push({
-      id: track.id,
-      name: track.name,
-      color,
-      docCount: track.docs.length,
-      graphDocCount: graphDocs.length,
-      docs: listDocs.map((d) => ({
-        id: d.id,
-        title: d.title,
-        path: d.path,
-      })),
-    })
-  })
-
-  return {
-    graph: {
-      nodes,
-      links,
-    },
-    stats: {
-      trackCount: tracks.length,
-      docCount: tracks.reduce((sum, t) => sum + t.docs.length, 0),
-      graphNodeCount: nodes.length,
-      tracks: trackStats,
-    },
-  }
-}
-
 async function main() {
-  const sidebarPath = path.join(root, '_sidebar.md')
-  const text = await readFile(sidebarPath, 'utf8')
-  const tracks = parseSidebar(text)
-  await buildLibrary(root,tracks)
-  const { graph, stats } = buildGraph(tracks)
-
-  await mkdir(outDir, { recursive: true })
-  await writeFile(path.join(outDir, 'knowledge-graph.json'), JSON.stringify(graph, null, 2))
-  await writeFile(path.join(outDir, 'track-stats.json'), JSON.stringify(stats, null, 2))
-
-  console.log(
-    `Generated graph: ${stats.trackCount} tracks, ${stats.docCount} docs, ${stats.graphNodeCount} graph nodes`,
-  )
+  const text = await readFile(path.join(root, '_sidebar.md'), 'utf8')
+  await buildLibrary(root, parseSidebar(text))
 }
 
 main().catch((error) => {

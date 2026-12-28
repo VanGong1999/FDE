@@ -24,3 +24,5 @@ web/dist/
 
 web/public/library.json
 web/public/search.json
+
+web/public/connections.json

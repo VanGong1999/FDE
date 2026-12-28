@@ -904,3 +904,5 @@
     gap: 0;
   }
 }
+.ontology .onto-graph {display:flex;align-items:center;gap:5px;padding:0 7px;color:var(--teal);font-size:13px}
+@media(max-width:450px){.ontology .onto-graph span{display:none}}

@@ -238,7 +238,7 @@ function Site() {
             <span>GitHub</span>
           </a>
         </header>
-        <main id="content" key={location.search}>
+        <main id="content" key={view === 'graph' && !path ? 'graph' : location.search}>
           <Suspense fallback={loading}>
             {path ? (
               page && current ? (
