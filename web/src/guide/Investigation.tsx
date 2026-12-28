@@ -32,7 +32,7 @@ export default function Investigation({
   nodes: GraphNode[]
   edges: GraphEdge[]
   threads: Thread[]
-  save: (a: Artifact) => void
+  save: (a: Artifact) => boolean
   record: (t: Thread) => void
   show: (turn: Turn, step: number, replay: boolean) => void
   files: Artifact[]

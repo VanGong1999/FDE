@@ -81,3 +81,12 @@ GITHUB_PAGES=true npm run preview
 普通浏览只加载文档关系。打开“溯源层”可按原始记录（Trace）、知识单元（Unit）、结晶（Crystal）选择画布节点。提交节点可打开对应版本的正文，调查轮次能回到原会话。正文摘录来自当前文件，时间筛选不会把摘录替换为旧版本文本。
 
 此站按 FDE 的资料结构实现七类语义节点，包括来源、记忆、实体、社群、会话、消息和修订。十一类关系覆盖收录、引用、提及、先修、示例、个人连线、共现、演化、派生、社群归属和会话归属。导出视图保留业务分类，并以 `semanticType` 和 `form` 标明语义类型及知识形式。这是本站的数据模型，不保证与 Nowledge Mem 的内部数据库格式互通。
+
+### 深搜、复核与知识包
+
+- 图谱搜索默认匹配标题、别名和路径。打开“深搜”才会在 Web Worker 中读取站点全文索引，多关键词取交集。直接命中排在前面，强匹配的图谱邻居作为补充，结果标注文档摘录和匹配原因。每次最多显示 60 条，索引加载失败会保留快速检索。排序在本地运行，无需模型。
+- “知识体检”比较保存时的来源与当前资料库。复核使用当前 Git 提交或本地内容标识，不改原始摘录。编辑成果会清除原有复核状态。标题或正文在统一大小写、全半角和空白后相同会提示，仍可手动保存。独立文档指当前库中未直接连接其他非目录正文的文档。
+- “导出视图”提供完整 JSON 和 [OKF 0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md) 压缩包。知识包可限定到选区，默认排除个人内容。解压后打开根目录 index.md。文档导出摘录与 Git 链接，来源齐全且已复核的个人成果标为 stable，其他成果标为 draft。回放只导出当轮快照内容。JSON 仍包含可见的个人数据。
+- 设计参考 [Giving a Memory System Reflexes](https://nowledge-labs.ai/blog/reflexes-for-memory)、[Building memory systems for AI agents](https://nowledge-labs.ai/blog/building-memory-systems-for-ai-agents) 和 [Nowledge Mem 的 OKF 导出](https://nowledge-labs.ai/blog/open-knowledge-format)。
+
+“独立文档”可展开查看最多三条建议连线。候选按共同概念和标题、摘录中的词汇排序，稀有词和标题重合权重较高。没有足够线索时保留空结果。只有点击“核对连线”、确认理由并保存后，关系才写入当前浏览器。

@@ -1,3 +1,4 @@
+import { similarFiles } from './quality'
 import { key, libraryFiles } from './archive'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -12,12 +13,13 @@ export function Editor({
   existing = false,
 }: {
   file: Artifact
-  save: (a: Artifact) => void
+  save: (a: Artifact) => boolean
   existing?: boolean
 }) {
   const [title, rename] = useState(file.title)
   const [body, write] = useState(file.body)
   const [editing, edit] = useState(!existing)
+  const duplicates = editing ? similarFiles(libraryFiles(), file.id, title, body) : []
   return (
     <section className="investigation">
       <small>
@@ -27,22 +29,33 @@ export function Editor({
         <>
           <input aria-label="成果标题" value={title} onChange={(e) => rename(e.target.value)} />
           <textarea aria-label="成果正文" rows={10} value={body} onChange={(e) => write(e.target.value)} />
+          {duplicates.length > 0 && (
+            <div role="status" className="review-source">
+              {duplicates.map(({ file: other, reason }) => (
+                <Link key={other.id} className="source-row" to={graphHref(other.id)}>
+                  {reason} · 查看已保存的「{other.title}」
+                </Link>
+              ))}
+              仍可保留单独版本。
+            </div>
+          )}
           <button
             className="primary"
             disabled={!title.trim() || body.trim().length < (file.kind === '结晶' ? 30 : 1)}
             onClick={() => {
-              save({
+              const saved = save({
                 ...file,
+                review: undefined,
                 title,
                 body,
                 versions: existing
                   ? [{ body: file.body, date: new Date().toISOString() }, ...(file.versions || [])]
                   : file.versions,
               })
-              if (existing) edit(false)
+              if (existing && saved) edit(false)
             }}
           >
-            {existing ? '保存修改' : '确认保存到资料库'}
+            {duplicates.length ? '仍然保存' : existing ? '保存修改' : '确认保存到资料库'}
           </button>
         </>
       ) : (
@@ -109,8 +122,10 @@ export function Archive() {
                 localStorage.setItem(key, JSON.stringify(next))
                 set(next)
                 warn(false)
+                return true
               } catch {
                 warn(true)
+                return false
               }
             }}
           />

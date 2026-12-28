@@ -1,3 +1,6 @@
+import GraphExport from './GraphExport'
+import { useDeepSearch } from './useDeepSearch'
+import Review from './Review'
 import { semanticType, form, provenance } from './provenance'
 import { unpack, type Frozen } from './snapshot'
 import { initialModel } from './local-model'
@@ -24,7 +27,6 @@ import {
   Layers,
   Search,
   X,
-  Download,
   Network,
   Bookmark,
 } from 'lucide-react'
@@ -108,8 +110,11 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
   const [threads, setThreads] = useState(() => read<Thread>(threadsKey))
   const [thread, choose] = useState('')
   const chat = params.has('chat')
-  function openChat(enabled: boolean) {
+  const review = params.has('review')
+  function openChat(enabled: boolean, showReview = false) {
     const next = new URLSearchParams(params)
+    if (showReview) next.set('review', '1')
+    else next.delete('review')
     if (enabled) next.set('chat', '1')
     else next.delete('chat')
     update(next, { replace: true })
@@ -154,7 +159,9 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
     if (storeLocal(filesKey, next)) {
       setFiles(next)
       setNotice('已保存到本浏览器的知识目录。')
+      return true
     } else setNotice('保存失败，请检查浏览器存储空间。')
+    return false
   }
   function record(t: Thread) {
     const latest = read<Thread>(threadsKey)
@@ -188,6 +195,8 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
   const [personal, setPersonal] = useState(() => readLocal<GraphEdge[]>('fde-graph-links-v1', []))
   const [sessions, setSessions] = useState(() => readLocal<Snapshot[]>('fde-graph-sessions-v1', []))
   const [notice, setNotice] = useState('')
+  const [proposal, propose] = useState<{ a: string; b: string; reason: string }>()
+  const suggested = proposal && selected === proposal.a && target === proposal.b ? proposal.reason : ''
   const [relating, setRelating] = useState(false)
   const [size, setSize] = useState({ width: 0, height: 0 })
   const dark = useStudy((s) => s.dark)
@@ -245,7 +254,16 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
         : null,
     [active, node, endpoint, ordered],
   )
-  const results = useMemo(
+  const [deep, deepSearch] = useState(false)
+  const answer = useDeepSearch(deep && queryOpen, {
+    query,
+    nodes: data.nodes,
+    edges: active,
+    type,
+    exclude: picking ? selected : '',
+  })
+  const details = new Map(answer?.results?.map((r) => [r.id, r]))
+  const quick = useMemo(
     () =>
       searchNodes(
         data.nodes.filter((n) => (!type || n.kind === type) && (!picking || n.id !== selected)),
@@ -253,6 +271,10 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
       ),
     [data, type, picking, selected, query],
   )
+  const results =
+    answer?.results?.flatMap((r) =>
+      nodes.has(r.id) && (!type || nodes.get(r.id)?.kind === type) ? [nodes.get(r.id)!] : [],
+    ) || quick
   const entries = useMemo(() => {
     const found = node ? adjacency.get(node.id) || [] : []
     return found.toSorted(
@@ -432,6 +454,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
     finish([])
     toggle(false)
     const next = new URLSearchParams(params)
+    if ('node' in values || 'community' in values) next.delete('review')
     for (const [key, value] of Object.entries(values)) {
       if (value) next.set(key, value)
       else next.delete(key)
@@ -439,7 +462,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
     update(next)
   }
   function focus(id: string) {
-    set({ node: id, target: '', community: '' })
+    set({ review: '', node: id, target: '', community: '', ...(!nodes.has(id) ? { until: '' } : {}) })
     setActiveEdge('')
     setExpanded(false)
     setQueryOpen(false)
@@ -487,6 +510,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
     setPersonal(next)
     setRelating(false)
     setActiveEdge(id)
+    propose(undefined)
     setNotice('已保存个人连线。')
     if (!kinds.includes('personal')) setKinds([...kinds, 'personal'])
   }
@@ -584,6 +608,14 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                   ))}
                 </select>
                 <button
+                  className="graph-button"
+                  aria-pressed={deep}
+                  onClick={() => deepSearch(!deep)}
+                  title="按需加载全文，结合别名与一跳关系检索"
+                >
+                  深搜
+                </button>
+                <button
                   title="关闭节点搜索"
                   onClick={() => {
                     setQueryOpen(false)
@@ -593,30 +625,49 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                   <X size={15} />
                 </button>
               </div>
-              {results.slice(0, 9).map((n) => (
+              {deep && (
+                <small role="status">
+                  {!query.trim()
+                    ? '输入关键词，空格分隔多个条件'
+                    : answer?.failed
+                      ? '全文加载失败，已保留快速搜索'
+                      : !answer
+                        ? '正在检索正文与图谱…'
+                        : '正文与关系 · ' + answer.total + ' 条'}
+                </small>
+              )}
+              {results.slice(0, deep ? 60 : 9).map((n) => (
                 <button key={n.id} onClick={() => pick(n.id)}>
                   <Dot node={n} />
                   <span>
                     {n.name}
                     <small>
+                      {details.get(n.id)?.reason && <b>{details.get(n.id)?.reason} · </b>}
                       {nodeLabels[n.kind]}
                       {n.group && n.kind !== 'group' ? ' · ' + byName('group:' + n.group) : ''}
                     </small>
+                    {details.get(n.id)?.snippet && (
+                      <small className="hit-snippet">{details.get(n.id)?.snippet}</small>
+                    )}
                   </span>
                 </button>
               ))}
               <small>
                 {results.length
-                  ? `显示 ${Math.min(9, results.length)} / ${results.length} 个节点`
+                  ? `显示 ${Math.min(deep ? 60 : 9, results.length)} / ${answer?.total ?? results.length} 个节点`
                   : '无匹配节点'}
               </small>
             </div>
           )}
         </div>
-        <button className="graph-button" onClick={exportContext} title="下载当前可见节点与关系">
-          <Download size={15} />
-          导出视图
-        </button>
+        <GraphExport
+          nodes={view.nodes}
+          edges={view.lines}
+          selected={chosen}
+          files={files}
+          json={exportContext}
+          replay={!!replay}
+        />
       </div>
 
       <div className="graph-columns">
@@ -847,11 +898,19 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
 
         <aside className="graph-inspector" aria-label="图谱详情">
           <div className="graph-segment research-tabs">
-            <button aria-pressed={!chat} onClick={() => openChat(false)}>
+            <button aria-pressed={!review && !chat} onClick={() => openChat(false)}>
               详情
             </button>
-            <button aria-pressed={chat} onClick={() => openChat(true)}>
+            <button aria-pressed={!review && chat} onClick={() => openChat(true)}>
               调查对话
+            </button>
+            <button
+              aria-pressed={review}
+              onClick={() => {
+                openChat(false, true)
+              }}
+            >
+              知识体检
             </button>
           </div>
           {replay && (
@@ -875,7 +934,21 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
               {notice}
             </p>
           )}
-          {chat ? (
+          {review ? (
+            <Review
+              graph={{ ...all, edges: [...all.edges, ...personal] }}
+              files={files}
+              save={save}
+              focus={focus}
+              propose={(a, b, reason) => {
+                set({ node: a, target: b, community: '', review: '', until: '', chat: '' })
+                propose({ a, b, reason })
+                setActiveEdge('')
+                setRelating(true)
+                setNotice('候选关系尚未保存。请核对来源和连接理由。')
+              }}
+            />
+          ) : chat ? (
             <Investigation
               model={model}
               configure={configure}
@@ -1164,11 +1237,25 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                     </button>
                   )}
                   {relating && (
-                    <form className="graph-link-form" onSubmit={saveLink}>
+                    <form key={node.id + endpoint.id} className="graph-link-form" onSubmit={saveLink}>
+                      {suggested && (
+                        <div className="review-source">
+                          <strong>连线建议 · 请核对两篇原文</strong>
+                          {[node, endpoint].map((n) => (
+                            <div key={n.id}>
+                              <Link className="source-row" to={link(n.path!)}>
+                                {n.name} ↗
+                              </Link>
+                              <p>{n.abstract}</p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                       <label>
                         关系名称
                         <input
                           name="relation"
+                          defaultValue={suggested ? '延伸阅读' : ''}
                           list="evolves"
                           required
                           maxLength={40}
@@ -1182,7 +1269,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                           ))}
                         </datalist>
                         连接理由
-                        <textarea name="reason" required maxLength={360} />
+                        <textarea name="reason" defaultValue={suggested} required maxLength={360} />
                       </label>
                       <button className="graph-button" type="submit">
                         保存到本浏览器

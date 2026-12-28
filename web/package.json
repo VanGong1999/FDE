@@ -12,9 +12,10 @@
     "preview": "vite preview",
     "generate": "node scripts/generate-graph.mjs",
     "prepare-content": "node scripts/prepare-content.mjs",
-    "verify": "node scripts/verify-images.mjs && node scripts/verify-guide.mjs && node scripts/verify-ontology.mjs && node --experimental-strip-types scripts/verify-graph.mjs && node --experimental-strip-types src/lib/docPath.test.ts"
+    "verify": "node scripts/verify-images.mjs && node scripts/verify-guide.mjs && node scripts/verify-ontology.mjs && node --experimental-strip-types scripts/verify-graph.mjs && node --experimental-strip-types src/lib/docPath.test.ts && node --experimental-strip-types scripts/verify-knowledge.mjs"
   },
   "dependencies": {
+    "fflate": "0.8.4",
     "lucide-react": "^1.81.0",
     "mermaid": "^11.17.2",
     "react": "^19.3.1",

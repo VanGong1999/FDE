@@ -68,6 +68,9 @@ export function Library({ groups, group }: { groups: Group[]; group: string }) {
           <span>{groups.length} 个分区</span>
         </div>
         <Archive />
+        <Link className="source-row" style={{ paddingInline: 14 }} to="?view=graph&review=1">
+          知识体检 · 核对来源与重复内容 ↗
+        </Link>
         {topics && (
           <div className="investigation">
             <details>

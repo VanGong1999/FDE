@@ -12,6 +12,7 @@ export type Artifact = {
   sources: GraphNode[]
   community?: string
   anchor: string
+  review?: { at: string; versions: Record<string, string> }
   versions?: { date: string; body: string }[]
 }
 export type Frame = {
