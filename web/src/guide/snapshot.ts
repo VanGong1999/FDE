@@ -46,7 +46,7 @@ export async function unpack(encoded: string): Promise<Frozen> {
         str(n.name) &&
         str(n.kind) &&
         Object.hasOwn(nodeLabels, n.kind) &&
-        [n.path, n.section, n.date, n.abstract, n.sourceUrl, n.group].every(opt) &&
+        [n.path, n.section, n.date, n.abstract, n.sourceUrl, n.group, n.origin, n.commit].every(opt) &&
         (!n.aliases || (Array.isArray(n.aliases) && n.aliases.every(str))) &&
         (!n.history || (Array.isArray(n.history) && n.history.every((h) => str(h.date) && str(h.sha)))),
     ) ||

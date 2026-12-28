@@ -1,5 +1,9 @@
 export const nodeLabels = {
   group: '分区',
+  revision: '修订',
+  unit: '摘录',
+  topic: '社群',
+  message: '调查轮次',
   memory: '笔记',
   crystal: '结晶',
   report: '报告',
@@ -15,6 +19,10 @@ export const nodeLabels = {
 
 export const edgeLabels = {
   contains: '收录',
+  evolves: '演化',
+  derived: '源自',
+  member: '属于社群',
+  message: '属于会话',
   reference: '引用',
   mentions: '涉及概念',
   prerequisite: '建议先读',
@@ -28,6 +36,8 @@ export interface GraphNode {
   name: string
   kind: keyof typeof nodeLabels
   path?: string
+  origin?: string
+  commit?: string
   group?: string
   section?: string
   aliases?: string[]

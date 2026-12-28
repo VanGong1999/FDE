@@ -2,6 +2,10 @@ import type { GraphNode, GraphEdge } from '../types/graph'
 
 export const colors: Record<GraphNode['kind'], string> = {
   group: '#5075ad',
+  revision: '#867965',
+  unit: '#20746c',
+  topic: '#2d669e',
+  message: '#8050a2',
   memory: '#338584',
   crystal: '#c36816',
   report: '#5568b3',
@@ -15,7 +19,10 @@ export const colors: Record<GraphNode['kind'], string> = {
   reference: '#5160a8',
 }
 
-export const graphHref = (id?: string) => '?view=graph' + (id ? '&node=' + encodeURIComponent(id) : '')
+export const graphHref = (id?: string) =>
+  '?view=graph' +
+  (id ? '&node=' + encodeURIComponent(id) : '') +
+  (id && /^(revision|unit|topic|message):/.test(id) ? '&trace=1' : '')
 
 export function indexEdges(edges: GraphEdge[]) {
   const result = new Map<string, GraphEdge[]>()

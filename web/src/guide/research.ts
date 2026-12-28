@@ -301,8 +301,10 @@ export function investigate(
       answer = focus.length === 2 ? '当前画布内没有可达路径。可在详情中查找全图路径。' : '请先多选两个节点。'
   } else if (/矛盾|演化|版本|冲突|contradict|evol/i.test(question)) {
     const chain = new Set(focus)
-    const changes = edges.filter((e) =>
-      /替代|补充|佐证|反驳|冲突|replaces|enriches|confirms|challenges/i.test(e.label || ''),
+    const changes = edges.filter(
+      (e) =>
+        e.kind === 'evolves' ||
+        /替代|补充|佐证|反驳|冲突|replaces|enriches|confirms|challenges/i.test(e.label || ''),
     )
     for (const id of chain)
       for (const e of changes) if (e.source === id || e.target === id) chain.add(neighbor(e, id))
@@ -384,7 +386,7 @@ export function investigate(
       '当前范围没有跨社群连接。'
   } else if (wantsSource) {
     const evidence = relevant.filter(
-      (e) => e.label === '证据' || e.kind === 'mentions' || e.kind === 'reference',
+      (e) => e.kind === 'derived' || e.label === '证据' || e.kind === 'mentions' || e.kind === 'reference',
     )
     const refs = independent(
       evidence.flatMap((e) => [map.get(e.source)!, map.get(e.target)!]).filter((n) => n && !chosen.has(n.id)),

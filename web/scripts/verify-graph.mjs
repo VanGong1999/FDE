@@ -175,3 +175,39 @@ for (const group of graph.communities) {
   }
 }
 console.log('Verified ' + concepts.length + ' co-mentions with documentary evidence')
+
+const { provenance, form, semanticType } = await import('../src/guide/provenance.ts')
+const traces = provenance(graph, [], [])
+const traceIds = new Set(traces.nodes.map((n) => n.id))
+assert.equal(traceIds.size, traces.nodes.length)
+assert.equal(
+  traces.nodes.filter((n) => n.kind === 'revision').length,
+  graph.nodes.filter((n) => !n.navigation).reduce((sum, n) => sum + (n.history?.length || 0), 0),
+)
+assert.ok(
+  traces.edges.every((e) => traceIds.has(e.source) && traceIds.has(e.target) && e.source !== e.target),
+)
+assert.equal(
+  traces.nodes.filter((n) => n.kind === 'unit').length,
+  graph.nodes.filter((n) => !n.navigation && n.abstract).length,
+)
+for (const n of traces.nodes.filter((n) => n.kind === 'unit'))
+  assert.equal(nodes.get(n.origin).abstract, n.abstract)
+const traceThread = { id: 'thread:test', title: 'test', turns: [result] }
+const localTraces = provenance(local, [result.draft], [traceThread])
+assert.ok(
+  localTraces.edges.some(
+    (e) => e.source === result.draft.id && e.target === 'message:thread:test#0' && e.kind === 'derived',
+  ),
+)
+assert.equal(new Set([...traces.nodes, ...localTraces.nodes].map(semanticType)).size, 7)
+assert.equal(new Set([...traces.nodes, ...localTraces.nodes].map(form)).size, 3)
+assert.equal(
+  new Set([...traces.edges, ...localTraces.edges, ...relationships, ...concepts].map((e) => e.kind)).size,
+  11,
+)
+console.log(
+  'Trace → Unit → Crystal · ' +
+    traces.nodes.length +
+    ' provenance nodes, 7 semantic types, 11 relation types',
+)

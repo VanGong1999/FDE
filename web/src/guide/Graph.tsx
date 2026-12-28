@@ -1,3 +1,4 @@
+import { semanticType, form, provenance } from './provenance'
 import { unpack, type Frozen } from './snapshot'
 import { initialModel } from './local-model'
 import Orbit from './Orbit'
@@ -46,15 +47,7 @@ import {
 import './graph.css'
 
 const limit = 65
-const initialKinds = [
-  'contains',
-  'reference',
-  'mentions',
-  'prerequisite',
-  'example',
-  'personal',
-  'related',
-] as GraphEdge['kind'][]
+const initialKinds = Object.keys(edgeLabels) as GraphEdge['kind'][]
 type Snapshot = { name: string; url: string; at: string }
 function readLocal<T>(key: string, fallback: T): T {
   try {
@@ -136,7 +129,8 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
     () => [...new Set(all.nodes.map((n) => n.date).filter((d): d is string => !!d))].sort(),
     [all],
   )
-  const data = useMemo(() => {
+  const trace = params.has('trace')
+  const dated = useMemo(() => {
     if (!until) return all
     const ids = new Set(all.nodes.filter((n) => n.date && n.date <= until).map((n) => n.id))
     for (const e of all.edges)
@@ -150,6 +144,10 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
         .filter((c) => c.members.length),
     }
   }, [all, until])
+  const data = useMemo(
+    () => (trace ? provenance(dated, files, threads, until) : dated),
+    [trace, dated, files, threads, until],
+  )
   const file = files.find((a) => a.id === selected)
   function save(a: Artifact) {
     const next = [a, ...files.filter((f) => f.id !== a.id)]
@@ -397,6 +395,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
         'community',
         'mode',
         'compute',
+        'trace',
         'orbit',
         'depth',
         'directed',
@@ -493,11 +492,11 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
   }
   function exportContext() {
     const context = {
-      version: 1,
+      version: 2,
       url: location.href,
       filters: kinds,
       selection: chosen,
-      nodes: view.nodes,
+      nodes: view.nodes.map((n) => ({ ...n, semanticType: semanticType(n), form: form(n) })),
       edges: view.lines,
       exportedAt: new Date().toISOString(),
     }
@@ -531,6 +530,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
               community: '',
               depth: '',
               mode: '',
+              trace: '',
               compute: '',
               orbit: '',
               until: '',
@@ -683,6 +683,23 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
           </div>
           <div className="graph-toolbar">
             <div className="graph-segment">
+              <button
+                aria-pressed={trace}
+                title="展开文档摘录、版本、社群和会话轮次"
+                onClick={() => {
+                  const parent = trace && node?.origin ? node.origin : selected
+                  set({
+                    trace: trace ? '' : '1',
+                    node: parent,
+                    target: '',
+                    rel: '',
+                    ...(!trace && !node && !cluster ? { mode: 'all', orbit: '1' } : {}),
+                  })
+                  setActiveEdge('')
+                }}
+              >
+                溯源层
+              </button>
               <button aria-pressed={computed} onClick={() => set({ compute: computed ? '' : '1' })}>
                 {computed ? '社群着色' : '计算社群'}
               </button>
@@ -758,6 +775,23 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
               )}
             </div>
           )}
+          {trace && (
+            <div className="cluster-strip" aria-label="知识形式">
+              <span>原始记录 → 摘录与笔记 → 结晶</span>
+              {(['Trace', 'Unit', 'Crystal'] as const).map((layer) => (
+                <button
+                  key={layer}
+                  onClick={() => {
+                    finish(view.nodes.filter((n) => form(n) === layer).map((n) => n.id))
+                    toggle(true)
+                  }}
+                  disabled={!view.nodes.some((n) => form(n) === layer)}
+                >
+                  {layer} · {view.nodes.filter((n) => form(n) === layer).length}
+                </button>
+              ))}
+            </div>
+          )}
           <div ref={canvas} className="graph-canvas">
             <Canvas
               marked={marked}
@@ -780,6 +814,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
           </div>
           <div className="graph-status">
             <span>
+              {trace ? '溯源 · ' : ''}
               {view.nodes.length} 个可见节点 · {view.lines.length} 条可见边
             </span>
             <span>
@@ -866,7 +901,55 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                     {node.group && node.kind !== 'group' && ' · ' + byName('group:' + node.group)}
                   </div>
                   {!file && <h3>{node.name}</h3>}
-                  {node.path && node.abstract && <p>{node.abstract}</p>}
+                  {trace && (
+                    <small>
+                      {form(node)} · {semanticType(node)} · {node.date}
+                    </small>
+                  )}
+                  {!file && node.abstract && <p>{node.abstract}</p>}
+                  {node.origin && (
+                    <div className="research-row">
+                      {node.commit && (
+                        <a
+                          target="_blank"
+                          rel="noreferrer"
+                          className="source-row"
+                          href={
+                            repo +
+                            '/blob/' +
+                            node.commit +
+                            '/' +
+                            node.origin.split('/').map(encodeURIComponent).join('/')
+                          }
+                        >
+                          打开历史正文 ↗
+                        </a>
+                      )}
+                      {node.kind === 'topic' ? (
+                        <button
+                          className="graph-button"
+                          onClick={() => set({ node: '', target: '', community: node.origin!, chat: '1' })}
+                        >
+                          调查主题
+                        </button>
+                      ) : (
+                        <button className="graph-button" onClick={() => focus(node.origin!)}>
+                          定位来源
+                        </button>
+                      )}
+                      {node.kind === 'message' && (
+                        <button
+                          className="graph-button"
+                          onClick={() => {
+                            choose(node.origin!)
+                            openChat(true)
+                          }}
+                        >
+                          恢复会话
+                        </button>
+                      )}
+                    </div>
+                  )}
                   {file && <Editor key={file.id} existing file={file} save={save} />}
                   {node.path && (
                     <details className="graph-sub">
@@ -1172,21 +1255,23 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
               <details className="graph-sub" open={!node}>
                 <summary>关系筛选</summary>
                 <div className="graph-filters">
-                  {Object.entries(edgeLabels).map(([key, label]) => {
-                    const kind = key as GraphEdge['kind']
-                    return (
-                      <label className="graph-check" key={key}>
-                        <input
-                          type="checkbox"
-                          checked={kinds.includes(kind)}
-                          onChange={(e) =>
-                            setKinds(e.target.checked ? [...kinds, kind] : kinds.filter((k) => k !== kind))
-                          }
-                        />
-                        {label}
-                      </label>
-                    )
-                  })}
+                  {Object.entries(edgeLabels)
+                    .filter(([key]) => trace || !['evolves', 'derived', 'member', 'message'].includes(key))
+                    .map(([key, label]) => {
+                      const kind = key as GraphEdge['kind']
+                      return (
+                        <label className="graph-check" key={key}>
+                          <input
+                            type="checkbox"
+                            checked={kinds.includes(kind)}
+                            onChange={(e) =>
+                              setKinds(e.target.checked ? [...kinds, kind] : kinds.filter((k) => k !== kind))
+                            }
+                          />
+                          {label}
+                        </label>
+                      )
+                    })}
                 </div>
               </details>
               <section className="graph-sub">
