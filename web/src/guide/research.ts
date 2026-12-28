@@ -1,3 +1,4 @@
+import { synthesis } from './quality.ts'
 import { UndirectedGraph } from 'graphology'
 import louvain from 'graphology-communities-louvain'
 import { indexEdges, neighbor, shortestPath } from './graph-model.ts'
@@ -253,6 +254,7 @@ export function investigate(
           '，从 ' +
           sources.length +
           ' 篇文档梳理关键线索。',
+        synthesis(sources, edges),
         ...sources.map(
           (s, i) =>
             '[' +

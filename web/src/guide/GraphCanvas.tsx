@@ -1,3 +1,4 @@
+import { MiniMap, Tip } from './MapTools'
 import { Lasso, type Selection } from './Orbit'
 import { useMemo, useRef, useState } from 'react'
 import ForceGraph2D, { type ForceGraphMethods } from 'react-force-graph-2d'
@@ -36,6 +37,7 @@ export default function GraphCanvas({
   onEdge: (id: string) => void
 }) {
   const [hover, setHover] = useState<string>()
+  const labels = useRef<{ point: Point; paint: () => void }[]>([])
   const drawn = useRef<{ x: number; y: number; w: number }[]>([])
   const graph = useRef<ForceGraphMethods<Point, Line>>(undefined)
   const data = useMemo(() => {
@@ -78,6 +80,12 @@ export default function GraphCanvas({
           linkLabel={() => ''}
           onRenderFramePre={() => {
             drawn.current = []
+            labels.current = []
+          }}
+          onRenderFramePost={() => {
+            const rank = (n: Point) =>
+              n.id === hover ? 1e6 : n.id === selected ? 1e5 : marked.has(n.id) ? 1e4 : n.weight
+            labels.current.sort((a, b) => rank(b.point) - rank(a.point)).forEach((l) => l.paint())
           }}
           nodeCanvasObject={(node, ctx, scale) => {
             const { x = 0, y = 0 } = node
@@ -104,31 +112,33 @@ export default function GraphCanvas({
               scale >= 1.65 ||
               node.kind === 'group'
             ) {
-              const font = 11 / scale
-              ctx.font = `500 ${font}px system-ui`
-              const length = width < 550 ? 8 : overview ? 13 : 18
-              const label = node.name.length > length ? node.name.slice(0, length - 1) + '…' : node.name
-              const textWidth = ctx.measureText(label).width
-              const point = { x: x * scale, y: (y + r) * scale, w: textWidth * scale }
-              if (
-                !active &&
-                drawn.current.some(
-                  (p) => Math.abs(point.y - p.y) < 21 && Math.abs(point.x - p.x) < (p.w + point.w) / 2 + 10,
-                )
-              )
-                return
-              drawn.current.push(point)
-              ctx.fillStyle = dark ? '#182231eb' : '#ffffffeb'
-              ctx.fillRect(
-                x - textWidth / 2 - 3 / scale,
-                y + r + 3 / scale,
-                textWidth + 6 / scale,
-                font + 5 / scale,
-              )
-              ctx.textAlign = 'center'
-              ctx.textBaseline = 'top'
-              ctx.fillStyle = dark ? '#e2ebf8' : '#253953'
-              ctx.fillText(label, x, y + r + 5 / scale)
+              labels.current.push({
+                point: node,
+                paint: () => {
+                  const font = 11 / scale
+                  ctx.font = `500 ${font}px system-ui`
+                  const length = width < 550 ? 8 : overview ? 13 : 18
+                  const label = node.name.length > length ? node.name.slice(0, length - 1) + '…' : node.name
+                  const textWidth = ctx.measureText(label).width
+                  const point = [r * scale + 3, -r * scale - 19, r * scale + 22]
+                    .map((d) => ({ x: x * scale, y: y * scale + d, w: textWidth * scale }))
+                    .find(
+                      (p) =>
+                        !drawn.current.some(
+                          (q) => Math.abs(p.y - q.y) < 18 && Math.abs(p.x - q.x) < (p.w + q.w) / 2 + 7,
+                        ),
+                    )
+                  if (!point) return
+                  drawn.current.push(point)
+                  const top = point.y / scale
+                  ctx.fillStyle = dark ? '#182231eb' : '#ffffffeb'
+                  ctx.fillRect(x - textWidth / 2 - 3 / scale, top, textWidth + 6 / scale, font + 5 / scale)
+                  ctx.textAlign = 'center'
+                  ctx.textBaseline = 'top'
+                  ctx.fillStyle = dark ? '#e2ebf8' : '#253953'
+                  ctx.fillText(label, x, top + 2 / scale)
+                },
+              })
             }
           }}
           nodePointerAreaPaint={(node, color, ctx) => {
@@ -161,6 +171,26 @@ export default function GraphCanvas({
           onEngineStop={fit}
           warmupTicks={35}
           cooldownTicks={65}
+        />
+      )}
+      {!lasso && nodes.length >= 24 && (
+        <MiniMap
+          read={() => {
+            const g = graph.current
+            if (!g) return
+            return {
+              points: data.nodes.map((n) => ({ ...n, x: n.x || 0, y: n.y || 0 })),
+              a: g.screen2GraphCoords(0, 0),
+              b: g.screen2GraphCoords(width, height),
+            }
+          }}
+          move={(x, y) => graph.current?.centerAt(x, y, 250)}
+        />
+      )}
+      {hover && !lasso && (
+        <Tip
+          node={data.nodes.find((n) => n.id === hover)}
+          count={data.nodes.find((n) => n.id === hover)?.weight || 0}
         />
       )}
       {lasso && (

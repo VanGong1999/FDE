@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import type { GraphNode, KnowledgeGraph } from '../types/graph'
 import type { Artifact } from './research'
-import { checkSources, disconnected, revision, similarFiles, suggestions } from './quality'
+import { refreshDraft, checkSources, disconnected, revision, similarFiles, suggestions } from './quality'
 import { graphHref } from './graph-model'
 import { link, repo } from './data'
 
@@ -30,6 +30,24 @@ export default function Review({
     similarFiles(files.slice(i + 1), f.id, f.title, f.body).map((d) => ({ ...d, other: f })),
   )
   const candidates = examined ? suggestions(examined, graph.nodes, graph.edges) : []
+  const docs = graph.nodes.filter((n) => n.path && !n.navigation)
+  const sources = new Set(
+    graph.edges.filter((e) => e.kind === 'reference' && e.evidence).map((e) => e.source),
+  )
+  const single = new Set(isolated.map((n) => n.id))
+  const evidence = (n: GraphNode) => !!n.sourceUrl || sources.has(n.id)
+  const cutoff = Date.parse(graph.dates?.at(-1) || '') - 90 * 86400000
+  const recent = (n: GraphNode) => Date.parse(n.history?.[0]?.date || '') >= cutoff
+  const healthy = docs.filter((n) => recent(n) && evidence(n) && !single.has(n.id))
+  const percent = (n: number) => Math.round((n * 100) / Math.max(1, docs.length)) + '%'
+  const bridges = (graph.discoveries || []).filter(
+    (b) =>
+      !graph.edges.some(
+        (e) =>
+          e.kind === 'personal' &&
+          ((e.source === b.source && e.target === b.id) || (e.source === b.id && e.target === b.source)),
+      ),
+  )
   const open = (n: GraphNode) => (n.path ? link(n.path) : graphHref(n.id))
   return (
     <div className="investigation review-panel">
@@ -45,6 +63,57 @@ export default function Review({
           </span>
         ))}
       </div>
+      <details>
+        <summary>文档健康度 · {percent(healthy.length)} 达标</summary>
+        <p>
+          共 {docs.length} 篇正文。达标需有可追溯依据、近 90 天有 Git
+          修订且有正文直连。修订时间不代表事实有效期。
+        </p>
+        <p>证据覆盖 {percent(docs.filter(evidence).length)} · 官方原文或正文引用</p>
+        <p>
+          近期修订 {percent(docs.filter(recent).length)} · 以最近入库日 {graph.dates?.at(-1)} 为准
+        </p>
+        {docs
+          .filter((n) => !recent(n))
+          .slice(0, 8)
+          .map((n) => (
+            <button className="source-row" key={n.id} onClick={() => focus(n.id)}>
+              {n.history?.[0]?.date || '日期未知'} · {n.name}
+            </button>
+          ))}
+      </details>
+      <details>
+        <summary>跨分区发现 · {bridges.length}</summary>
+        <p>结合语义向量与共同用语生成。相似度只用于排序，请核对两篇正文后再连线。</p>
+        {bridges.map((b) => {
+          const reason = '语义相似度 ' + (b.score / 100).toFixed(2) + ' · ' + b.terms.join('、')
+          return (
+            <div className="review-source" key={b.source + b.id}>
+              <Link to={link(b.source)}>{nodes.get(b.source)?.name}</Link> ↔{' '}
+              <Link to={link(b.id)}>{nodes.get(b.id)?.name}</Link>
+              <p>{reason}</p>
+              <button onClick={() => propose(b.source, b.id, reason)}>核对连线</button>
+            </div>
+          )
+        })}
+      </details>
+      <details>
+        <summary>版本变化 · {graph.events?.length || 0}</summary>
+        <p>按相邻日期正文差异和否定词筛选，候选需对照上下文确认。</p>
+        {graph.events?.map((e) => (
+          <div className="review-source" key={e.sha + e.id}>
+            <b>
+              {e.kind} · {e.date}
+            </b>
+            <p>{nodes.get(e.id)?.name || e.id}</p>
+            {e.before && <p>原文 · {e.before}</p>}
+            <p>更新 · {e.after}</p>
+            <a href={repo + '/blob/' + e.sha + '/' + e.id} target="_blank" rel="noreferrer">
+              核对历史版本 ↗
+            </a>
+          </div>
+        ))}
+      </details>
       <h3>成果与来源</h3>
       <p>对照当前资料库的 Git 版本与保存时的证据。复核只记录确认时间和版本，保留原始摘录。</p>
       {!files.length && <p>保存笔记、报告或结晶后，可在这里核对来源。</p>}
@@ -83,6 +152,20 @@ export default function Review({
               </div>
             )
           })}
+          {flags.length > 0 && flags.every((f) => f.live) && (
+            <details>
+              <summary>预览来源更新建议</summary>
+              <p>{refreshDraft(file, nodes, graph.edges)?.body.slice(file.body.length)}</p>
+              <button
+                onClick={() => {
+                  const draft = refreshDraft(file, nodes, graph.edges)
+                  if (draft) save(draft)
+                }}
+              >
+                追加更新并保留旧版，转为待复核
+              </button>
+            </details>
+          )}
           <button
             disabled={!file.sources.length || flags.some((f) => !f.live)}
             onClick={() =>
@@ -111,7 +194,7 @@ export default function Review({
         </>
       )}
       <h3>独立文档</h3>
-      <p>以下文章没有正文直连。选择文章，按共同概念和关键词查找候选。确认后才会保存个人连线。</p>
+      <p>以下文章没有正文直连。选择文章，按语义相似度、共同概念和关键词查找候选。确认后才会保存个人连线。</p>
       {isolated.slice(0, limit).map((n) => (
         <div className="suggestion" key={n.id}>
           <button

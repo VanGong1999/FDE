@@ -5,6 +5,7 @@ import type { GraphNode, GraphEdge } from '../types/graph'
 import type { BundleRequest } from './okf'
 
 export default function GraphExport({
+  catalog,
   nodes,
   edges,
   selected,
@@ -12,6 +13,7 @@ export default function GraphExport({
   json,
   replay,
 }: {
+  catalog: GraphNode[]
   nodes: GraphNode[]
   edges: GraphEdge[]
   selected: string[]
@@ -60,6 +62,7 @@ export default function GraphExport({
       const scope = only ? nodes.filter((n) => selected.includes(n.id)) : nodes
       w.postMessage({
         nodes: scope,
+        catalog: privateData && !replay ? catalog : undefined,
         edges,
         files: !privateData || replay ? [] : files.filter((f) => scope.some((n) => n.id === f.id)),
         privateData,

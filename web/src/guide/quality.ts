@@ -78,7 +78,7 @@ export function suggestions(source: GraphNode, nodes: GraphNode[], edges: GraphE
     }))
   const freq = new Map<string, number>()
   for (const word of terms) freq.set(word, candidates.filter((n) => has(n.text, word)).length)
-  return candidates
+  const ranked = candidates
     .flatMap(({ node, title, text }) => {
       const shared = [...(concepts.get(source.id) || [])]
         .filter((id) => concepts.get(node.id)?.has(id))
@@ -117,5 +117,85 @@ export function suggestions(source: GraphNode, nodes: GraphNode[], edges: GraphE
       return [{ node, reason, score }]
     })
     .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
+  const similar =
+    source.near?.flatMap((s) => {
+      const n = candidates.find((c) => c.node.id === s.id)?.node
+      if (!n) return []
+      const prior = ranked.find((c) => c.node.id === s.id)
+      return [
+        {
+          node: n,
+          score: s.score + (prior ? 12 : 0),
+          reason:
+            (s.cross ? '跨分区 · ' : '') +
+            '语义相似度 ' +
+            (s.score / 100).toFixed(2) +
+            ' · 共同用语 ' +
+            s.terms.join('、'),
+        },
+      ]
+    }) || []
+  if (source.near)
+    return [
+      ...similar,
+      ...ranked.filter((c) => c.score >= 45 && !similar.some((s) => s.node.id === c.node.id)),
+    ]
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3)
+  return ranked.slice(0, 3)
+}
+
+export function synthesis(sources: GraphNode[], edges: GraphEdge[]) {
+  if (sources.length < 2) return ''
+  const shared = new Map<string, Set<number>>()
+  function add(term: string, index: number) {
+    if (!shared.has(term)) shared.set(term, new Set())
+    shared.get(term)!.add(index + 1)
+  }
+  const segmenter = new Intl.Segmenter('zh', { granularity: 'word' })
+  sources.forEach((s, i) => {
+    for (const e of edges) if (e.source === s.id && e.target.startsWith('concept:')) add(e.target.slice(8), i)
+    for (const token of segmenter.segment(s.name)) {
+      if (
+        token.isWordLike &&
+        token.segment.length >= 2 &&
+        !/^([0-9]+|如何|什么|使用|配置|介绍|概述|以及|一个|相关|进行|创建|管理|设置)$/.test(token.segment)
+      )
+        add(token.segment, i)
+    }
+  })
+  const common = [...shared].filter(([, ids]) => ids.size > 1).sort((a, b) => b[1].size - a[1].size)
+  const topics = common.slice(0, 4).map(([t, ids]) => t + ' ' + [...ids].map((i) => '[' + i + ']').join(''))
+  const unique = sources.map((s, i) => {
+    const terms = [...shared].filter(([, ids]) => ids.size === 1 && ids.has(i + 1)).map(([t]) => t)
+    return '[' + (i + 1) + '] ' + (terms.slice(0, 3).join('、') || s.section || s.name)
+  })
+  return [
+    topics.length ? '共同主题 · ' + topics.join('；') : '各来源尚无共同标题词或概念，请分别核对。',
+    '各篇侧重 · ' + unique.join(' / '),
+  ].join('\n')
+}
+export function refreshDraft(file: Artifact, nodes: Map<string, GraphNode>, edges: GraphEdge[]) {
+  const sources = file.sources.map((n) => nodes.get(n.id) || n)
+  const changes = checkSources(file, nodes)
+  if (!changes.length || changes.some((x) => !x.live)) return
+  const at = new Date().toISOString()
+  const updates = changes.map(
+    ({ live }) =>
+      '[[' +
+      live!.name +
+      ']] · ' +
+      (live!.history?.[0]?.date || '新版本') +
+      '\n' +
+      (live!.abstract || live!.name),
+  )
+  return {
+    ...file,
+    sources,
+    review: undefined,
+    versions: [{ date: at, body: file.body }, ...(file.versions || [])],
+    body: [file.body, '来源更新 · ' + at.slice(0, 10), synthesis(sources, edges), ...updates]
+      .filter(Boolean)
+      .join('\n\n'),
+  }
 }

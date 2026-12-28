@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { GraphNode, GraphEdge } from '../types/graph'
+import { Tip, MiniMap } from './MapTools'
 import { colors, tint } from './graph-model'
 
 type XY = { x: number; y: number }
@@ -155,11 +156,17 @@ export default function Orbit({
     ctx.globalAlpha = 1
     ctx.font = '12px system-ui'
     ctx.textAlign = 'center'
-    const occupied: XY[] = []
-    for (const p of [...pts.filter((p) => hover === p.n.id), ...labels]) {
-      if (occupied.some((q) => Math.abs(p.x - q.x) < 130 && Math.abs(p.y - q.y) < 22)) continue
-      occupied.push(p)
+    const occupied: (XY & { w: number })[] = []
+    for (const p of [
+      ...pts.filter((p) => hover === p.n.id),
+      ...pts.filter((p) => marked.has(p.n.id)).slice(0, 6),
+      ...labels,
+    ]) {
       const title = p.n.name.slice(0, 14)
+      const w = ctx.measureText(title).width,
+        y = p.y - p.r - 5
+      if (occupied.some((q) => Math.abs(p.x - q.x) < (w + q.w) / 2 + 8 && Math.abs(y - q.y) < 18)) continue
+      occupied.push({ x: p.x, y, w })
       ctx.lineWidth = 4
       ctx.strokeStyle = dark ? '#182231' : '#fff'
       ctx.strokeText(title, p.x, p.y - p.r - 5)
@@ -183,6 +190,7 @@ export default function Orbit({
             tilt((y) => y + e.movementY * 0.009)
           } else inspect(hit(e.nativeEvent.offsetX, e.nativeEvent.offsetY)?.id || '')
         }}
+        onPointerLeave={() => inspect('')}
         onPointerCancel={() => (drag.current = null)}
         onPointerUp={(e) => {
           const start = drag.current
@@ -193,6 +201,22 @@ export default function Orbit({
           }
         }}
       />
+      {hover && !lasso && (
+        <Tip
+          node={nodes.find((n) => n.id === hover)}
+          count={edges.filter((e) => e.source === hover || e.target === hover).length}
+        />
+      )}
+      {!lasso && nodes.length >= 24 && (
+        <MiniMap
+          read={() => ({
+            points: pts.map((p) => ({ ...p.n, x: p.x, y: p.y })),
+            a: { x: 0, y: 0 },
+            b: { x: width, y: height },
+          })}
+          move={(_x, _y, id) => onSelect(id, false)}
+        />
+      )}
       <div className="map-controls">
         <button title="放大" onClick={() => scale(Math.min(10, zoom * 1.3))}>
           ＋

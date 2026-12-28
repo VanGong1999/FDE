@@ -8,7 +8,9 @@ export type Frozen = {
 }
 
 export async function pack(value: Frozen) {
-  const stream = new Blob([JSON.stringify(value)]).stream().pipeThrough(new CompressionStream('gzip'))
+  const stream = new Blob([JSON.stringify(value, (k, v) => (k === 'near' ? undefined : v))])
+    .stream()
+    .pipeThrough(new CompressionStream('gzip'))
   const bytes = new Uint8Array(await new Response(stream).arrayBuffer())
   let binary = ''
   for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192))

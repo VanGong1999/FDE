@@ -46,6 +46,7 @@ export interface GraphNode {
   history?: { sha: string; date: string }[]
   abstract?: string
   is_crystal?: boolean
+  near?: Similarity[]
   navigation?: boolean
 }
 
@@ -61,7 +62,14 @@ export interface GraphEdge {
 }
 
 export interface KnowledgeGraph {
+  dates?: string[]
+  discoveries?: (Similarity & { source: string })[]
+  events?: { id: string; date: string; sha: string; kind: string; before?: string; after: string }[]
+
   nodes: GraphNode[]
   edges: GraphEdge[]
   communities: { id: string; name: string; members: string[]; summary?: string; sources?: string[] }[]
 }
+
+export type Similarity = { id: string; score: number; terms: string[]; cross: boolean }
+export type HistoryView = { date: string; sha: string; graph: KnowledgeGraph; bodies: Record<string, string> }

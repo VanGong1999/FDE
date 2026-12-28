@@ -354,3 +354,280 @@
     min-width: 210px;
   }
 }
+.graph-workbench {
+  position: relative;
+  isolation: isolate;
+}
+.graph-workbench .box-head > span {
+  margin-right: auto;
+}
+.atlas-buttons,
+.atlas-dialog header,
+.atlas-nav header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.guide .atlas-buttons button {
+  padding: 6px;
+  border-radius: 6px;
+  min-width: 28px;
+  justify-content: center;
+  color: var(--copy);
+}
+.guide .atlas-buttons button[aria-pressed='true'],
+.atlas-buttons button:hover,
+.atlas-nav button:hover,
+.historic {
+  background: var(--wash);
+  color: var(--brand);
+}
+.guide .atlas-buttons button svg {
+  width: 16px;
+  height: 16px;
+}
+.graph-workbench:not(.with-details) .graph-inspector,
+.drawer-toggle,
+.swap-side {
+  display: none;
+}
+.graph-workbench:not(.with-details) .graph-columns {
+  grid-template-columns: minmax(0, 1fr);
+}
+.graph-workbench.with-nav .graph-columns {
+  grid-template-columns: 178px minmax(0, 1fr);
+}
+.graph-workbench.with-nav.with-details .graph-columns {
+  grid-template-columns: 178px minmax(0, 1fr) minmax(265px, 27%);
+}
+.atlas-nav {
+  overflow: auto;
+  min-height: 0;
+  max-height: calc(58vh + 180px);
+  border-right: 1px solid var(--rule);
+  padding: 12px;
+  font-size: 12px;
+}
+.atlas-nav header,
+.atlas-dialog header {
+  justify-content: space-between;
+  font-weight: 650;
+  margin-bottom: 9px;
+}
+.atlas-nav header:not(:first-child) {
+  margin-top: 16px;
+}
+.atlas-nav small,
+.map-tip small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.atlas-nav > button {
+  display: block;
+  text-align: left;
+  padding: 6px 3px;
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.atlas-nav header button,
+.historic button,
+.atlas-dialog header button,
+.atlas-dialog a {
+  color: var(--brand);
+  font-weight: 500;
+}
+.historic {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+.historic button {
+  float: right;
+  text-decoration: underline;
+}
+.guide .graph-workbench.immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background: var(--paper);
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  max-width: none;
+}
+body:has(.immersive) {
+  overflow: hidden;
+}
+.immersive .graph-columns,
+.immersive .graph-canvas {
+  flex: 1;
+  min-height: 0;
+}
+.immersive .graph-map {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.immersive .graph-columns :is(.atlas-nav, .graph-inspector) {
+  max-height: 100%;
+  min-height: 0;
+}
+.mini-map,
+.map-tip {
+  position: absolute;
+  left: 12px;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--paper) 95%, transparent);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px #162b4810;
+}
+.mini-map {
+  bottom: 12px;
+  cursor: crosshair;
+  width: min(23%, 144px);
+}
+.map-tip {
+  top: 12px;
+  padding: 10px 12px;
+  max-width: min(72%, 290px);
+  font-size: 12px;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+.map-tip p {
+  margin: 5px 0;
+}
+.map-tip small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.atlas-dialog {
+  margin: auto;
+  max-width: 96vw;
+  max-height: 94dvh;
+  color: var(--copy);
+  background: var(--paper);
+  font-size: 13px;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  padding: 16px;
+}
+.atlas-dialog::backdrop {
+  background: #09182c80;
+  backdrop-filter: blur(3px);
+}
+.backup-box {
+  width: 430px;
+  line-height: 1.8;
+}
+.backup-box p {
+  margin: 12px 0;
+}
+.backup-box input {
+  max-width: 100%;
+}
+.compare-box {
+  width: 1340px;
+}
+.compare-panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.compare-panes select {
+  width: 100%;
+  padding: 9px;
+  background: var(--wash);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.compare-panes article {
+  height: 72dvh;
+  overflow: auto;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  padding: 8px 14px;
+}
+.compare-panes article :is(h1, h2, h3, h4) {
+  font-size: 1.2em;
+  margin: 1em 0 0.5em;
+  font-weight: 650;
+}
+.compare-panes article :is(p, pre, ul, ol) {
+  margin: 0.7em 0;
+}
+.compare-panes article :is(pre, th, td) {
+  background: var(--wash);
+  padding: 5px;
+  white-space: pre-wrap;
+  border: 1px solid var(--rule);
+}
+.compare-panes article li {
+  margin-left: 1.4em;
+  list-style: disc;
+}
+@media (max-width: 820px) {
+  .guide .graph-workbench .graph-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .graph-workbench .box-head > span {
+    display: none;
+  }
+  .graph-workbench .drawer-toggle {
+    display: block;
+    width: 100%;
+    color: var(--brand);
+    padding: 7px;
+    background: var(--wash);
+    font-size: 12px;
+  }
+  .guide .graph-workbench .graph-columns :is(.graph-inspector, .atlas-nav) {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 12;
+    max-height: 58dvh;
+    background: var(--paper);
+    padding: 0 12px max(16px, env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 32px #13253824;
+    border-radius: 16px 16px 0 0;
+    overscroll-behavior: contain;
+  }
+  .guide .graph-workbench .graph-columns .atlas-nav {
+    z-index: 13;
+    padding-top: 14px;
+  }
+  .graph-inspector .drawer-toggle {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--paper);
+  }
+  .compare-panes {
+    display: block;
+  }
+  .compare-panes.side-0 section + section,
+  .compare-panes.side-1 section:first-child {
+    display: none;
+  }
+  .swap-side {
+    display: inline-flex;
+  }
+  .guide .graph-workbench .box-head h2 {
+    font-size: 14px;
+  }
+  .guide .atlas-buttons button {
+    min-width: 24px;
+    padding: 6px 4px;
+  }
+}
+@media (max-width: 370px) {
+  .graph-workbench h2 svg {
+    display: none;
+  }
+  .atlas-buttons {
+    gap: 0;
+  }
+}

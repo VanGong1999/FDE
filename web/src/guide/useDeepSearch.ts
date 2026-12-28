@@ -4,7 +4,7 @@ import { contentUrl } from '../lib/paths'
 
 export function useDeepSearch(
   enabled: boolean,
-  { query, nodes, edges, type, exclude }: Omit<RequestData, 'id'>,
+  { historical, bodies, query, nodes, edges, type, exclude }: Omit<RequestData, 'id'>,
 ) {
   const worker = useRef<Worker | null>(null)
   const counter = useRef(0)
@@ -36,6 +36,8 @@ export function useDeepSearch(
         }
         worker.current.postMessage({
           id,
+          historical,
+          bodies,
           query,
           type,
           exclude,
@@ -48,7 +50,7 @@ export function useDeepSearch(
       }
     }, 220)
     return () => clearTimeout(timer)
-  }, [enabled, query, nodes, edges, type, exclude])
+  }, [enabled, historical, bodies, query, nodes, edges, type, exclude])
   return enabled &&
     reply?.query === query &&
     reply.type === type &&

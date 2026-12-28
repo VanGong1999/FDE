@@ -1,3 +1,8 @@
+import { persist, loadThreads, frameValue } from './vault'
+import { useHistoryView } from './useHistoryView'
+import Compare from './Compare'
+import Backup from './Backup'
+import { PanelLeft, PanelRight, Maximize, Minimize, Keyboard } from 'lucide-react'
 import GraphExport from './GraphExport'
 import { useDeepSearch } from './useDeepSearch'
 import Review from './Review'
@@ -106,7 +111,9 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
   const depth = params.get('depth') === '2' ? 2 : 1
   const ordered = params.get('directed') === '1'
   const mode = params.get('mode') || 'hubs'
+  const [notice, setNotice] = useState('')
   const [files, setFiles] = useState(() => read<Artifact>(filesKey))
+  const [ready, loaded] = useState(false)
   const [threads, setThreads] = useState(() => read<Thread>(threadsKey))
   const [thread, choose] = useState('')
   const chat = params.has('chat')
@@ -130,29 +137,21 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
   const computed = params.has('compute')
   const until = params.get('until') || ''
   const all = useMemo(() => augment(base, files, threads), [base, files, threads])
-  const dates = useMemo(
-    () => [...new Set(all.nodes.map((n) => n.date).filter((d): d is string => !!d))].sort(),
-    [all],
-  )
+  const dates = [...(base.dates || []), '当前']
+  const { snapshot, failed } = useHistoryView(until)
   const trace = params.has('trace')
-  const dated = useMemo(() => {
-    if (!until) return all
-    const ids = new Set(all.nodes.filter((n) => n.date && n.date <= until).map((n) => n.id))
-    for (const e of all.edges)
-      if (ids.has(e.source) && e.kind === 'mentions') ids.add(e.target)
-      else if (ids.has(e.target) && e.kind === 'contains') ids.add(e.source)
-    return {
-      nodes: all.nodes.filter((n) => ids.has(n.id)),
-      edges: all.edges.filter((e) => ids.has(e.source) && ids.has(e.target)),
-      communities: all.communities
-        .map((c) => ({ ...c, members: c.members.filter((id) => ids.has(id)) }))
-        .filter((c) => c.members.length),
-    }
-  }, [all, until])
-  const data = useMemo(
-    () => (trace ? provenance(dated, files, threads, until) : dated),
-    [trace, dated, files, threads, until],
+  const dated = useMemo(
+    () => (until ? snapshot?.graph || { nodes: [], edges: [], communities: [] } : all),
+    [until, snapshot, all],
   )
+  const data = useMemo(
+    () => (trace ? provenance(dated, until ? [] : files, until ? [] : threads, until) : dated),
+    [dated, trace, files, threads, until],
+  )
+  const documentLink = (id: string) =>
+    snapshot
+      ? repo + '/blob/' + snapshot.sha + '/' + id.split('/').map(encodeURIComponent).join('/')
+      : link(id)
   const file = files.find((a) => a.id === selected)
   function save(a: Artifact) {
     const next = [a, ...files.filter((f) => f.id !== a.id)]
@@ -163,15 +162,32 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
     } else setNotice('保存失败，请检查浏览器存储空间。')
     return false
   }
-  function record(t: Thread) {
-    const latest = read<Thread>(threadsKey)
-    const next = [
-      t,
-      ...latest.filter((other) => other.id !== t.id),
-      ...threads.filter((other) => other.id !== t.id && !latest.some((s) => s.id === other.id)),
-    ]
-    if (!storeLocal(threadsKey, next)) setNotice('存储空间不足，请导出当前调查。')
-    setThreads(next)
+  useEffect(() => {
+    let live = true
+    loadThreads()
+      .then((list) => {
+        if (live) setThreads((prev) => [...prev.filter((t) => !list.some((x) => x.id === t.id)), ...list])
+      })
+      .catch(() => {
+        if (live) setNotice('无法打开调查库，请检查浏览器存储权限并及时备份。')
+      })
+      .finally(() => {
+        if (live) loaded(true)
+      })
+    return () => {
+      live = false
+    }
+  }, [])
+  async function record(t: Thread) {
+    let saved = t
+    try {
+      ;[saved] = await persist([t])
+    } catch {
+      if (!storeLocal(threadsKey, [t, ...read<Thread>(threadsKey).filter((x) => x.id !== t.id)]))
+        setNotice('存储空间不足，当前调查仅在内存中，请立即备份。')
+      else setNotice('正在使用备用存储，请及时备份。')
+    }
+    setThreads((prev) => [saved, ...prev.filter((x) => x.id !== saved.id)])
   }
   const Canvas = spatial ? Orbit : GraphCanvas
   const [query, setQuery] = useState('')
@@ -194,7 +210,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
   }
   const [personal, setPersonal] = useState(() => readLocal<GraphEdge[]>('fde-graph-links-v1', []))
   const [sessions, setSessions] = useState(() => readLocal<Snapshot[]>('fde-graph-sessions-v1', []))
-  const [notice, setNotice] = useState('')
+
   const [proposal, propose] = useState<{ a: string; b: string; reason: string }>()
   const suggested = proposal && selected === proposal.a && target === proposal.b ? proposal.reason : ''
   const [relating, setRelating] = useState(false)
@@ -219,7 +235,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
         data.nodes,
         cluster ? data.edges.filter((e) => cluster.members.includes(e.source)) : data.edges,
       ),
-      ...personal.filter(
+      ...(until ? [] : personal).filter(
         (e) => nodes.has(e.source) && nodes.has(e.target) && (!until || !e.date || e.date <= until),
       ),
     ],
@@ -255,8 +271,19 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
     [active, node, endpoint, ordered],
   )
   const [deep, deepSearch] = useState(false)
+  const customBodies = useMemo(
+    () =>
+      Object.fromEntries(
+        until
+          ? Object.entries(snapshot?.bodies || {}).map(([id, text]) => [id, text.toLowerCase()])
+          : files.map((a) => [a.id, a.body.toLowerCase()]),
+      ),
+    [files, until, snapshot],
+  )
   const answer = useDeepSearch(deep && queryOpen, {
     query,
+    historical: !!until,
+    bodies: customBodies,
     nodes: data.nodes,
     edges: active,
     type,
@@ -369,19 +396,127 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                 : [],
     [selection, visibleIds, multi, lasso, path, selected, target, node, cluster, members],
   )
-  const marked = useMemo(() => new Set(lit.length ? lit : chosen), [lit, chosen])
+  const [wide, expand] = useState(false)
+  const [left, nav] = useState(false)
+  const [right, inspect] = useState(
+    () => !matchMedia('(max-width:820px)').matches || chat || review || !!target,
+  )
+  const [step, advance] = useState(-1)
+  const [playing, play] = useState(false)
+  const manual = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const undo = useRef<GraphEdge[][]>([])
+  const keys = useRef<HTMLDialogElement>(null)
+  const done = useStudy((s) => s.done)
+  const nextDocs = useMemo(() => {
+    const seen = new Set(done)
+    const scores = new Map<string, number>()
+    const rank = (id: string, score: number) => {
+      if (!seen.has(id) && nodes.get(id)?.path && !nodes.get(id)?.navigation)
+        scores.set(id, (scores.get(id) || 0) + score)
+    }
+    for (const id of [...new Set([selected, ...done.slice(0, 12)])]) {
+      const weight = id === selected ? 4 : 1
+      for (const e of adjacency.get(id) || [])
+        if (e.kind !== 'contains')
+          rank(e.source === id ? e.target : e.source, weight * (e.kind === 'prerequisite' ? 2 : 1))
+      for (const s of nodes.get(id)?.near || []) rank(s.id, (weight * s.score) / 100)
+    }
+    if (!scores.size) for (const n of data.nodes) rank(n.id, adjacency.get(n.id)?.length || 0)
+    return [...scores]
+      .filter(([id]) => id !== selected)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4)
+      .map(([id]) => nodes.get(id)!)
+  }, [selected, done, nodes, data, adjacency])
+  const pathKey = path?.nodes.join('\n')
+  const [priorPath, track] = useState(pathKey)
+  if (pathKey !== priorPath) {
+    track(pathKey)
+    play(false)
+    advance(-1)
+  }
+  useEffect(() => {
+    if (!path || !playing) return
+    const timer = setTimeout(() => {
+      if (step >= path.nodes.length - 2) play(false)
+      if (step < path.nodes.length - 1) advance((i) => i + 1)
+    }, 1150)
+    return () => clearTimeout(timer)
+  }, [playing, path, step])
+  function back() {
+    if (window.history.state?.idx > 0) window.history.back()
+    else set({ node: '', target: '', community: '' })
+  }
+  function revert() {
+    const prev = undo.current.at(-1)
+    if (prev && storeLocal('fde-graph-links-v1', prev)) {
+      undo.current.pop()
+      setPersonal(prev)
+      setActiveEdge('')
+      setNotice('已撤销上一次连线修改。')
+    } else setNotice('没有可撤销的连线修改。')
+  }
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (
+        document.querySelector('dialog[open]') ||
+        e.isComposing ||
+        (e.target instanceof HTMLElement && e.target.closest('input,textarea,select,[contenteditable=true]'))
+      )
+        return
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault()
+        revert()
+        return
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      switch (e.key) {
+        case '/':
+          e.preventDefault()
+          input.current?.focus()
+          break
+        case 'f':
+          expand(!wide)
+          break
+        case '?':
+          keys.current?.showModal()
+          break
+        case 'Escape':
+          if (queryOpen) setQueryOpen(false)
+          else if (right && matchMedia('(max-width:820px)').matches) inspect(false)
+          else expand(false)
+          break
+        case 'Backspace':
+          e.preventDefault()
+          back()
+          break
+        case 'g':
+          canvas.current?.querySelector<HTMLButtonElement>('[title="适配画布"],[title="复位"]')?.click()
+          canvas.current?.scrollIntoView({ block: 'center' })
+          break
+      }
+    }
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  })
+  const marked = useMemo(
+    () => new Set(path && step >= 0 ? [path.nodes[step]] : lit.length ? lit : chosen),
+    [lit, chosen, path, step],
+  )
   const rendered = useMemo(
     () =>
-      lit.length
-        ? view.lines.map((e) => ({
-            ...e,
-            highlighted: pathEdges.length
-              ? pathEdges.includes(e.id)
-              : e.highlighted ||
-                (lit.length > 1 && lit.length < 16 && marked.has(e.source) && marked.has(e.target)),
-          }))
-        : view.lines,
-    [view.lines, lit, marked, pathEdges],
+      path && step >= 0
+        ? view.lines.map((e) => ({ ...e, highlighted: path.edges.slice(0, step).some((p) => p.id === e.id) }))
+        : lit.length
+          ? view.lines.map((e) => ({
+              ...e,
+              highlighted: pathEdges.length
+                ? pathEdges.includes(e.id)
+                : e.highlighted ||
+                  (lit.length > 1 && lit.length < 16 && marked.has(e.source) && marked.has(e.target)),
+            }))
+          : view.lines,
+    [view.lines, lit, marked, pathEdges, path, step],
   )
   const summary = cluster?.sources?.every(
     (id) => visibleIds.has(id) && (!selection.length || chosen.includes(id)),
@@ -426,7 +561,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
       ])
         if (original.has(key)) safe.set(key, original.get(key)!)
       try {
-        const frozen = turn.frame.snapshot ? await unpack(turn.frame.snapshot) : undefined
+        const frozen = turn.frame.snapshot ? await unpack(await frameValue(turn.frame.snapshot)) : undefined
         update(safe)
         restore({ turn, frozen })
       } catch {
@@ -462,6 +597,8 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
     update(next)
   }
   function focus(id: string) {
+    inspect(true)
+    nav(false)
     set({ review: '', node: id, target: '', community: '', ...(!nodes.has(id) ? { until: '' } : {}) })
     setActiveEdge('')
     setExpanded(false)
@@ -476,6 +613,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
       return
     }
     if (picking) {
+      inspect(true)
       set({ target: id })
       setPicking(false)
       setQueryOpen(false)
@@ -507,6 +645,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
       setNotice('当前浏览器无法保存连线。')
       return
     }
+    undo.current.push(personal)
     setPersonal(next)
     setRelating(false)
     setActiveEdge(id)
@@ -533,7 +672,15 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
   return (
-    <section className="box graph-workbench" aria-label="知识图谱">
+    <section
+      className={[
+        'box graph-workbench',
+        wide ? 'immersive' : '',
+        left ? 'with-nav' : '',
+        right ? 'with-details' : '',
+      ].join(' ')}
+      aria-label="知识图谱"
+    >
       <header className="box-head">
         <h2>
           <Network />
@@ -543,6 +690,36 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
           {data.nodes.filter((n) => n.path).length} 篇文档 ·{' '}
           {edges.filter((e) => e.kind !== 'contains').length} 条关联
         </span>
+        <div className="atlas-buttons">
+          <button aria-label="学习导航" title="学习导航" aria-pressed={left} onClick={() => nav(!left)}>
+            <PanelLeft />
+          </button>
+          <Compare docs={dated.nodes.filter((n) => n.path)} chosen={chosen} snapshot={snapshot} />
+          {ready && <Backup threads={threads} />}
+          <button title="快捷键" aria-label="快捷键" onClick={() => keys.current?.showModal()}>
+            <Keyboard />
+          </button>
+          <button title="图谱详情" aria-label="图谱详情" aria-pressed={right} onClick={() => inspect(!right)}>
+            <PanelRight />
+          </button>
+          <button
+            title={wide ? '退出全屏' : '全屏'}
+            aria-label={wide ? '退出全屏' : '全屏'}
+            onClick={() => expand(!wide)}
+          >
+            {wide ? <Minimize /> : <Maximize />}
+          </button>
+        </div>
+        <dialog ref={keys} className="atlas-dialog backup-box">
+          <header>
+            <b>图谱快捷键</b>
+            <button onClick={() => keys.current?.close()}>关闭</button>
+          </header>
+          <p>/　搜索　　G　定位画布　　F　全屏</p>
+          <p>Backspace　返回　　Esc　收起　　?　帮助</p>
+          <p>⌘ / Ctrl + Z　撤销个人连线修改</p>
+          <button onClick={revert}>撤销上次连线修改</button>
+        </dialog>
       </header>
       <div className="graph-tools">
         <button
@@ -611,7 +788,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                   className="graph-button"
                   aria-pressed={deep}
                   onClick={() => deepSearch(!deep)}
-                  title="按需加载全文，结合别名与一跳关系检索"
+                  title="结合全文、语义向量和一跳关系检索，历史模式仅查当时资料"
                 >
                   深搜
                 </button>
@@ -633,7 +810,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                       ? '全文加载失败，已保留快速搜索'
                       : !answer
                         ? '正在检索正文与图谱…'
-                        : '正文与关系 · ' + answer.total + ' 条'}
+                        : (until ? '历史正文与关系 · ' : '全文与关联 · ') + answer.total + ' 条'}
                 </small>
               )}
               {results.slice(0, deep ? 60 : 9).map((n) => (
@@ -661,6 +838,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
           )}
         </div>
         <GraphExport
+          catalog={all.nodes}
           nodes={view.nodes}
           edges={view.lines}
           selected={chosen}
@@ -671,6 +849,27 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
       </div>
 
       <div className="graph-columns">
+        {left && (
+          <nav className="atlas-nav">
+            <header>
+              学习导航<button onClick={() => nav(false)}>收起</button>
+            </header>
+            <small>已读 {done.length} 篇 · 根据已读与当前节点推荐</small>
+            {nextDocs.map((n) => (
+              <button key={n.id} onClick={() => focus(n.id)}>
+                {n.name}
+              </button>
+            ))}
+            <header>分区</header>
+            {data.nodes
+              .filter((n) => n.kind === 'group')
+              .map((n) => (
+                <button key={n.id} onClick={() => focus(n.id)}>
+                  {n.name}
+                </button>
+              ))}
+          </nav>
+        )}
         <div className="graph-map">
           <div className="graph-toolbar">
             <div className="graph-segment">
@@ -793,14 +992,17 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                 </button>
               )}
             </div>
-            <label className="research-date" title="截至所选日期已入库的文档，展示当前引用关系">
-              入库至{' '}
+            <label
+              className="research-date"
+              title="按 Git 作者日期还原当日最后一次文档提交，历史视图不叠加个人连线"
+            >
+              版本{' '}
               <input
                 aria-label="入库时间轴"
                 type="range"
                 min="0"
                 max={dates.length - 1}
-                value={until ? dates.indexOf(until) : dates.length - 1}
+                value={until ? Math.max(0, dates.indexOf(until)) : dates.length - 1}
                 onChange={(e) =>
                   set({ until: dates[+e.target.value] === dates.at(-1) ? '' : dates[+e.target.value] })
                 }
@@ -808,6 +1010,16 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
               {until || dates.at(-1)}
             </label>
           </div>
+          {until && (
+            <div className="historic">
+              {snapshot
+                ? '历史正文与引用 · ' + snapshot.sha.slice(0, 7)
+                : failed
+                  ? '无法读取该日期的快照'
+                  : '正在还原历史版本…'}{' '}
+              <button onClick={() => set({ until: '' })}>回到当前</button>
+            </div>
+          )}
           {computed && (
             <div className="cluster-strip">
               {[...new Set(view.nodes.map((n) => partition.get(n.id)))].map((i) =>
@@ -858,6 +1070,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
               {...size}
               onSelect={pick}
               onEdge={(id: string) => {
+                inspect(true)
                 setActiveEdge(id)
                 openChat(false)
               }}
@@ -896,7 +1109,15 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
           </details>
         </div>
 
+        {!right && (
+          <button className="drawer-toggle" onClick={() => inspect(true)}>
+            展开详情 · 调查 · 体检
+          </button>
+        )}
         <aside className="graph-inspector" aria-label="图谱详情">
+          <button className="drawer-toggle" onClick={() => inspect(false)}>
+            收起详情 ↓
+          </button>
           <div className="graph-segment research-tabs">
             <button aria-pressed={!review && !chat} onClick={() => openChat(false)}>
               详情
@@ -936,7 +1157,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
           )}
           {review ? (
             <Review
-              graph={{ ...all, edges: [...all.edges, ...personal] }}
+              graph={{ ...base, ...all, edges: [...all.edges, ...personal] }}
               files={files}
               save={save}
               focus={focus}
@@ -1077,9 +1298,9 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                   <div className="graph-actions">
                     {node.path && (
                       <>
-                        <Link className="graph-button" to={link(node.path)}>
+                        <Link className="graph-button" to={documentLink(node.path)}>
                           <BookOpen size={15} />
-                          阅读正文
+                          {snapshot ? '阅读历史正文 ↗' : '阅读正文'}
                         </Link>
                         <Save path={node.path} />
                       </>
@@ -1108,7 +1329,11 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                     <div className="graph-source">
                       <a
                         href={
-                          repo + '/commits/main/' + node.path.split('/').map(encodeURIComponent).join('/')
+                          repo +
+                          '/commits/' +
+                          (snapshot?.sha || 'main') +
+                          '/' +
+                          node.path.split('/').map(encodeURIComponent).join('/')
                         }
                         target="_blank"
                         rel="noreferrer"
@@ -1139,7 +1364,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                       <summary>本地模型导读 · Qwen3</summary>
                       <p>{summary}</p>
                       {cluster?.sources?.map((id) => (
-                        <Link key={id} className="source-row" to={link(id)}>
+                        <Link key={id} className="source-row" to={documentLink(id)}>
                           {byName(id)}
                         </Link>
                       ))}
@@ -1166,7 +1391,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                                 调查此主题
                               </button>
                               {refs.map((e) => (
-                                <Link key={e.id} className="source-row" to={link(e.source)}>
+                                <Link key={e.id} className="source-row" to={documentLink(e.source)}>
                                   {byName(e.source)} → {byName(e.target)} · {e.evidence}
                                 </Link>
                               ))}
@@ -1214,24 +1439,63 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                   </label>
                   <p className="graph-hint">路径基于已启用的正文与概念关系，跳过分区收录边。</p>
                   {path ? (
-                    <ol className="graph-path">
-                      {path.nodes.map((id, i) => (
-                        <li key={id}>
-                          <button onClick={() => focus(id)}>{byName(id)}</button>
-                          {path.edges[i] && (
-                            <button className="path-edge" onClick={() => setActiveEdge(path.edges[i].id)}>
-                              <ArrowDown size={12} />
-                              {path.edges[i].label || edgeLabels[path.edges[i].kind]}
-                              {path.edges[i].source !== id ? '（逆向）' : ''}
-                            </button>
-                          )}
-                        </li>
-                      ))}
-                    </ol>
+                    <>
+                      <div className="graph-actions">
+                        <button
+                          className="graph-button"
+                          onClick={() => {
+                            if (manual) {
+                              advance((step + 1) % path.nodes.length)
+                              return
+                            }
+                            if (step < 0 || step === path.nodes.length - 1) advance(0)
+                            play(!playing)
+                          }}
+                        >
+                          {manual
+                            ? '下一步'
+                            : playing
+                              ? '暂停路径'
+                              : step >= 0 && step < path.nodes.length - 1
+                                ? '继续路径'
+                                : '播放路径'}
+                        </button>
+                        {step >= 0 && (
+                          <button
+                            onClick={() => {
+                              advance(-1)
+                              play(false)
+                            }}
+                          >
+                            重置
+                          </button>
+                        )}
+                      </div>
+                      {step >= 0 && (
+                        <p aria-live="polite">
+                          {step + 1} / {path.nodes.length} · {byName(path.nodes[step])}{' '}
+                          {path.edges[step - 1]?.evidence}
+                        </p>
+                      )}
+                      <ol className="graph-path">
+                        {path.nodes.map((id, i) => (
+                          <li key={id}>
+                            <button onClick={() => focus(id)}>{byName(id)}</button>
+                            {path.edges[i] && (
+                              <button className="path-edge" onClick={() => setActiveEdge(path.edges[i].id)}>
+                                <ArrowDown size={12} />
+                                {path.edges[i].label || edgeLabels[path.edges[i].kind]}
+                                {path.edges[i].source !== id ? '（逆向）' : ''}
+                              </button>
+                            )}
+                          </li>
+                        ))}
+                      </ol>
+                    </>
                   ) : (
                     <p>当前关系筛选下没有可达路径。</p>
                   )}
-                  {node.id !== endpoint.id && (
+                  {!until && node.id !== endpoint.id && (
                     <button className="graph-button" onClick={() => setRelating(!relating)}>
                       添加个人连线
                     </button>
@@ -1243,7 +1507,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                           <strong>连线建议 · 请核对两篇原文</strong>
                           {[node, endpoint].map((n) => (
                             <div key={n.id}>
-                              <Link className="source-row" to={link(n.path!)}>
+                              <Link className="source-row" to={documentLink(n.path!)}>
                                 {n.name} ↗
                               </Link>
                               <p>{n.abstract}</p>
@@ -1297,20 +1561,22 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                       : edge.evidence}
                   </p>
                   {edge.proof?.map((id) => (
-                    <Link className="source-row" key={id} to={link(id)}>
+                    <Link className="source-row" key={id} to={documentLink(id)}>
                       {byName(id)} · {nodes.get(id)?.date}
                     </Link>
                   ))}
                   {nodes.get(edge.source)?.path && (
                     <div className="graph-source">
-                      <Link to={link(edge.source)}>打开来源</Link>
+                      <Link to={documentLink(edge.source)}>打开来源</Link>
                       {/^第 (\d+) 行/.test(edge.evidence) && (
                         <a
                           target="_blank"
                           rel="noreferrer"
                           href={
                             repo +
-                            '/blob/main/' +
+                            '/blob/' +
+                            (snapshot?.sha || 'main') +
+                            '/' +
                             edge.source.split('/').map(encodeURIComponent).join('/') +
                             '#L' +
                             edge.evidence.match(/^第 (\d+) 行/)?.[1]
@@ -1330,6 +1596,7 @@ function Explorer({ data: base }: { data: KnowledgeGraph }) {
                           setNotice('无法更新浏览器内的连线。')
                           return
                         }
+                        undo.current.push(personal)
                         setPersonal(next)
                         setActiveEdge('')
                       }}

@@ -1,5 +1,6 @@
 import LocalModel from './LocalModel'
 import { synthesize, type ModelSettings } from './local-model'
+import { portable, decode, downloadJSON } from './vault'
 import { pack, type Frozen } from './snapshot'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -7,7 +8,7 @@ import type { GraphNode, GraphEdge } from '../types/graph'
 import { investigate, type Artifact, type Thread, type Turn, type Frame } from './research'
 
 import { Editor } from './Artifacts'
-import { link } from './data'
+import { link, repo } from './data'
 import { graphHref } from './graph-model'
 
 export default function Investigation({
@@ -33,7 +34,7 @@ export default function Investigation({
   edges: GraphEdge[]
   threads: Thread[]
   save: (a: Artifact) => boolean
-  record: (t: Thread) => void
+  record: (t: Thread) => Promise<void>
   show: (turn: Turn, step: number, replay: boolean) => void
   files: Artifact[]
   active: string
@@ -104,7 +105,7 @@ export default function Investigation({
         title: current?.title || text.slice(0, 48),
         turns: [...history, turn],
       }
-      record(thread)
+      await record(thread)
       choose(thread.id)
     } catch {
       notify('调查未能保存，请检查浏览器的快照支持及可用空间。')
@@ -119,13 +120,12 @@ export default function Investigation({
       .slice(0, 3)
       .map((id) => nodes.find((n) => n.id === id)?.name)
       .join('、')
-  function share(t: Thread) {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(t)], { type: 'application/json' }))
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'fde-investigation.json'
-    a.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  async function share(t: Thread) {
+    try {
+      downloadJSON(await portable([t]), 'fde-investigation.json')
+    } catch {
+      notify('快照缺失，导出失败。')
+    }
   }
   return (
     <div className="investigation">
@@ -187,7 +187,17 @@ export default function Investigation({
               <>
                 {v.draft && <Link to={graphHref(v.draft.id)}>已保存 · 查看成果</Link>}
                 {v.sources.map((s, j) => (
-                  <Link key={s.id} className="source-row" to={s.path ? link(s.path) : graphHref(s.id)}>
+                  <Link
+                    key={s.id}
+                    className="source-row"
+                    to={
+                      s.path
+                        ? new URLSearchParams(v.frame.url).has('until') && s.history?.[0]?.sha
+                          ? repo + '/blob/' + s.history[0].sha + '/' + s.path
+                          : link(s.path)
+                        : graphHref(s.id)
+                    }
+                  >
                     [{j + 1}] {s.name}
                   </Link>
                 ))}
@@ -246,8 +256,8 @@ export default function Investigation({
           onChange={async (e) => {
             try {
               const file = e.target.files?.[0]
-              if (!file || file.size > 4000000) throw Error()
-              const t: Thread = JSON.parse(await file.text())
+              if (!file || file.size > 128 * 1024 * 1024) throw Error()
+              const [t] = await decode(await file.text())
               if (typeof t.title !== 'string' || !Array.isArray(t.turns) || !t.turns.length) throw Error()
               for (const v of t.turns) {
                 delete v.previous
@@ -285,7 +295,7 @@ export default function Investigation({
                 }
               }
               t.id = 'thread:' + crypto.randomUUID()
-              record(t)
+              await record(t)
               choose(t.id)
               notify('已导入只读历史，可继续提问。')
             } catch {

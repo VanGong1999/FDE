@@ -3,6 +3,8 @@ import { indexEdges, neighbor } from './graph-model.ts'
 
 export type RequestData = {
   id: number
+  historical?: boolean
+  bodies?: Record<string, string>
   query: string
   nodes: GraphNode[]
   edges: GraphEdge[]
@@ -11,8 +13,9 @@ export type RequestData = {
 }
 export type Match = { id: string; score: number; reason: string; snippet: string }
 export function retrieve(
-  { query, nodes, edges, type, exclude }: RequestData,
+  { bodies: local, query, nodes, edges, type, exclude }: RequestData,
   bodies: Record<string, string>,
+  scores = new Map<string, number>(),
 ) {
   const terms = [...new Set(query.toLowerCase().trim().split(/\s+/).filter(Boolean))]
   if (!terms.length) return []
@@ -22,7 +25,7 @@ export function retrieve(
   for (const n of nodes) {
     const name = n.name.toLowerCase()
     const meta = [n.section, n.path, ...(n.aliases || [])].join(' ').toLowerCase()
-    const body = (n.path && bodies[n.path]) || n.abstract?.toLowerCase() || ''
+    const body = local?.[n.id] || (n.path && bodies[n.path]) || n.abstract?.toLowerCase() || ''
     const title = terms.every((t) => name.includes(t))
     const alias = terms.every((t) => meta.includes(t))
     if (!terms.every((t) => name.includes(t) || meta.includes(t) || body.includes(t))) continue
@@ -54,6 +57,17 @@ export function retrieve(
               .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
               .trim(),
     })
+  }
+  for (const [id, score] of scores) {
+    const node = byId.get(id)
+    if (!node) continue
+    const prior = found.get(id)
+    const label = '语义相似度 ' + score.toFixed(2)
+    if (prior) {
+      prior.score += score * 24
+      prior.reason += ' · ' + label
+    } else
+      found.set(id, { id, score: 33 + score * 50, reason: label, snippet: node.abstract?.slice(0, 92) || '' })
   }
   const seeds = [...found.values()].sort((a, b) => b.score - a.score).slice(0, 12)
   for (const hit of seeds) {

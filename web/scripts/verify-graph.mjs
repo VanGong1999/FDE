@@ -189,7 +189,7 @@ assert.ok(
 )
 assert.equal(
   traces.nodes.filter((n) => n.kind === 'unit').length,
-  graph.nodes.filter((n) => !n.navigation && n.abstract).length,
+  graph.nodes.filter((n) => n.path && !n.navigation && n.abstract).length,
 )
 for (const n of traces.nodes.filter((n) => n.kind === 'unit'))
   assert.equal(nodes.get(n.origin).abstract, n.abstract)

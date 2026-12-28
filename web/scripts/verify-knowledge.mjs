@@ -90,3 +90,99 @@ console.log(
     docs.length +
     ' isolated documents',
 )
+
+const { portable, decode } = await import('../src/guide/vault.ts')
+const { pack } = await import('../src/guide/snapshot.ts')
+const { semanticScores } = await import('../src/guide/vectors.ts')
+const { changes } = await import('./history.mjs')
+const { entities } = await import('./semantics.mjs')
+const { gunzipSync } = await import('node:zlib')
+const { refreshDraft, synthesis } = await import('../src/guide/quality.ts')
+const full = '前'.repeat(2400) + '末尾检索测试'
+assert.equal(
+  retrieve({ nodes, edges, query: '末尾检索测试', bodies: { [note.id]: full } }, {})[0].id,
+  note.id,
+)
+for (const [catalog, status] of [
+  [[updated], 'stable'],
+  [[a], 'draft'],
+  [[], 'draft'],
+]) {
+  const archive = unzipSync(await bundle({ ...request, privateData: true, nodes: [note], catalog }))
+  const body = Object.values(archive)
+    .map((data) => strFromU8(data))
+    .join('\n')
+  assert.ok(body.includes('status: "' + status + '"'))
+  assert.ok(!body.includes('title: "来源 A"\ndescription:'))
+}
+const snapshot = await pack({ nodes: [b, c, note], lines: [], groups: [] })
+const turn = {
+  frame: { snapshot, ids: [], edges: [], selection: [], url: '?view=graph', anchor: '', date: at },
+  question: '问题',
+  answer: '答案',
+  sources: [],
+  commands: [],
+}
+const thread = { id: 'thread:test', title: '测试', turns: Array(12).fill(turn) }
+const compact = await portable([thread])
+assert.equal(compact.frames.length, 1)
+assert.deepEqual(await decode(JSON.stringify(compact)), [thread])
+assert.deepEqual(await decode(JSON.stringify(thread)), [thread])
+await assert.rejects(() => decode(JSON.stringify({ ...compact, frames: [] })))
+const vectors = JSON.parse(readFileSync('public/atlas/vectors.json'))
+const scores = semanticScores('文本相似度', vectors)
+assert.ok(
+  [...scores.keys()]
+    .slice(0, 6)
+    .some(
+      (id) =>
+        !bodies[id].includes('文本相似度') &&
+        /embedding|嵌入|向量/i.test(graph.nodes.find((n) => n.id === id)?.name),
+    ),
+)
+assert.ok(graph.discoveries.length && graph.discoveries.every((p) => p.cross && p.terms.length >= 2))
+assert.equal(
+  entities(
+    new Map([
+      ['a', 'Alpha Beta (AB)'],
+      ['b', 'Another Branch (AB)'],
+    ]),
+    [],
+  ).length,
+  2,
+)
+assert.equal(changes('管理员允许执行数据写入操作', '管理员不允许执行数据写入操作').kind, '可能矛盾')
+assert.equal(changes('本文的配图展示操作步骤![](abc.png)', '本文的配图展示操作步骤![](abc.webp)'), undefined)
+assert.equal(changes('', '这是新增的一条文档内容').kind, '补充候选')
+assert.equal(changes('这是原来的一条文档内容测试', '这是原来的一条文档内容测试修订版').kind, '替代候选')
+assert.ok(
+  synthesis(
+    [
+      { ...a, name: '向量 检索' },
+      { ...c, name: '向量 数据库' },
+    ],
+    [],
+  ).includes('向量 [1][2]'),
+)
+const refreshed = refreshDraft(file, live, edges)
+assert.equal(refreshed.versions[0].body, file.body)
+assert.equal(refreshed.review, undefined)
+assert.equal(checkSources(refreshed, live).length, 0)
+for (const date of graph.dates) {
+  const item = JSON.parse(gunzipSync(readFileSync('public/atlas/' + date + '.gz')))
+  assert.equal(item.date, date)
+  const ids = new Set(item.graph.nodes.map((n) => n.id))
+  assert.equal(item.graph.nodes.filter((n) => n.path).length, Object.keys(item.bodies).length)
+  const lines = new Map()
+  for (const e of item.graph.edges) {
+    assert.ok(ids.has(e.source) && ids.has(e.target))
+    if (e.kind !== 'reference') continue
+    if (!lines.has(e.source)) lines.set(e.source, item.bodies[e.source].split('\n'))
+    assert.match(lines.get(e.source)[Number(e.evidence.match(/^第 (\d+) 行/)[1]) - 1], /\[|https?:\/\//)
+  }
+}
+console.log(
+  'Verified ' +
+    graph.dates.length +
+    ' historical views, hybrid search, knowledge updates, portable sessions and selected OKF status',
+)

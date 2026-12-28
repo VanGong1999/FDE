@@ -6,6 +6,7 @@ import { checkSources } from './quality.ts'
 import { indexEdges, neighbor } from './graph-model.ts'
 
 export type BundleRequest = {
+  catalog?: GraphNode[]
   nodes: GraphNode[]
   edges: GraphEdge[]
   files: Artifact[]
@@ -36,6 +37,7 @@ export async function bundle(request: BundleRequest) {
   const files = new Map(request.files.map((a) => [a.id, a]))
   const nodes = request.nodes.filter((n) => privateData || !isPersonal(n))
   if (!nodes.length) throw Error('此范围仅包含个人内容，请调整导出范围。')
+  const catalog = new Map((request.catalog ?? nodes).map((n) => [n.id, n]))
   const byId = new Map(nodes.map((n) => [n.id, n]))
   const ids = new Set(nodes.map((n) => n.id))
   const links = indexEdges(
@@ -67,7 +69,7 @@ export async function bundle(request: BundleRequest) {
       title: s.name,
       resource: s.id !== n.id && paths.has(s.id) ? '../' + paths.get(s.id) : source(s) || 'FDE · ' + s.name,
     }))
-    const changed = artifact ? checkSources(artifact, byId).length : 0
+    const changed = artifact ? checkSources(artifact, catalog).length : 0
     const verified = artifact?.review && !changed
     const meta: Record<string, unknown> = {
       type: n.is_crystal ? 'Crystal' : semanticType(n),

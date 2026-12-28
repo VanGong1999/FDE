@@ -1,3 +1,5 @@
+import { history } from './history.mjs'
+import { semanticIndex, entities } from './semantics.mjs'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
@@ -73,7 +75,37 @@ function walk(node, visit) {
   node.children?.forEach((child) => walk(child, visit))
 }
 
-export async function writeConnections(root, library, corpus) {
+const cache = new Map()
+function extract(raw) {
+  const hash = createHash('sha256').update(raw).digest('hex')
+  if (cache.has(hash)) return cache.get(hash)
+  const links = []
+  const ast = parser.parse(raw)
+  const lines = raw.split('\n')
+  const headings = []
+  const definitions = new Map()
+  walk(ast, (node) => {
+    if (node.type === 'definition') definitions.set(node.identifier, node.url)
+    if (node.type === 'heading') headings.push(lines[node.position.start.line - 1])
+  })
+
+  walk(ast, (node) => {
+    if (node.type !== 'link' && node.type !== 'linkReference') return
+    const url = node.url || definitions.get(node.identifier)
+    if (!url || url.startsWith('#')) return
+    const parts = []
+    walk(node, (child) => {
+      if (child.type === 'text' || child.type === 'inlineCode') parts.push(child.value)
+      if (child.type === 'image') parts.push(child.alt)
+    })
+    const label = (parts.join('').replace(/\s+/g, ' ').trim() || url).slice(0, 120)
+    links.push({ url, label, line: node.position.start.line })
+  })
+  const value = { links, outline: headings.join('\n') }
+  cache.set(hash, value)
+  return value
+}
+export async function writeConnections(root, library, corpus, sha) {
   const nodes = []
   const edges = []
   const urlIndex = new Map()
@@ -121,19 +153,9 @@ export async function writeConnections(root, library, corpus) {
       .map((x) => x.trim())
       .find((x) => x.length > 28 && !/^[#|!<>[-]/.test(x) && !x.includes('原文链接'))
       ?.slice(0, 220)
-    const ast = parser.parse(raw)
-    const lines = raw.split('\n')
-    const headings = []
-    const definitions = new Map()
-    walk(ast, (node) => {
-      if (node.type === 'definition') definitions.set(node.identifier, node.url)
-      if (node.type === 'heading') headings.push(lines[node.position.start.line - 1])
-    })
-    outlines.set(page.id, headings.join('\n'))
-    walk(ast, (node) => {
-      if (node.type !== 'link' && node.type !== 'linkReference') return
-      const url = node.url || definitions.get(node.identifier)
-      if (!url || url.startsWith('#')) return
+    const { outline, links } = extract(raw)
+    outlines.set(page.id, outline)
+    for (const { url, label, line } of links) {
       const [base] = url.split(/[?#]/)
       let target
       if (/^(https:\/\/|\/docs\/foundry\/)/i.test(base)) {
@@ -146,24 +168,18 @@ export async function writeConnections(root, library, corpus) {
             : path.posix.join(path.posix.dirname(page.path), decoded)
           if (decoded.endsWith('/')) target = target.replace(/\/$/, '') + '/README.md'
         } catch {
-          return
+          continue
         }
       }
-      if (!documents.has(target) || target === page.id) return
-      const parts = []
-      walk(node, (child) => {
-        if (child.type === 'text' || child.type === 'inlineCode') parts.push(child.value)
-        if (child.type === 'image') parts.push(child.alt)
-      })
-      const label = (parts.join('').replace(/\s+/g, ' ').trim() || url).slice(0, 120)
-      add(page.id, target, 'reference', `第 ${node.position.start.line} 行 · ${label}`)
+      if (!documents.has(target) || target === page.id) continue
+      add(page.id, target, 'reference', `第 ${line} 行 · ${label}`)
       if (
         referenceGraph.hasNode(page.id) &&
         referenceGraph.hasNode(target) &&
         !referenceGraph.hasEdge(page.id, target)
       )
         referenceGraph.addEdge(page.id, target)
-    })
+    }
   }
   for (const aliases of concepts) {
     const id = 'concept:' + aliases[0]
@@ -183,7 +199,19 @@ export async function writeConnections(root, library, corpus) {
       for (const [target, evidence] of matches) add(target, id, 'mentions', evidence)
     }
   }
-  for (const [from, to, kind, reason] of curated) {
+  for (const { full, alias, ids } of entities(corpus, concepts)) {
+    const id = 'concept:' + full
+    if (nodes.some((n) => n.id === id)) continue
+    nodes.push({
+      id,
+      name: full,
+      aliases: [full, alias],
+      kind: 'concept',
+      abstract: '正文定义 · ' + full + ' (' + alias + ')',
+    })
+    for (const source of ids) add(source, id, 'mentions', full + ' (' + alias + ')')
+  }
+  for (const [from, to, kind, reason] of sha ? [] : curated) {
     const source = 'docs/' + from + '.md'
     const target = 'docs/' + to + '.md'
     if (!documents.has(source) || !documents.has(target))
@@ -205,7 +233,17 @@ export async function writeConnections(root, library, corpus) {
   // Preserve actual repository history, including multiple revisions on the same day.
   const log = execFileSync(
     'git',
-    ['-c', 'core.quotePath=false', 'log', '--format=@%H %as', '--name-only', '--', 'docs', 'templates'],
+    [
+      '-c',
+      'core.quotePath=false',
+      'log',
+      '--format=@%H %as',
+      '--name-only',
+      sha || 'HEAD',
+      '--',
+      'docs',
+      'templates',
+    ],
     { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 },
   )
   let revision
@@ -219,6 +257,7 @@ export async function writeConnections(root, library, corpus) {
       doc.date = revision.date
     }
   }
+  if (sha) return { nodes, edges, communities }
   const notes = JSON.parse(await readFile(new URL('./community-notes.json', import.meta.url), 'utf8'))
   for (const c of communities) {
     const note = notes[c.id]
@@ -248,7 +287,12 @@ export async function writeConnections(root, library, corpus) {
       entities: nodes.filter((n) => n.kind === 'concept'),
     }),
   )
-  await writeFile(path.join(out, 'connections.json'), JSON.stringify({ nodes, edges, communities }))
+  const timeline = await history(root, writeConnections)
+  const discoveries = await semanticIndex(path.join(out, 'atlas'), nodes, edges, corpus)
+  await writeFile(
+    path.join(out, 'connections.json'),
+    JSON.stringify({ nodes, edges, communities, ...timeline, discoveries }),
+  )
   console.log(
     `Knowledge graph: ${nodes.length} nodes, ${edges.length} edges, ${communities.length} communities`,
   )
